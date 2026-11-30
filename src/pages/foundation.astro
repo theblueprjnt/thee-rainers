@@ -32,7 +32,8 @@ const productSchema = JSON.stringify({
 ---
 <Layout
   title={isFootworkFree ? "The Footwork Blueprint · Free Download | Thee Rainers" : "The Footwork Blueprint | Thee Rainers"}
-  description={isFootworkFree ? "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw. Free download." : "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw."}>
+  description={isFootworkFree ? "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw. Free download." : "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw."}
+  hidePromoBar>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={productSchema} />
   </Fragment>
@@ -52,10 +53,14 @@ const productSchema = JSON.stringify({
 
       <!-- Left: copy + capture/checkout -->
       <div class="order-2 md:order-1">
-        <h1 class="font-black text-[#0B0B0C] uppercase tracking-tighter leading-[0.88] mb-6"
-          style="font-size: clamp(3rem, 8vw, 8rem);">
+        <h1 class="font-black text-[#0B0B0C] uppercase tracking-tighter leading-[0.9] mb-5"
+          style="font-size: clamp(2.25rem, 4.5vw, 4rem);">
           The Footwork<br/>Blueprint.
         </h1>
+        <div class="inline-flex items-center gap-2 border border-[var(--terra)]/30 bg-[var(--terra)]/10 text-[var(--terra)] text-xs font-bold tracking-wide px-4 py-2 mb-6">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          120+ sales
+        </div>
         <p class="text-[#0B0B0C]/60 text-base md:text-lg leading-relaxed mb-2 max-w-[520px]">
           Win fights with footwork, and take fewer hits doing it. A practical playbook to move with balance, control, and intent. Every step has a job.
         </p>
@@ -121,6 +126,21 @@ const productSchema = JSON.stringify({
             <span class="text-[#0B0B0C] text-sm font-bold">Instant digital download</span>
           </div>
         </div>
+
+        <!-- Cross-sell: Shadowboxing Blueprint + Bundle -->
+        <div class="max-w-[520px] mt-8 pt-8 border-t border-[#0B0B0C]/10">
+          <p class="text-[#0B0B0C]/40 text-[11px] tracking-widest uppercase font-bold mb-4">Want more?</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="/shadowboxing-blueprint"
+              class="flex-1 inline-flex items-center justify-center text-center border border-[#0B0B0C]/20 text-[#0B0B0C] font-bold px-5 py-4 text-sm tracking-wide uppercase transition-colors duration-150 hover:border-[#0B0B0C]/40">
+              Shadowboxing Blueprint · $19
+            </a>
+            <a href="/shop"
+              class="flex-1 inline-flex items-center justify-center text-center border border-[var(--terra)] text-[var(--terra)] font-bold px-5 py-4 text-sm tracking-wide uppercase transition-colors duration-150 hover:bg-[var(--terra)] hover:text-white">
+              Get Both · $30
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- Right: 3D cover on a soft IG-gradient halo -->
@@ -154,21 +174,43 @@ const productSchema = JSON.stringify({
           What's in it?
         </h2>
 
-        <p class="text-[#0B0B0C] text-sm font-bold mb-2">Foundations Footwork Video <span class="text-[var(--terra)]">(NEW)</span></p>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed mb-3">A clear explanation of footwork:</p>
-        <ul class="mb-4 space-y-2">
-          <li class="text-[#0B0B0C]/55 text-sm leading-relaxed pl-4 border-l-2 border-[#0B0B0C]/15">How to step and punch without breaking your stance</li>
-          <li class="text-[#0B0B0C]/55 text-sm leading-relaxed pl-4 border-l-2 border-[#0B0B0C]/15">How weight transfer affects power and recovery</li>
-          <li class="text-[#0B0B0C]/55 text-sm leading-relaxed pl-4 border-l-2 border-[#0B0B0C]/15">How elite fighters stay balanced while moving, striking, and resetting</li>
-        </ul>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed mb-6">This video explains the logic behind the drills so you know why you're doing them.</p>
-
-        <ul class="space-y-3">
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">56 Rounds of Drills to build elite movement (Orthodox & Southpaw)</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Used by boxers, kickboxers, MMA strikers & coaches</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">The full Blueprint in a clean, easy-to-follow breakdown</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">30-Day Base Training Structure <span class="text-[var(--terra)]">(NEW)</span>. A simple way to apply the drills correctly instead of guessing, so you know how to run the Blueprint inside your own training</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Early access to the private community chat. Connect with other fighters and get tips.</li>
+        <ul class="space-y-4">
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
+              <span class="text-[#0B0B0C] font-bold">Foundations Footwork Video <span class="text-[var(--terra)]">(NEW)</span></span>: a clear breakdown of how to step and punch without breaking your stance, how weight transfer affects power and recovery, and how elite fighters stay balanced while moving, striking, and resetting. This is the logic behind the drills, so you know why you're doing them.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
+              <span class="text-[#0B0B0C] font-bold">56 rounds of drills</span> built to create elite movement, Orthodox and Southpaw.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
+              <span class="text-[#0B0B0C] font-bold">Built for every combat sport</span>: used by boxers, kickboxers, MMA strikers, and their coaches.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
+              <span class="text-[#0B0B0C] font-bold">Round-by-round breakdown</span>: every drill laid out clearly, so you always know exactly what to do next.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
+              <span class="text-[#0B0B0C] font-bold">30-Day Base Training Structure <span class="text-[var(--terra)]">(NEW)</span></span>: a simple way to apply the drills correctly instead of guessing, so you know how to run the Blueprint inside your own training.
+            </p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
+              <span class="text-[#0B0B0C] font-bold">Private community chat</span>: early access, connect with other fighters, get tips.
+            </p>
+          </li>
         </ul>
       </div>
 
@@ -178,9 +220,18 @@ const productSchema = JSON.stringify({
           Who this is for.
         </h2>
         <ul class="space-y-3">
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Boxers and combat athletes who want better balance, angles, and movement</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Fighters who feel stiff, flat-footed, or inconsistent when moving</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Coaches who want a simple footwork structure they can reuse</li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">Boxers and combat athletes who want better balance, angles, and movement.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">Fighters who feel stiff, flat-footed, or inconsistent when moving.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">Coaches who want a simple footwork structure they can reuse.</p>
+          </li>
         </ul>
       </div>
 
@@ -190,11 +241,26 @@ const productSchema = JSON.stringify({
           Here's how it helps you become a better boxer.
         </h2>
         <ul class="space-y-3">
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">You learn to keep balance while moving and throwing punches (stance and mechanics foundation)</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">You learn to transfer force from your feet</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">You learn to control the center of the ring better</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">You learn to apply and escape pressure easier</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Bonus: you learn how to choose the best drills for your progress without wasting time</li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Balance</span>: keep your footing while moving and throwing punches, stance and mechanics first.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Power</span>: transfer force from your feet instead of just your arms.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Ring control</span>: hold the center instead of getting pushed around it.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Pressure</span>: apply it and escape it easier, both directions.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
+            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Bonus</span>: learn how to choose the right drills for your progress without wasting time.</p>
+          </li>
         </ul>
       </div>
 

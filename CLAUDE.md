@@ -373,7 +373,7 @@ Read and report before changing anything. State what exists, what the problem is
 - No hype voice, no rhetorical headers.
 - Short, direct sentences. State the thing. Move on.
 - Show WHY, never HOW. Pages diagnose and invite — they do not teach the curriculum before someone pays.
-- Never state numeric buyer counts. Replace with proof density or remove.
+- Never state numeric buyer counts. Replace with proof density or remove. Exception, owner override 2026-11-30: `/foundation` (Footwork Blueprint) shows a literal "120+ sales" badge in its hero, a deliberate exception to this rule for this one product/page. Don't extend it to other pages without a fresh explicit ask.
 - Full voice rules: `.claude/skills/trb-voice/SKILL.md`
 
 ### gitignore — macOS case-insensitive trap
