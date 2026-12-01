@@ -57,5 +57,10 @@
 
 # /shadowboxing-blueprint shortened to /shadowboxing 2026-12-01 (the page
 # file itself was renamed, not duplicated -- this edge redirect is what
-# keeps old links/ads/bookmarks working).
-/shadowboxing-blueprint /shadowboxing  301
+# keeps old links/ads/bookmarks working). Trailing-slash variant listed
+# separately -- with no real file left at the old path, Cloudflare has
+# nothing to fall back to for /shadowboxing-blueprint/ unless it's its
+# own explicit rule (same gap exists on the pre-existing /bundle rule
+# above, not something this change introduced).
+/shadowboxing-blueprint  /shadowboxing  301
+/shadowboxing-blueprint/ /shadowboxing  301

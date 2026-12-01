@@ -11,6 +11,11 @@ interface Props {
   hideFooterHelp?: boolean;
   hideNav?: boolean;
   hideFooter?: boolean;
+  /** Controls <main>'s top padding only -- decoupled from Nav, which no
+   * longer renders a promo bar (removed 2026-12-01). Kept so the ~20+
+   * pages that already assume pt-14 of extra clearance above their own
+   * hero padding, and the 3 pages (home, foundation, first-training)
+   * already tuned for zero extra clearance, don't need to change. */
   hidePromoBar?: boolean;
   navDark?: boolean;
 }
@@ -314,8 +319,8 @@ const siteSchema = JSON.stringify({
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LQ7HPXG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    {!hideNav && <Nav hidePromoBar={hidePromoBar} dark={navDark} />}
-    <!-- pt-14 compensates for the promo bar added above the nav row; dropped when the bar is hidden for a page -->
+    {!hideNav && <Nav dark={navDark} />}
+    <!-- pt-14 clearance retained even after the promo bar's removal (see hidePromoBar doc above) -->
     <main class={`flex-1 ${hidePromoBar ? '' : 'pt-14'}`}>
       <slot />
     </main>
