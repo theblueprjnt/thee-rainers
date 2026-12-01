@@ -44,7 +44,7 @@ export const PRODUCTS: Record<string, Product> = {
     priceCents: 1900,
     currency: 'USD',
     stripePriceId: 'price_2',
-    pagePath: '/shadowboxing-blueprint',
+    pagePath: '/shadowboxing',
     kitTagId: '19807641',
     status: { state: 'live' },
   },

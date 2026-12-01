@@ -66,7 +66,7 @@ const PRODUCTS: Record<string, ProductConfig> = {
     priceId: 'price_2',
     mode: 'payment',
     successPath: '/thank-you/shadowboxing',
-    cancelPath: '/shadowboxing-blueprint',
+    cancelPath: '/shadowboxing',
     optionalItems: BLUEPRINT_OPTIONAL_ITEMS,
   },
   bundle: {

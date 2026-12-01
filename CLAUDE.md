@@ -93,7 +93,7 @@ Platforms: 600K+ across IG, TikTok, FB, YouTube, Threads (rented — individual 
 /foundation — The Footwork Blueprint, $19 (paid product, despite the name
     sounding like a free lead magnet — a stale "Start Free" button on /about
     that pointed here was found and fixed to /first-training this session)
-/shadowboxing-blueprint — The Shadowboxing Blueprint, $19
+/shadowboxing — The Shadowboxing Blueprint, $19
 /shop — the Bundle, $30 (both Blueprints together)
     ↓
 /defense-workshop — live Sunday Nov 29, 2026, 12:00 PM ET, on Zoom. Three
@@ -105,8 +105,9 @@ Platforms: 600K+ across IG, TikTok, FB, YouTube, Threads (rented — individual 
 /workshop-replay — $49 on-demand replay, standalone purchase, not just a
     Defense Workshop buyer's fulfillment link.
     ↓
-/masterclass — $79 (renamed from "Step Into The Ring" / "Masterclass" was
-    already in some copy, $57 was the old price, both changed 2026-11-19)
+/masterclass — $57 (renamed from "Step Into The Ring" to "Masterclass"
+    2026-11-19; price went $57 -> $79 that same day, then reverted back
+    to $57 on 2026-11-24 at owner request)
     ↓
 /coaching — Grade 1/2/3 ladder:
     Grade 1: Sparring ready. $347. Grade 2: Master fundamentals. $997,
@@ -124,12 +125,12 @@ Retired: The Weekly Session / Greatness Community (`/community`, 301s to `/coach
 - `/about` — founder
 - `/first-training` — free session plan + email capture (the canonical Free Guide destination)
 - `/foundation` — Footwork Blueprint, $19
-- `/shadowboxing-blueprint` — Shadowboxing Blueprint, $19
+- `/shadowboxing` — Shadowboxing Blueprint, $19
 - `/shop` — Bundle, $30
 - `/defense-workshop` — live event + three ticket tiers
 - `/workshop-replay` — $49 on-demand replay
 - `/watch/workshop-replay`, `/watch/masterclass` — token-gated watch pages (server-validates HMAC before rendering embed)
-- `/masterclass` — $79
+- `/masterclass` — $57
 - `/coaching`, `/coaching/grade-1`, `/coaching/grade-2`, `/coaching/grade-3` — the Grade ladder
 - `/safe` — non-damage boxing framework, for parents/coaches/gyms. Linked from `/about`.
 - `/links` — universal bio link hub
@@ -188,7 +189,7 @@ All prices confirmed against this session's brief directly (price IDs given in t
 | Defense Workshop, Live + 1:1 call | $199 | `defense_workshop_call` | price_1UdTDzHzlarU775HFyWrH6Vj | **UNVERIFIED, new 2026-11-19** |
 | Workshop Replay | $49 | `workshop_replay` | price_1UdSB9HzlarU775Hq80DQaKd | **UNVERIFIED, changed 2026-11-19** (previously had no working lookupKey at all) |
 | Workshop Replay order bump (on all 3 Blueprint checkouts) | $29 | n/a, Stripe `optional_items` | price_1UdSi8HzlarU775HTvJw8zvu | **UNVERIFIED, new 2026-11-19** |
-| Masterclass | $79 | `masterclass` | price_1UdTErHzlarU775HQrnlmVcX | **UNVERIFIED, changed 2026-11-19** from $57 (price_1UZbeWHzlarU775Hz6RkaVet) |
+| Masterclass | $57 | `masterclass` | price_1UZbeWHzlarU775Hz6RkaVet | Went to $79 (price_1UdTErHzlarU775HQrnlmVcX) 2026-11-19, reverted back to $57 2026-11-24 at owner request. Verified read-only against live Stripe: $57.00 USD, one_time, active. |
 | Grade 1 | $347 | `grade1` | price_1U4q3eHzlarU775Hfstnii3t | Pre-existing, not touched this session |
 | Grade 2 | $997 | `grade2` | price_1U4qbjHzlarU775HijJLIBDl | Pre-existing, not touched this session |
 | Grade 3 | $12,000 | `grade3` | price_1U4qerHzlarU775HfPUhdhNb | Pre-existing, not touched this session. Capped at 5 seats total across the one-time price and the payment plan combined (`src/data/grade3-seats.ts`, manual counter, update by hand as seats sell). |

@@ -54,3 +54,8 @@
 # above -- shadowed here at the edge instead.
 /safe-sparring          /first-training  301
 /safe-boxing            /first-training  301
+
+# /shadowboxing-blueprint shortened to /shadowboxing 2026-12-01 (the page
+# file itself was renamed, not duplicated -- this edge redirect is what
+# keeps old links/ads/bookmarks working).
+/shadowboxing-blueprint /shadowboxing  301
