@@ -119,6 +119,12 @@ ${FUNNEL_MAP}`,
 <p style="font-size:13px;color:#888;margin:0;">Keep winning,<br/>Rainers</p>
 ${FUNNEL_MAP}`,
   },
+  'workshop-waitlist': {
+    subject: 'You are on the list.',
+    body: `<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">You are on the early-access list for the next Live Workshop. We will email you the moment a date and seats open.</p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 28px;">In the meantime, the <a href="https://theerainers.com/workshop-replay" style="color:#2348C6;">Workshop Replay</a> covers the same five layers of defense, recorded and ready now.</p>
+<p style="font-size:13px;color:#888;margin:0;">Keep winning,<br/>Rainers</p>`,
+  },
   'safe-boxing': {
     subject: 'You are on the list.',
     body: `<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">You are on the list. We will reach out when resources for parents, coaches, and gym owners open.</p>

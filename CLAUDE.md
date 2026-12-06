@@ -127,7 +127,8 @@ Retired: The Weekly Session / Greatness Community (`/community`, 301s to `/coach
 - `/foundation` — Footwork Blueprint, $19
 - `/shadowboxing` — Shadowboxing Blueprint, $19
 - `/shop` — Bundle, $30
-- `/defense-workshop` — live event + three ticket tiers
+- `/defense-workshop` — the Nov 29, 2026 dated event page (now past; auto-switched to promoting the replay per its own date logic, see src/data/defense-workshop.ts). Kept, not deleted, but no longer in nav.
+- `/live-workshop` — added 2026-12-04, the new evergreen "buy a live workshop seat" entry point, now in nav (Programs > Workshop) in place of /defense-workshop. Two tiers only (seat $49 / seat + 1:1 call $199, same create-checkout.ts lookupKeys as /defense-workshop's standard/call tiers -- deliberately skips the $99 footage-review tier for simplicity). Includes an early-access waitlist (source: 'workshop-waitlist') and a link to /workshop-replay at the bottom for anyone who wants the recording instead. No date, no countdown, no auto-switch logic -- evergreen by design.
 - `/workshop-replay` — $49 on-demand replay
 - `/watch/workshop-replay`, `/watch/masterclass` — token-gated watch pages (server-validates HMAC before rendering embed)
 - `/masterclass` — $57
@@ -168,11 +169,15 @@ KIT_API_KEY                  — Kit (ConvertKit) API key. If unset, Kit tagging
 KIT_COACHING_TAG_ID          — shared Grade-buyer tag (19807647, confirmed live 2026-08-17).
 KIT_OAUTH_CLIENT_ID / KIT_OAUTH_CLIENT_SECRET — Kit v4 Purchases API OAuth flow (sendKitPurchase in stripe-webhook.ts).
 GA4_MEASUREMENT_ID / GA4_API_SECRET — server-side GA4 purchase events via Measurement Protocol. If either is unset, skipped (logged as warning), client-side begin_checkout still fires.
-ZOOM_WORKSHOP_URL            — NOT SET as of 2026-11-19. Added to stripe-webhook.ts's Defense Workshop confirmation email this session (task 1) but the env var itself does not exist yet. Until set, buyers get "The Zoom link is on its way in a separate email closer to Nov 29" instead of a real join button. SET THIS before Nov 29.
-KIT_WORKSHOP_LIVE_TAG_ID / KIT_WORKSHOP_REVIEW_TAG_ID / KIT_WORKSHOP_CALL_TAG_ID — NOT SET as of 2026-11-19. Three new per-tier Defense Workshop Kit tags, wired in stripe-webhook.ts this session (task 1) so Rainers can email all three tiers the Nov 29 recording afterward. Create the three tags in Kit (Grow > Tags), paste the numeric IDs from each tag's URL (app.kit.com/tags/XXXXX) as these three Cloudflare secrets. Same pattern as the existing KIT_COACHING_TAG_ID.
+ZOOM_WORKSHOP_URL            — set as of the Nov 29, 2026 Defense Workshop (that event has since passed).
+KIT_WORKSHOP_LIVE_TAG_ID / KIT_WORKSHOP_REVIEW_TAG_ID / KIT_WORKSHOP_CALL_TAG_ID — confirmed SET (wrangler secret list, 2026-12-04). Per-tier Defense Workshop Kit tags, used by both /defense-workshop and the newer /live-workshop (same create-checkout.ts lookupKeys: defense_workshop_standard, defense_workshop_call).
+KIT_WORKSHOP_WAITLIST_TAG_ID — set (21454867). Early-access waitlist tag, hardcoded in lead-capture.ts (not read from env like the others here -- inconsistent with this file's pattern, worth normalizing eventually). Used by /live-workshop's waitlist form (source: 'workshop-waitlist').
+KIT_FOOTWORK_TAG_ID          — NOT SET as of 2026-12-04. Added in stripe-webhook.ts (resolveProductTagId()) to replace a hardcoded tag ID (19807643) that was confirmed not to exist in Kit -- every Footwork Blueprint buyer had been silently failing to tag since whenever that ID was first set, with zero log output, because tagKit() never checks its fetch response. Create a real tag in Kit (Grow > Tags), paste the numeric ID here.
+KIT_MASTERCLASS_TAG_ID        — NOT SET as of 2026-12-04. Masterclass buyers were never tagged at all (not in the old KIT_PRODUCT_TAGS map, so they also skipped the generic KIT_MEMBER_TAG). Same fix pattern as KIT_FOOTWORK_TAG_ID above.
+KIT_WORKSHOP_REPLAY_TAG_ID    — NOT SET as of 2026-12-04. Workshop Replay buyers previously only got sequence enrollment (KIT_REPLAY_SEQ_ID), never a tag -- same fix pattern.
 ```
 
-**Silent-skip risk:** Form APIs return 200 even when their webhook URL is unset (graceful degradation). Same pattern for `KIT_API_KEY`, `AIRTABLE_TABLE`, and now the three `KIT_WORKSHOP_*_TAG_ID` vars above and `ZOOM_WORKSHOP_URL` — verify each is set after any env rotation, and specifically before Nov 29, 2026.
+**Silent-skip risk:** Form APIs return 200 even when their webhook URL is unset (graceful degradation). Same pattern for `KIT_API_KEY`, `AIRTABLE_TABLE`, and the `KIT_FOOTWORK_TAG_ID` / `KIT_MASTERCLASS_TAG_ID` / `KIT_WORKSHOP_REPLAY_TAG_ID` vars above — verify each is set after any env rotation.
 
 ## Products — Stripe
 
@@ -288,14 +293,12 @@ The $29 Workshop Replay is offered as a Stripe-native `optional_items` cross-sel
 
 ## Pending — prioritized
 
-1. **[BLOCKED, time-sensitive] Set `ZOOM_WORKSHOP_URL`** before Nov 29, 2026 — without it, every Defense Workshop buyer's confirmation email says the Zoom link is coming in a separate email instead of a real join button.
-2. **[BLOCKED, time-sensitive] Create 3 Kit tags and set `KIT_WORKSHOP_LIVE_TAG_ID` / `KIT_WORKSHOP_REVIEW_TAG_ID` / `KIT_WORKSHOP_CALL_TAG_ID`** before Nov 29, 2026 — without these, per-tier buyers aren't tagged, making it harder to email all three tiers the recording afterward.
-3. **[VERIFY] Every new/changed Stripe price ID from this session** (see Products table above) — Stripe CLI access was not available this session, nothing was confirmed against live Stripe beyond the brief's own stated table.
-4. **[NEEDS RAINERS] Fill `src/data/videos.ts`** — 7 titles shipped, all with empty url/thumbnail. Homepage Videos section renders nothing useful until these are filled in.
-5. **[DECISION NEEDED] Two orphaned thank-you pages** — `/thank-you/footwork-blueprint` and `/thank-you/workshop`, neither reachable from any current checkout. Delete, or leave as-is (shadowed/unreachable, same as other retired routes)?
-6. **[UNVERIFIED] Workshop length assumed at 2 hours** — not documented anywhere else in the codebase before this session; `src/data/defense-workshop.ts` assumes 2 hours for the date-driven ticket/replay switchover. Confirm the real length with Rainers and adjust `WORKSHOP_DURATION_MINUTES` if different.
-7. **[ONGOING] Platform bios** — update to theerainers.com/links once all is confirmed live.
-8. **[BLOCKED] trb-session-cron Phase 2 deploy** — code complete, waiting on Rainers to set Airtable secrets via `wrangler secret put`.
+1. **[BLOCKED] Create 3 Kit tags for `KIT_FOOTWORK_TAG_ID` / `KIT_MASTERCLASS_TAG_ID` / `KIT_WORKSHOP_REPLAY_TAG_ID`** (added 2026-12-04) — Footwork buyers have been silently un-tagged since whenever the old broken tag ID was set (tagKit() never checks its fetch response, zero log output); Masterclass and Workshop Replay buyers were never tagged at all. Create each tag in Kit (Grow > Tags), paste the numeric ID (app.kit.com/tags/XXXXX) as the Cloudflare secret, same pattern as KIT_COACHING_TAG_ID.
+2. **[NEEDS RAINERS] Fill `src/data/videos.ts`** — 7 titles shipped, all with empty url/thumbnail. Homepage Videos section renders nothing useful until these are filled in.
+3. **[DECISION NEEDED] Two orphaned thank-you pages** — `/thank-you/footwork-blueprint` and `/thank-you/workshop`, neither reachable from any current checkout. Delete, or leave as-is (shadowed/unreachable, same as other retired routes)?
+4. **[DECISION NEEDED] OfferStack.astro's Defense Workshop strip is permanently stuck promoting the replay** — found while building /live-workshop (2026-12-04). Its before/after logic compares against the fixed Nov 29, 2026 timestamp in `defense-workshop.ts`; since that date has passed, it will never again show the "before" (buy a live seat) state, even though /live-workshop now exists as an evergreen seat-selling page. Either point this strip at /live-workshop unconditionally, or leave it as a permanent replay promotion — needs a decision, not a code call.
+5. **[ONGOING] Platform bios** — update to theerainers.com/links once all is confirmed live.
+6. **[BLOCKED] trb-session-cron Phase 2 deploy** — code complete, waiting on Rainers to set Airtable secrets via `wrangler secret put`.
 9. **[BLOCKED] Kit account plan** — Kit MCP write access (custom fields, sequence settings, new tag creation) is gated behind a paid plan upgrade. This is why the Defense Workshop per-tier tags above need to be created manually in the Kit dashboard rather than via API.
 10. **[VERIFY] trb-session-cron first live run** — deployed 2026-08-02, actual enrollment behavior still unverified.
 11. **[UNCONFIRMED] Purchases table has no writer** — see Airtable table above.

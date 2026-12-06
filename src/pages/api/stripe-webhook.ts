@@ -74,7 +74,6 @@ const ASSET_MAP: Record<string, string[]> = {
 // TODO: Create tags in Kit (Grow > Tags) and paste the numeric IDs below.
 // Tag URL looks like: app.kit.com/tags/1234567 — the number is the ID.
 const KIT_PRODUCT_TAGS: Record<string, string> = {
-  'footwork':          '19807643', // FIXME: tag 19807643 does not exist in Kit — create it
   'shadowboxing':      '19807641',
   'bundle':            '19807644',
   'defense-workshop':  '19807641', // uses same tag as shadowboxing until a dedicated tag is created
@@ -86,7 +85,27 @@ const KIT_PRODUCT_TAGS: Record<string, string> = {
   'defense-workshop-review': '19807641',
   'defense-workshop-call':   '19807641',
   'greatness':         '19830354',
+  // footwork, masterclass, and workshop-replay deliberately NOT here -- see
+  // resolveProductTagId() below. footwork's old hardcoded ID (19807643) was
+  // confirmed not to exist in Kit (tagKit() never checks the fetch response,
+  // so every footwork sale has been silently failing to tag, with zero log
+  // output, since whenever that ID was first set). masterclass and
+  // workshop-replay were never tagged at all -- masterclass isn't in this
+  // map so it skips tagKit(KIT_MEMBER_TAG) too, and workshop-replay only
+  // ever got its sequence enrollment (KIT_REPLAY_SEQ_ID), never a tag.
 };
+
+// footwork/masterclass/workshop-replay read their tag IDs from env (same
+// pattern as KIT_COACHING_TAG_ID / KIT_WORKSHOP_*_TAG_ID below) rather than
+// a hardcoded const, so Rainers can create the tag in Kit and set the
+// Cloudflare secret without a code deploy. Until set, tagging is skipped
+// and logged -- Stripe events still process either way.
+function resolveProductTagId(slug: string, e: Record<string, string | undefined>): string {
+  if (slug === 'footwork') return e['KIT_FOOTWORK_TAG_ID'] ?? '';
+  if (slug === 'masterclass') return e['KIT_MASTERCLASS_TAG_ID'] ?? '';
+  if (slug === 'workshop-replay') return e['KIT_WORKSHOP_REPLAY_TAG_ID'] ?? '';
+  return KIT_PRODUCT_TAGS[slug] ?? '';
+}
 
 // Per-tier Defense Workshop tags (task 1) -- TODO Rainers: create these three
 // tags in Kit (Grow > Tags) and set them as Cloudflare secrets, same pattern
@@ -965,9 +984,14 @@ export async function POST({ request }: APIContext): Promise<Response> {
           'Stripe Customer': String(session.customer ?? ''),
           'Stripe Subscription': String(session.subscription ?? ''),
         });
-        if (slug && KIT_PRODUCT_TAGS[slug]) {
-          await tagKit(kitKey, email, KIT_MEMBER_TAG);
-          await tagKit(kitKey, email, KIT_PRODUCT_TAGS[slug]);
+        if (slug) {
+          const productTagId = resolveProductTagId(slug, e);
+          if (productTagId) {
+            await tagKit(kitKey, email, KIT_MEMBER_TAG);
+            await tagKit(kitKey, email, productTagId);
+          } else if (slug === 'footwork' || slug === 'masterclass' || slug === 'workshop-replay') {
+            console.error(`[stripe-webhook] Kit tag for '${slug}' not set — ${email} was not tagged.`);
+          }
         }
         // Post-purchase Kit sequences
         if (slug === 'workshop-replay' && KIT_REPLAY_SEQ_ID) {
