@@ -218,6 +218,12 @@
   }
 
   /* Primary site button — Myron pattern, terracotta fill */
+  /* Larger, easier-to-read button for sales pages (used on /live-workshop). */
+  .tr-btn.tr-btn--lg {
+    font-size: 0.875rem;
+    padding: 1.15rem 2.25rem;
+  }
+
   .tr-btn {
     display: inline-flex;
     align-items: center;

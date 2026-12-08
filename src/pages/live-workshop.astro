@@ -8,43 +8,37 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
   title="Live Workshop | Thee Rainers"
   description="A live workshop on footwork, defense, and composure. Remove stiffness in boxing. Live Q&A included, replay included with every seat.">
 
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-[#0A0A0A]">
-    <img src="/images/trb-logo-nobg.png" alt="" aria-hidden="true" width="240" height="300"
-      class="hidden md:block absolute h-auto pointer-events-none select-none"
-      style="top: 4rem; right: 4rem; width: 140px; opacity: 0.3;"
-      loading="eager" />
-
-    <div class="relative z-10 px-6 md:px-16 lg:px-24 pt-28 md:pt-44 pb-14 md:pb-20">
-      <div class="max-w-[720px]">
-        <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-6">
-          Live Workshop
+  <!-- HERO: copy left, session-details card right (stacks on mobile) -->
+  <section class="bg-[#0A0A0A] px-6 md:px-16 lg:px-24 pt-28 md:pt-36 pb-16 md:pb-24">
+    <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-12 lg:gap-16 items-center">
+      <div>
+        <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">
+          Live Workshop · {LIVE_WORKSHOP_DURATION_MINUTES} Minutes
         </p>
-        <h1 class="font-black text-white uppercase tracking-tighter leading-[0.85] mb-6"
-          style="font-size: clamp(2.75rem, 6.5vw, 6rem);">
+        <h1 class="font-black text-white uppercase tracking-tighter leading-[0.85] mb-8"
+          style="font-size: clamp(3rem, 7vw, 5.75rem);">
           Remove stiffness<br/>in boxing.
         </h1>
-
-        <p class="text-white/65 text-base leading-relaxed mb-4 max-w-[520px]">
+        <p class="text-white/80 text-lg md:text-xl leading-relaxed max-w-[540px]">
           A {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. Every seat includes the replay.
         </p>
+      </div>
 
-        <p class="font-black text-white uppercase tracking-tight text-lg mb-1" id="workshop-date-label">{LIVE_WORKSHOP_DATE_LABEL}</p>
-        <p class="text-white/40 text-xs mb-10" id="workshop-local-time"></p>
+      <div class="border border-white/15 bg-white/[0.04] p-7 md:p-9">
+        <p class="text-[var(--terra)] text-xs tracking-widest uppercase font-bold mb-4">The Session</p>
+        <p class="font-black text-white uppercase tracking-tight text-xl md:text-[1.35rem] leading-snug mb-2" id="workshop-date-label">{LIVE_WORKSHOP_DATE_LABEL}</p>
+        <p class="text-white/65 text-sm leading-relaxed mb-6" id="workshop-local-time"></p>
 
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <button type="button" data-checkout="defense_workshop_standard" class="tr-btn w-full sm:w-auto" id="workshop-hero-cta">
-            Get Your Seat · $49
-          </button>
-        </div>
+        <dl class="divide-y divide-white/10 border-y border-white/10 mb-8 text-base">
+          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Length</dt><dd class="text-white font-bold">{LIVE_WORKSHOP_DURATION_MINUTES} minutes</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Where</dt><dd class="text-white font-bold">Live on Zoom</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Q&amp;A</dt><dd class="text-white font-bold">Live, included</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Replay</dt><dd class="text-white font-bold">Included</dd></div>
+        </dl>
 
-        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-white/40 text-[10px] tracking-widest uppercase">
-          <span>Live on Zoom</span>
-          <span aria-hidden="true">·</span>
-          <span>{LIVE_WORKSHOP_DURATION_MINUTES} Minutes</span>
-          <span aria-hidden="true">·</span>
-          <span class="text-white/55 font-bold">Replay Included</span>
-        </div>
+        <button type="button" data-checkout="defense_workshop_standard" class="tr-btn tr-btn--lg w-full justify-center" id="workshop-hero-cta">
+          Get Your Seat · $49
+        </button>
       </div>
     </div>
   </section>
@@ -52,22 +46,22 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
   <!-- WHAT YOU'LL WORK ON -->
   <section class="bg-[var(--warm)] px-6 md:px-16 lg:px-24 py-16 md:py-24 border-b border-[#0A0A0A]/8">
     <div class="max-w-[1100px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-3">What You'll Work On</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-4xl leading-[0.88] mb-10">
+      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-3">What You'll Work On</p>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-12">
         Box one full round loose.
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="border-t-2 border-[var(--terra)] pt-5">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-sm mb-3">Footwork.</p>
-          <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">Move with intention instead of planting your feet and swinging.</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Footwork.</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">Move with intention instead of planting your feet and swinging.</p>
         </div>
         <div class="border-t-2 border-[var(--terra)] pt-5">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-sm mb-3">Defense.</p>
-          <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">The structure that keeps you from getting hit, built in order.</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Defense.</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">The structure that keeps you from getting hit, built in order.</p>
         </div>
         <div class="border-t-2 border-[var(--terra)] pt-5">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-sm mb-3">Composure.</p>
-          <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">Stay loose under pressure instead of locking up.</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Composure.</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">Stay loose under pressure instead of locking up.</p>
         </div>
       </div>
     </div>
@@ -75,32 +69,32 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
 
   <!-- TICKETS (shown before the workshop ends) -->
   <section id="tickets" class="bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 scroll-mt-20">
-    <div class="max-w-[820px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-4">
+    <div class="max-w-[1100px] mx-auto">
+      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-4">
         Live Workshop
       </p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl leading-[0.9] mb-3">
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-4">
         Get your seat.
       </h2>
-      <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. {LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Zoom. Every seat includes the replay.</p>
+      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. {LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Zoom. Every seat includes the replay.</p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[900px]">
         <div class="border border-[#0A0A0A]/10 p-8 flex flex-col">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg mb-2">Seat</p>
-          <p class="font-black text-[#0A0A0A] text-3xl mb-4">$49</p>
-          <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-8 flex-1">The live session, live Q&amp;A, plus the replay.</p>
-          <button type="button" data-checkout="defense_workshop_standard" class="tr-btn w-full justify-center">Get the Seat</button>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-2">Seat</p>
+          <p class="font-black text-[#0A0A0A] text-4xl md:text-5xl mb-4">$49</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-8 flex-1">The live session, live Q&amp;A, plus the replay.</p>
+          <button type="button" data-checkout="defense_workshop_standard" class="tr-btn tr-btn--lg w-full justify-center">Get the Seat</button>
         </div>
         <div class="border-2 border-[var(--terra)] p-8 flex flex-col relative">
-          <span class="absolute -top-3 left-6 bg-[var(--terra)] text-white text-[10px] tracking-widest uppercase font-bold px-3 py-1">Most Thorough</span>
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg mb-2">Seat + 1:1 Call</p>
-          <p class="font-black text-[#0A0A0A] text-3xl mb-4">$199</p>
-          <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-8 flex-1">Your seat, plus a 30-minute 1:1 call with Rainers after the workshop.</p>
-          <button type="button" data-checkout="defense_workshop_call" class="tr-btn w-full justify-center">Get the Seat + Call</button>
+          <span class="absolute -top-3 left-6 bg-[var(--terra)] text-white text-xs tracking-widest uppercase font-bold px-3 py-1">Most Thorough</span>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-2">Seat + 1:1 Call</p>
+          <p class="font-black text-[#0A0A0A] text-4xl md:text-5xl mb-4">$199</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-8 flex-1">Your seat, plus a 30-minute 1:1 call with Rainers after the workshop.</p>
+          <button type="button" data-checkout="defense_workshop_call" class="tr-btn tr-btn--lg w-full justify-center">Get the Seat + Call</button>
         </div>
       </div>
 
-      <p class="text-[#0A0A0A]/40 text-xs mt-8">
+      <p class="text-[#0A0A0A]/60 text-sm mt-8">
         Already have the replay? <a href="/workshop-replay" class="underline hover:text-[#0A0A0A]/60">Watch the Workshop Replay on demand →</a>
       </p>
     </div>
@@ -111,11 +105,11 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
        before the event too, and that wording makes leads leave. */}
   <section id="workshop-replay-fallback" class="hidden bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 scroll-mt-20">
     <div class="max-w-[640px] mx-auto text-center">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-4">Workshop Replay</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl leading-[0.9] mb-6">
+      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-4">Workshop Replay</p>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-6">
         Watch the full workshop.
       </h2>
-      <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-8">
+      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-8">
         All {LIVE_WORKSHOP_DURATION_MINUTES} minutes, recorded. Same framework, on your own time.
       </p>
       <a href="/workshop-replay" class="tr-btn">Watch the Workshop Replay</a>
@@ -125,7 +119,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
   <!-- EARLY ACCESS WAITLIST -->
   <section class="bg-[var(--warm)] px-6 md:px-16 lg:px-24 py-12 md:py-16 border-t border-[#0A0A0A]/8">
     <div class="max-w-[640px] mx-auto text-center">
-      <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-5">Not ready yet? Get early access to the next date before seats open.</p>
+      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-5">Not ready yet? Get early access to the next date before seats open.</p>
       <form id="waitlist-form" class="flex flex-col sm:flex-row gap-3 justify-center">
         <input
           type="email"
@@ -133,9 +127,9 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
           required
           placeholder="your@email.com"
           autocomplete="email"
-          class="w-full sm:w-[280px] border border-[#0A0A0A]/15 bg-white px-5 py-3 text-[#0A0A0A] text-sm focus:border-[var(--terra)] focus:outline-none transition-colors duration-200 placeholder:text-[#0A0A0A]/30"
+          class="w-full sm:w-[280px] border border-[#0A0A0A]/15 bg-white px-5 py-3 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none transition-colors duration-200 placeholder:text-[#0A0A0A]/30"
         />
-        <button type="submit" id="waitlist-submit" class="tr-btn tr-btn--secondary shrink-0">
+        <button type="submit" id="waitlist-submit" class="tr-btn tr-btn--lg tr-btn--secondary shrink-0">
           Join the Waitlist
         </button>
       </form>
@@ -146,30 +140,30 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
 
   <!-- FAQ -->
   <section class="bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 border-b border-[#0A0A0A]/8">
-    <div class="max-w-[800px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-6">Questions</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl leading-tight mb-10">Common Questions</h2>
-      <div class="flex flex-col divide-y divide-[#0A0A0A]/10 border-t border-b border-[#0A0A0A]/10">
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-sm">
+    <div class="max-w-[1100px] mx-auto">
+      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">Questions</p>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-tight mb-10">Common Questions</h2>
+      <div class="max-w-[800px] flex flex-col divide-y divide-[#0A0A0A]/10 border-t border-b border-[#0A0A0A]/10">
+        <details class="group py-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             What if I can't make the live date?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/50 text-sm leading-relaxed mt-3">The replay is included with every seat, with permanent access after the live session.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">The replay is included with every seat, with permanent access after the live session.</p>
         </details>
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-sm">
+        <details class="group py-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             Do I need a camera?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/50 text-sm leading-relaxed mt-3">A camera is recommended for the Q&A portion. If you can't be on camera, the replay is still yours after the live date.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">A camera is recommended for the Q&A portion. If you can't be on camera, the replay is still yours after the live date.</p>
         </details>
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-sm">
+        <details class="group py-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             What platform is this on?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/50 text-sm leading-relaxed mt-3">Zoom. The link is sent by email after you get your seat.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Zoom. The link is sent by email after you get your seat.</p>
         </details>
       </div>
     </div>
@@ -177,8 +171,8 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
 
   <!-- ALREADY MISSED IT -->
   <section class="bg-[var(--warm)] px-6 md:px-16 lg:px-24 py-14 md:py-20 text-center">
-    <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-6">Missed a live session, or want to start with the recording?</p>
-    <a href="/workshop-replay" class="tr-btn tr-btn--secondary">Watch the Workshop Replay</a>
+    <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-6">Missed a live session, or want to start with the recording?</p>
+    <a href="/workshop-replay" class="tr-btn tr-btn--lg tr-btn--secondary">Watch the Workshop Replay</a>
   </section>
 
 </Layout>
