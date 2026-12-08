@@ -37,7 +37,10 @@ test('J1 home renders non-blank with hero and nav', async ({ page }) => {
 test('J2 nav CTA is blue fill and routes to /first-training', async ({ page }) => {
   await page.goto(smokeUrl('/'));
 
-  const cta = page.locator('a[href="/first-training"]').first();
+  // The nav's own "Free Guide" link now lives only inside the (closed) mobile
+  // drawer, so target the first *visible* /first-training CTA, i.e. the hero's
+  // "Free Training" button.
+  const cta = page.locator('a[href="/first-training"]:visible').first();
   await expect(cta).toBeVisible();
 
   const bg = await cta.evaluate(el =>

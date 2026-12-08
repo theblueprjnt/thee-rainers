@@ -16,21 +16,18 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: site
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
-        working-directory: site
 
       - name: Run smoke suite
         run: npx playwright test --config tests/smoke/playwright.config.ts
-        working-directory: site
         env:
           CI: true
 
@@ -40,7 +37,7 @@ jobs:
         with:
           name: smoke-artifacts-${{ github.sha }}
           path: |
-            site/tests/smoke/artifacts/
+            tests/smoke/artifacts/
           retention-days: 14
 
       - name: Alert on failure

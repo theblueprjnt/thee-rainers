@@ -318,6 +318,18 @@ export async function POST({ request, locals }: APIContext): Promise<Response> {
   }
 
   const emailLog = email.replace(/(.).*(@.*)/, '$1***$2');
+
+  // Smoke-test submissions (tests/smoke, J3) use smoke+<timestamp>@theerainers.com.
+  // That inbox doesn't exist, so every real send bounced and hurt Resend sender
+  // reputation, and each run left a junk Kit subscriber + Airtable lead. Validate
+  // and log as normal, then stop before any third-party side effect.
+  if (/^smoke\+\d+@theerainers\.com$/i.test(email)) {
+    console.log('[lead-capture] smoke submission, side effects skipped', { source, emailLog });
+    return isJson
+      ? jsonResponse({ success: true, smoke: true }, 200, headers)
+      : redirectResponse('/thank-you/footwork-blueprint');
+  }
+
   console.log('[lead-capture] submission', { source, emailLog });
 
   // ── Resend welcome email ─────────────────────────────────────────────
