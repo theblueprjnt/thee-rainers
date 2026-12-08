@@ -1,6 +1,12 @@
 {
   "name": "thee-rainers",
   "compatibility_date": "2026-04-15",
+  // Plain-text (non-secret) vars. Anything set as "Text" in the Cloudflare
+  // dashboard must also be listed here, or the next git-push deploy drops it.
+  // Kit tag IDs are not secrets. API keys stay as dashboard Secrets.
+  "vars": {
+    "KIT_FOOTWORK_TAG_ID": "27034408"
+  },
   "d1_databases": [
     {
       "binding": "WEBHOOK_EVENTS",

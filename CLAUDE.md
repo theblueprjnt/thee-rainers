@@ -49,7 +49,7 @@ git push           # deploys to Cloudflare Pages automatically (main branch)
 Visual verification: Chrome DevTools MCP screenshot at 390x844 after every change. Do not mark a task done from code alone.
 
 ## Stack
-Astro 6 on Cloudflare Pages/Workers. `@astrojs/cloudflare` adapter. Tailwind v4 (`@theme` CSS vars, no config file). All SSR API routes use `export const prerender = false` and `import { env as cfEnv } from 'cloudflare:workers'` for env vars. No wrangler.toml — managed via Cloudflare Pages dashboard.
+Astro 6 on Cloudflare Pages/Workers. `@astrojs/cloudflare` adapter. Tailwind v4 (`@theme` CSS vars, no config file). All SSR API routes use `export const prerender = false` and `import { env as cfEnv } from 'cloudflare:workers'` for env vars. Bindings (D1, KV) and non-secret plain-text vars live in `wrangler.jsonc`; secrets (API keys) live in the Cloudflare dashboard as Secrets. Any var added in the dashboard as "Text" must also be added to `wrangler.jsonc` "vars", or the next git-push deploy drops it.
 
 ## Brand rules — non-negotiable
 
@@ -172,7 +172,7 @@ GA4_MEASUREMENT_ID / GA4_API_SECRET — server-side GA4 purchase events via Meas
 ZOOM_WORKSHOP_URL            — set as of the Nov 29, 2026 Defense Workshop (that event has since passed).
 KIT_WORKSHOP_LIVE_TAG_ID / KIT_WORKSHOP_REVIEW_TAG_ID / KIT_WORKSHOP_CALL_TAG_ID — confirmed SET (wrangler secret list, 2026-12-04). Per-tier Defense Workshop Kit tags, used by both /defense-workshop and the newer /live-workshop (same create-checkout.ts lookupKeys: defense_workshop_standard, defense_workshop_call).
 KIT_WORKSHOP_WAITLIST_TAG_ID — set (21454867). Early-access waitlist tag, hardcoded in lead-capture.ts (not read from env like the others here -- inconsistent with this file's pattern, worth normalizing eventually). Used by /live-workshop's waitlist form (source: 'workshop-waitlist').
-KIT_FOOTWORK_TAG_ID          — NOT SET as of 2026-12-04. Added in stripe-webhook.ts (resolveProductTagId()) to replace a hardcoded tag ID (19807643) that was confirmed not to exist in Kit -- every Footwork Blueprint buyer had been silently failing to tag since whenever that ID was first set, with zero log output, because tagKit() never checks its fetch response. Create a real tag in Kit (Grow > Tags), paste the numeric ID here.
+KIT_FOOTWORK_TAG_ID          — SET 2026-12-08: 27034408, as a plain-text var in wrangler.jsonc "vars" (non-secret, so it survives git-push deploys). Previously NOT SET as of 2026-12-04. Added in stripe-webhook.ts (resolveProductTagId()) to replace a hardcoded tag ID (19807643) that was confirmed not to exist in Kit -- every Footwork Blueprint buyer had been silently failing to tag since whenever that ID was first set, with zero log output, because tagKit() never checks its fetch response. Create a real tag in Kit (Grow > Tags), paste the numeric ID here.
 KIT_MASTERCLASS_TAG_ID        — NOT SET as of 2026-12-04. Masterclass buyers were never tagged at all (not in the old KIT_PRODUCT_TAGS map, so they also skipped the generic KIT_MEMBER_TAG). Same fix pattern as KIT_FOOTWORK_TAG_ID above.
 KIT_WORKSHOP_REPLAY_TAG_ID    — NOT SET as of 2026-12-04. Workshop Replay buyers previously only got sequence enrollment (KIT_REPLAY_SEQ_ID), never a tag -- same fix pattern.
 ```
