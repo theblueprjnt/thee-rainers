@@ -5,7 +5,9 @@
   // dashboard must also be listed here, or the next git-push deploy drops it.
   // Kit tag IDs are not secrets. API keys stay as dashboard Secrets.
   "vars": {
-    "KIT_FOOTWORK_TAG_ID": "27034408"
+    "KIT_FOOTWORK_TAG_ID": "27034408",
+    "KIT_MASTERCLASS_TAG_ID": "27034409",
+    "KIT_WORKSHOP_REPLAY_TAG_ID": "27034411"
   },
   "d1_databases": [
     {
