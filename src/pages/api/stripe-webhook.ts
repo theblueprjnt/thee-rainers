@@ -7,6 +7,9 @@ import { sendTelegramAlert } from '../../lib/telegram';
 import { kitSubscriberId, addToKitSequence } from '../../lib/kit';
 import { getKitAccessToken } from '../../lib/kit-oauth';
 import { PRODUCTS } from '../../data/products.ts';
+import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_START_ISO } from '../../data/live-workshop.ts';
+// e.g. "Dec 26", for the confirmation subject line.
+const LIVE_WORKSHOP_SHORT_DATE = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }).format(new Date(LIVE_WORKSHOP_START_ISO));
 
 // ── D1 idempotency store ─────────────────────────────────────────────────────
 // Minimal shape for the WEBHOOK_EVENTS binding — avoids pulling in
@@ -595,12 +598,13 @@ async function sendGradeConfirmation(
   }
 }
 
-// ── Defense Workshop confirmation (Nov 29, 2026) ────────────────────────────
+// ── Live Workshop confirmation (date from src/data/live-workshop.ts) ───────
 // Three tiers share this one email builder, each tier adding its own section
 // below the shared Zoom/date block. Copy is limited to what the brief gave:
 // clip-submission window (Dec 6) and 7-day breakdown turnaround for the
 // review tier, Calendly booking for the call tier.
-const WORKSHOP_DATE_LABEL = 'Sunday, Nov 29, 12:00 PM ET';
+// Was hardcoded to the past Nov 29 event; now follows the current live date.
+const WORKSHOP_DATE_LABEL = LIVE_WORKSHOP_DATE_LABEL;
 const WORKSHOP_CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
 
 function buildWorkshopConfirmationHtml(
@@ -612,7 +616,7 @@ function buildWorkshopConfirmationHtml(
   const zoomUrl = env['ZOOM_WORKSHOP_URL'] ?? '';
   const zoomSection = zoomUrl
     ? `<p style="margin:0 0 24px;"><a href="${zoomUrl}" style="display:inline-block;background:#E11D2A;color:#fff;font-family:monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Join on Zoom</a></p>`
-    : `<p style="font-size:13px;color:#888;line-height:1.6;margin:0 0 24px;">The Zoom link is on its way in a separate email closer to Nov 29.</p>`;
+    : `<p style="font-size:13px;color:#888;line-height:1.6;margin:0 0 24px;">The Zoom link is on its way in a separate email before the session.</p>`;
 
   let tierSection = '';
   if (tier === 'review') {
@@ -623,7 +627,7 @@ function buildWorkshopConfirmationHtml(
   } else if (tier === 'call') {
     tierSection =
       `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">Your 1:1 call</p>` +
-      `<p style="font-size:13px;color:#0A0A0A;line-height:1.6;margin:0 0 12px;">Book your 30-minute call for any time after Nov 29.</p>` +
+      `<p style="font-size:13px;color:#0A0A0A;line-height:1.6;margin:0 0 12px;">Book your 30-minute call for any time after the workshop.</p>` +
       `<p style="margin:0 0 24px;"><a href="${WORKSHOP_CALENDLY_URL}" style="display:inline-block;background:#0A0A0A;color:#fff;font-family:monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Book Your Call</a></p>`;
   }
 
@@ -656,7 +660,7 @@ async function sendWorkshopConfirmation(
       body: JSON.stringify({
         from: 'Thee Rainers <rainers@theerainers.com>',
         to: [email],
-        subject: "You're in. Defense Workshop, Nov 29.",
+        subject: `You're in. Live Workshop, ${LIVE_WORKSHOP_SHORT_DATE}.`,
         html: buildWorkshopConfirmationHtml(tier, email, env),
         headers: {
           'List-Unsubscribe': `<mailto:rainers@theerainers.com?subject=unsubscribe>, <${unsubUrl}>`,
