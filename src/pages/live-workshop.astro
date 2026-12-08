@@ -2,7 +2,7 @@
 export const prerender = false;
 
 import Layout from '../layouts/Base.astro';
-import { LIVE_WORKSHOP_DATE_LABEL } from '../data/live-workshop.ts';
+import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../data/live-workshop.ts';
 ---
 <Layout
   title="Live Workshop | Thee Rainers"
@@ -26,7 +26,7 @@ import { LIVE_WORKSHOP_DATE_LABEL } from '../data/live-workshop.ts';
         </h1>
 
         <p class="text-white/65 text-base leading-relaxed mb-4 max-w-[520px]">
-          A live session on footwork, defense, and composure. Live Q&amp;A included. Every seat includes the replay.
+          A {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. Every seat includes the replay.
         </p>
 
         <p class="font-black text-white uppercase tracking-tight text-lg mb-1" id="workshop-date-label">{LIVE_WORKSHOP_DATE_LABEL}</p>
@@ -40,6 +40,8 @@ import { LIVE_WORKSHOP_DATE_LABEL } from '../data/live-workshop.ts';
 
         <div class="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-white/40 text-[10px] tracking-widest uppercase">
           <span>Live on Zoom</span>
+          <span aria-hidden="true">·</span>
+          <span>{LIVE_WORKSHOP_DURATION_MINUTES} Minutes</span>
           <span aria-hidden="true">·</span>
           <span class="text-white/55 font-bold">Replay Included</span>
         </div>
@@ -80,7 +82,7 @@ import { LIVE_WORKSHOP_DATE_LABEL } from '../data/live-workshop.ts';
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl leading-[0.9] mb-3">
         Get your seat.
       </h2>
-      <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. Live on Zoom. Every seat includes the replay.</p>
+      <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. {LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Zoom. Every seat includes the replay.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="border border-[#0A0A0A]/10 p-8 flex flex-col">
@@ -104,15 +106,17 @@ import { LIVE_WORKSHOP_DATE_LABEL } from '../data/live-workshop.ts';
     </div>
   </section>
 
-  <!-- REPLAY FALLBACK (shown once the workshop has ended) -->
-  <section id="workshop-ended" class="hidden bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 scroll-mt-20">
+  {/* REPLAY FALLBACK (swapped in by script after the live date). Keep the copy
+       replay-first, never "ended"/"over" wording: this text sits in the HTML
+       before the event too, and that wording makes leads leave. */}
+  <section id="workshop-replay-fallback" class="hidden bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 scroll-mt-20">
     <div class="max-w-[640px] mx-auto text-center">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-4">Live Workshop</p>
+      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-4">Workshop Replay</p>
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl leading-[0.9] mb-6">
-        The live session has ended.
+        Watch the full workshop.
       </h2>
       <p class="text-[#0A0A0A]/55 text-sm leading-relaxed mb-8">
-        The full recording is available now. Same framework, watch on your own time.
+        All {LIVE_WORKSHOP_DURATION_MINUTES} minutes, recorded. Same framework, on your own time.
       </p>
       <a href="/workshop-replay" class="tr-btn">Watch the Workshop Replay</a>
     </div>
@@ -237,7 +241,7 @@ import { LIVE_WORKSHOP_DATE_LABEL } from '../data/live-workshop.ts';
   function toggleWorkshopEnded(): void {
     const ended = Date.now() > LIVE_WORKSHOP_END_MS;
     const tickets = document.getElementById('tickets');
-    const endedSection = document.getElementById('workshop-ended');
+    const endedSection = document.getElementById('workshop-replay-fallback');
     const heroCta = document.getElementById('workshop-hero-cta') as HTMLButtonElement | null;
     if (!tickets || !endedSection) return;
     if (ended) {
