@@ -22,7 +22,7 @@ import HomeContact from '../components/blocks/HomeContact.astro';
     <div class="grid grid-cols-1 md:grid-cols-2 md:min-h-[100svh]">
 
       <!-- Copy -->
-      <div class="relative z-10 order-2 md:order-1 flex flex-col justify-center px-6 md:px-12 lg:px-16 py-14 md:justify-start md:pt-28 md:pb-10">
+      <div id="hero-options" class="relative z-10 order-2 md:order-1 flex flex-col justify-center px-6 md:px-12 lg:px-16 py-14 md:justify-start md:pt-28 md:pb-10 scroll-mt-20">
         <div class="md:max-w-[560px]">
           <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">
             Thee Rainers · Structured Boxing
@@ -59,6 +59,15 @@ import HomeContact from '../components/blocks/HomeContact.astro';
           aria-label="Rainers training footwork and bag work">
           <source src="/api/video?file=hero.mp4" type="video/mp4" />
         </video>
+        <!-- Mobile only: the film fills the first screen, so this jumps straight to the four options below it. -->
+        <div class="md:hidden absolute inset-x-0 bottom-16 flex justify-center pointer-events-none">
+          <a href="#hero-options" aria-label="See the options"
+            class="pointer-events-auto w-12 h-12 rounded-full border border-white/40 bg-black/50 text-white flex items-center justify-center">
+            <svg class="w-5 h-5 mt-1 motion-safe:animate-bounce" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+              <path d="M5 8l5 5 5-5" />
+            </svg>
+          </a>
+        </div>
         <p class="absolute bottom-6 left-6 text-white/70 text-[11px] md:text-sm tracking-widest uppercase font-bold">
           Rainers, in the work.
         </p>
