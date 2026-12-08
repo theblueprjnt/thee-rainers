@@ -1,7 +1,8 @@
 ---
-// Permanent 301 redirect — /workshop and /defense-workshop were two separate
-// pages for the same live event with independently drifting copy and pricing
-// logic. /defense-workshop is the correct, unconditionally-live version.
+// Permanent 301 redirect. /defense-workshop was the Nov 29, 2026 dated event
+// page; /live-workshop (added 2026-12-04) is the current evergreen-style
+// live-seat entry point and the one now surfaced in nav. Updated 2026-12-08
+// to point here instead.
 export const prerender = false;
-return Astro.redirect('/defense-workshop', 301);
+return Astro.redirect('/live-workshop', 301);
 ---
