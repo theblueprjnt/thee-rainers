@@ -391,3 +391,10 @@ Before deleting anything from `public/images`, grep every `.astro`/`.ts`/`.tsx`/
 
 ### 500 page reporting
 `/api/error-report` (POST) — forwards `{ source, url, referrer, timestamp }` to `MAKE_LEAD_WEBHOOK_URL`. Make filters on `source === "error-report"` to route to Rainers' inbox + Airtable log. Fire-and-forget; client shows "Reported." on success or failure.
+
+## Checkout flow + promos (added 2026-12-13)
+- Every `data-checkout` button first shows a one-field "Where should we send your access?" step (Base.astro, `trAskEmail`). Email is remembered on the device (`tr_checkout_email`) so it only shows once, prefills Stripe (`customer_email`), and fires a Telegram "Checkout started" alert. Optional unticked box = consent for one finish-later reminder (`metadata.reminder_consent=yes`).
+- Checkout sessions: `after_expiration.recovery` + 1h `expires_at`. Stripe's `consent_collection.promotions` is US-business-only and is rejected for this Latvian account; do not re-add it. create-checkout retries without the extras if Stripe rejects them.
+- Webhook `checkout.session.expired` -> reminder email via Resend (consent required, skips if bought since, max 1/person/day via hashed lock in `processed_stripe_events`). REQUIRES the Stripe webhook endpoint to subscribe to `checkout.session.expired`.
+- Promos live in `src/data/promos.ts` (page price + auto-applied Stripe coupon from one source). New Year Masterclass: $39 Dec 27 - Jan 4 ET, coupon `NEWYEAR2027_MASTERCLASS` ($18 off, once) must exist in live Stripe; if missing, checkout charges full price and Telegram alerts "PROMO BROKEN". /masterclass is now `prerender = false`. Dev preview: `?promo_now=2026-12-28` (dev only).
+- Workshop join link: `MEET_WORKSHOP_URL` (wrangler.jsonc var) overrides the `ZOOM_WORKSHOP_URL` secret.
