@@ -4,6 +4,7 @@ import Stripe from 'stripe';
 import { env as cfEnv } from 'cloudflare:workers';
 import { GRADE3_SEATS_TAKEN, GRADE3_MAX_SEATS } from '../../data/grade3-seats.ts';
 import { sendTelegramAlert } from '../../lib/telegram';
+import { activePromo } from '../../data/promos.ts';
 
 // ── Product catalog ───────────────────────────────────────────────────────
 // Single source of truth for Stripe Checkout Sessions across the site.
@@ -264,13 +265,38 @@ export async function POST({ request, locals }: { request: Request; locals: unkn
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
     };
 
+    // Time-boxed promo (src/data/promos.ts): the page shows the promo price,
+    // so apply the coupon here automatically. Stripe forbids combining
+    // `discounts` with allow_promotion_codes, so that flag is dropped.
+    const promo = activePromo(lookupKey);
+    if (promo) {
+      delete sessionParams.allow_promotion_codes;
+      sessionParams.discounts = [{ coupon: promo.couponId }];
+      recoveryParams.after_expiration = { recovery: { enabled: true, allow_promotion_codes: false } };
+    }
+
     let session: Stripe.Checkout.Session;
     try {
       session = await stripe.checkout.sessions.create({ ...sessionParams, ...recoveryParams });
     } catch (recoveryErr) {
-      // Never let the recovery extras block a sale: retry the plain session.
-      console.error('[create-checkout] recovery params rejected, retrying without:', recoveryErr instanceof Error ? recoveryErr.message : String(recoveryErr));
-      session = await stripe.checkout.sessions.create(sessionParams);
+      // Never let the extras block a sale. 1st retry: drop recovery.
+      console.error('[create-checkout] full params rejected, retrying without recovery:', recoveryErr instanceof Error ? recoveryErr.message : String(recoveryErr));
+      try {
+        session = await stripe.checkout.sessions.create(sessionParams);
+      } catch (discountErr) {
+        if (!promo) throw discountErr;
+        // 2nd retry: the promo coupon itself failed (missing/expired). Sell at
+        // full price rather than lose the sale, and tell Rainers loudly.
+        const why = discountErr instanceof Error ? discountErr.message : String(discountErr);
+        console.error('[create-checkout] PROMO COUPON FAILED, charging full price:', why);
+        waitUntil(sendTelegramAlert(
+          e['TELEGRAM_BOT_TOKEN'] ?? '', e['TELEGRAM_CHAT_ID'] ?? '',
+          `PROMO BROKEN: coupon ${promo.couponId} rejected for ${lookupKey}, buyer sees $${promo.promoPrice} on the page but checkout is full price. ${why}`,
+        ).catch(() => {}));
+        delete sessionParams.discounts;
+        sessionParams.allow_promotion_codes = true;
+        session = await stripe.checkout.sessions.create(sessionParams);
+      }
     }
 
     if (customerEmail) {
