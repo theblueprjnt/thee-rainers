@@ -7,7 +7,10 @@
   "vars": {
     "KIT_FOOTWORK_TAG_ID": "27034408",
     "KIT_MASTERCLASS_TAG_ID": "27034409",
-    "KIT_WORKSHOP_REPLAY_TAG_ID": "27034411"
+    "KIT_WORKSHOP_REPLAY_TAG_ID": "27034411",
+    // Live workshop join link (Google Meet, set 2026-12-13). Read by the
+    // workshop confirmation email; overrides the ZOOM_WORKSHOP_URL secret.
+    "MEET_WORKSHOP_URL": "https://meet.google.com/egr-zxux-tjd"
   },
   "d1_databases": [
     {

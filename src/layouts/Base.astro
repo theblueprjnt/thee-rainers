@@ -238,6 +238,74 @@ const siteSchema = JSON.stringify({
         });
       });
 
+      // ── Pre-checkout email step ───────────────────────────────────────────
+      // One field: "Where should we send your access?" The email prefills
+      // Stripe (so it is never typed twice) and makes abandoned-checkout
+      // reminders possible. Remembered on this device, so the step only
+      // shows once. Dismissing it simply cancels; nothing else changes.
+      var TR_EMAIL_KEY = 'tr_checkout_email';
+      var TR_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      function trStoredEmail() {
+        try { var v = localStorage.getItem(TR_EMAIL_KEY) || ''; return TR_EMAIL_RE.test(v) ? v : ''; } catch (e3) { return ''; }
+      }
+      // Catch the classic domain typos before Stripe locks the email in.
+      var TR_DOMAIN_FIX = { 'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gmail.co':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','yaho.com':'yahoo.com','yahoo.co':'yahoo.com','icloud.co':'icloud.com','iclod.com':'icloud.com','outlok.com':'outlook.com' };
+      function trAskEmail() {
+        return new Promise(function (resolve) {
+          var wrap = document.createElement('div');
+          wrap.setAttribute('role', 'dialog');
+          wrap.setAttribute('aria-modal', 'true');
+          wrap.setAttribute('aria-labelledby', 'tr-co-title');
+          wrap.style.cssText = 'position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,0.6);';
+          wrap.innerHTML =
+            '<form novalidate style="position:relative;width:100%;max-width:420px;background:#fff;color:#0A0A0A;padding:32px 28px 24px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">' +
+              '<button type="button" data-co-close aria-label="Close" style="position:absolute;top:10px;right:12px;background:none;border:0;font-size:24px;line-height:1;color:#999;cursor:pointer;padding:6px;">&times;</button>' +
+              '<p id="tr-co-title" style="font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;font-size:22px;line-height:1.1;margin:0 0 8px;">Where should we send your access?</p>' +
+              '<p style="font-size:14px;color:#666;margin:0 0 18px;line-height:1.5;">Then straight to secure checkout.</p>' +
+              '<input type="email" required autocomplete="email" inputmode="email" placeholder="your@email.com" aria-label="Email address" style="width:100%;box-sizing:border-box;border:1px solid rgba(10,10,10,0.2);padding:14px 16px;font-size:16px;margin:0 0 6px;outline-color:#2348C6;" />' +
+              '<p data-co-msg style="font-size:13px;color:#C81E1E;min-height:18px;margin:0 0 10px;"></p>' +
+              '<button type="submit" class="tr-btn" style="width:100%;justify-content:center;font-size:0.875rem;padding:1.1rem 1.5rem;">Continue to checkout →</button>' +
+              '<p style="font-size:12px;color:#999;margin:12px 0 0;text-align:center;">Secure checkout via Stripe</p>' +
+            '</form>';
+          document.body.appendChild(wrap);
+          var form = wrap.querySelector('form');
+          var input = wrap.querySelector('input');
+          var msg = wrap.querySelector('[data-co-msg]');
+          var prevOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          var lastWarned = '';
+          function done(val) {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = prevOverflow;
+            wrap.remove();
+            resolve(val);
+          }
+          function onKey(ev) { if (ev.key === 'Escape') done(null); }
+          document.addEventListener('keydown', onKey);
+          wrap.addEventListener('click', function (ev) { if (ev.target === wrap) done(null); });
+          wrap.querySelector('[data-co-close]').addEventListener('click', function () { done(null); });
+          input.addEventListener('input', function () { msg.textContent = ''; });
+          form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var v = (input.value || '').trim();
+            if (!TR_EMAIL_RE.test(v)) { msg.textContent = 'Enter a valid email address.'; input.focus(); return; }
+            var at = v.lastIndexOf('@');
+            var fix = TR_DOMAIN_FIX[v.slice(at + 1).toLowerCase()];
+            if (fix && lastWarned !== v) {
+              lastWarned = v; // a second submit with the same value keeps it
+              var suggestion = v.slice(0, at + 1) + fix;
+              msg.innerHTML = 'Did you mean <button type="button" data-co-fix style="background:none;border:0;padding:0;color:#2348C6;text-decoration:underline;cursor:pointer;font:inherit;">' + suggestion.replace(/[<&"]/g, '') + '</button>? Press continue again to keep yours.';
+              msg.querySelector('[data-co-fix]').addEventListener('click', function () { input.value = suggestion; msg.textContent = ''; input.focus(); });
+              return;
+            }
+            try { localStorage.setItem(TR_EMAIL_KEY, v); } catch (e4) {}
+            try { window.trackEvent('checkout_email_step', { detail: 'submitted' }); } catch (e5) {}
+            done(v);
+          });
+          setTimeout(function () { input.focus(); }, 30);
+        });
+      }
+
       // ── Site-wide Checkout Session handler ────────────────────────────────
       // Any <button data-checkout="LOOKUP_KEY"> on any page calls
       // /api/create-checkout and redirects to the Stripe Checkout URL.
@@ -249,6 +317,12 @@ const siteSchema = JSON.stringify({
           btn.addEventListener('click', async function () {
             var key = btn.dataset.checkout;
             if (!key) return;
+            if (btn.disabled) return;
+            var customerEmail = trStoredEmail();
+            if (!customerEmail) {
+              customerEmail = await trAskEmail();
+              if (!customerEmail) return; // closed the step: stay on the page
+            }
             // Yield before any synchronous DOM work — keeps INP low
             await new Promise(function(r) { setTimeout(r, 0); });
             var originalHTML = btn.innerHTML;
@@ -272,7 +346,7 @@ const siteSchema = JSON.stringify({
               var res = await fetch('/api/create-checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ lookupKey: key }),
+                body: JSON.stringify({ lookupKey: key, customerEmail: customerEmail }),
               });
               var data = await res.json();
               if (data && data.url) {

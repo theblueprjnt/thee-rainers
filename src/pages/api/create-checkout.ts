@@ -3,6 +3,7 @@ export const prerender = false;
 import Stripe from 'stripe';
 import { env as cfEnv } from 'cloudflare:workers';
 import { GRADE3_SEATS_TAKEN, GRADE3_MAX_SEATS } from '../../data/grade3-seats.ts';
+import { sendTelegramAlert } from '../../lib/telegram';
 
 // ── Product catalog ───────────────────────────────────────────────────────
 // Single source of truth for Stripe Checkout Sessions across the site.
@@ -197,13 +198,22 @@ const PRODUCTS: Record<string, ProductConfig> = {
 // the same source to render "X of 5" instead of duplicating the number.
 const GRADE3_LOOKUP_KEYS = new Set(['grade3', 'grade3_plan']);
 
-export async function POST({ request }: { request: Request }): Promise<Response> {
+export async function POST({ request, locals }: { request: Request; locals: unknown }): Promise<Response> {
+  const cfCtx = (locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } }).cfContext;
+  const waitUntil = cfCtx
+    ? (p: Promise<unknown>) => cfCtx.waitUntil(p)
+    : (p: Promise<unknown>) => { p.catch(() => {}); };
   const e = cfEnv as unknown as Record<string, string>;
   const siteUrl = e['SITE_URL'] ?? 'https://theerainers.com';
   const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': siteUrl };
 
   try {
-    const { lookupKey, customerEmail } = await request.json() as { lookupKey: string; customerEmail?: string };
+    const body = await request.json() as { lookupKey: string; customerEmail?: string };
+    const lookupKey = body.lookupKey;
+    // From the pre-checkout "where should we send your access?" step (Base.astro).
+    // Prefills Stripe's email field so the buyer never types it twice.
+    const rawEmail = (body.customerEmail ?? '').trim();
+    const customerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) && rawEmail.length <= 254 ? rawEmail : '';
     const product = PRODUCTS[lookupKey];
     if (!product) {
       return new Response(JSON.stringify({ error: 'unknown lookupKey' }), { status: 400, headers });
@@ -239,7 +249,33 @@ export async function POST({ request }: { request: Request }): Promise<Response>
       sessionParams.payment_intent_data = { metadata: { lookup_key: lookupKey } };
     }
 
-    const session = await stripe.checkout.sessions.create(sessionParams);
+    // Abandoned-checkout recovery: Stripe shows its own promotional-consent
+    // checkbox (checked or unchecked by the buyer's country), and an expired
+    // session carries a "resume checkout" URL. stripe-webhook.ts emails it on
+    // checkout.session.expired, only when consent was given. 1-hour expiry
+    // (Stripe minimum is 30 min) so the reminder lands while intent is warm.
+    const recoveryParams: Partial<Stripe.Checkout.SessionCreateParams> = {
+      consent_collection: { promotions: 'auto' },
+      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
+      expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
+    };
+
+    let session: Stripe.Checkout.Session;
+    try {
+      session = await stripe.checkout.sessions.create({ ...sessionParams, ...recoveryParams });
+    } catch (recoveryErr) {
+      // Never let the recovery extras block a sale: retry the plain session.
+      console.error('[create-checkout] recovery params rejected, retrying without:', recoveryErr instanceof Error ? recoveryErr.message : String(recoveryErr));
+      session = await stripe.checkout.sessions.create(sessionParams);
+    }
+
+    if (customerEmail) {
+      waitUntil(sendTelegramAlert(
+        e['TELEGRAM_BOT_TOKEN'] ?? '',
+        e['TELEGRAM_CHAT_ID'] ?? '',
+        `Checkout started: ${lookupKey}, ${customerEmail}`,
+      ).catch(() => {}));
+    }
 
     return new Response(JSON.stringify({ url: session.url }), { headers });
   } catch (err) {

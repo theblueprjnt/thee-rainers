@@ -613,10 +613,12 @@ function buildWorkshopConfirmationHtml(
   env: Record<string, string>,
 ): string {
   const unsubUrl = `${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}`;
-  const zoomUrl = env['ZOOM_WORKSHOP_URL'] ?? '';
+  // MEET_WORKSHOP_URL (plain var in wrangler.jsonc) replaced Zoom for the Dec 26
+  // workshop; ZOOM_WORKSHOP_URL (Secret) stays as the fallback.
+  const zoomUrl = env['MEET_WORKSHOP_URL'] || env['ZOOM_WORKSHOP_URL'] || '';
   const zoomSection = zoomUrl
-    ? `<p style="margin:0 0 24px;"><a href="${zoomUrl}" style="display:inline-block;background:#E11D2A;color:#fff;font-family:monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Join on Zoom</a></p>`
-    : `<p style="font-size:13px;color:#888;line-height:1.6;margin:0 0 24px;">The Zoom link is on its way in a separate email before the session.</p>`;
+    ? `<p style="margin:0 0 24px;"><a href="${zoomUrl}" style="display:inline-block;background:#E11D2A;color:#fff;font-family:monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Join the live session</a></p>`
+    : `<p style="font-size:13px;color:#888;line-height:1.6;margin:0 0 24px;">The join link is on its way in a separate email before the session.</p>`;
 
   let tierSection = '';
   if (tier === 'review') {
@@ -706,6 +708,86 @@ function buildCanceledHtml(email: string): string {
     `<p style="font-size:11px;text-align:center;margin:0;"><a href="${unsubUrl}" style="color:#ccc;text-decoration:underline;">Unsubscribe</a></p>` +
     `</div>`
   );
+}
+
+// ── Abandoned-checkout reminder ────────────────────────────────────────────
+// Fires on checkout.session.expired. create-checkout.ts sets
+// consent_collection.promotions='auto' + after_expiration.recovery and a
+// 1-hour expiry, so this lands about an hour after someone leaves Stripe.
+// Sent only when: Stripe recorded promotional consent, we have an email,
+// the person hasn't bought since, and they haven't had a reminder today.
+function buildRecoveryHtml(productName: string, recoveryUrl: string, email: string): string {
+  const unsubUrl = `${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}`;
+  return (
+    `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:540px;margin:0 auto;padding:32px 24px;color:#0A0A0A;">` +
+    `<div style="text-align:center;margin:0 0 28px;"><img src="${SITE_URL}/images/trb-logo-nobg.png" alt="Thee Rainers" width="72" style="height:auto;display:inline-block;" /></div>` +
+    `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">Hey,</p>` +
+    `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">You were one step away from ${productName}. I saved your spot, so you can pick up right where you left off.</p>` +
+    `<p style="margin:0 0 24px;"><a href="${recoveryUrl}" style="display:inline-block;background:#2348C6;color:#fff;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Finish checkout</a></p>` +
+    `<p style="font-size:14px;color:#555;line-height:1.6;margin:0 0 16px;">If something stopped you, a question, the price, anything, just reply. I read every reply.</p>` +
+    `<p style="font-size:15px;line-height:1.6;margin:0 0 4px;">Keep winning,</p>` +
+    `<p style="font-size:15px;line-height:1.6;margin:0 0 28px;">Rainers</p>` +
+    `<div style="text-align:center;margin:0 0 12px;"><img src="${SITE_URL}/images/trb-logo-nobg.png" alt="" width="100" style="height:auto;display:inline-block;" /></div>` +
+    `<p style="font-size:11px;text-align:center;margin:0;color:#bbb;">You're getting this because you started a checkout at theerainers.com. <a href="${unsubUrl}" style="color:#bbb;text-decoration:underline;">Unsubscribe</a></p>` +
+    `</div>`
+  );
+}
+
+async function handleExpiredCheckout(
+  stripe: Stripe,
+  session: Stripe.Checkout.Session,
+  db: D1Database,
+  resendKey: string,
+): Promise<void> {
+  const email = session.customer_details?.email ?? session.customer_email ?? '';
+  const recoveryUrl = session.after_expiration?.recovery?.url ?? '';
+  const consented = session.consent?.promotions === 'opt_in';
+  const emailLog = email.replace(/(.).*(@.*)/, '$1***$2');
+  if (!email || !recoveryUrl || !consented || !resendKey) {
+    console.log('[stripe-webhook] expired checkout, no reminder', { email: !!email, recoveryUrl: !!recoveryUrl, consented });
+    return;
+  }
+  // Bought since (e.g. retried in a new tab)? Then stay quiet.
+  const later = await stripe.checkout.sessions.list({
+    customer_details: { email }, status: 'complete', created: { gte: session.created }, limit: 1,
+  });
+  if (later.data.length > 0) {
+    console.log('[stripe-webhook] expired checkout already converted, no reminder', emailLog);
+    return;
+  }
+  // One reminder per person per day, reusing the event-id table as the lock.
+  // The key is a hash so no plain email is stored in D1.
+  const day = new Date().toISOString().slice(0, 10);
+  const lockId = `recovery:${await sha256hex(email.toLowerCase())}:${day}`;
+  try {
+    await db.prepare('INSERT INTO processed_stripe_events (event_id, event_type, processed_at) VALUES (?, ?, ?)')
+      .bind(lockId, 'recovery_email', Date.now()).run();
+  } catch (err) {
+    if (String(err).includes('UNIQUE constraint failed')) {
+      console.log('[stripe-webhook] recovery reminder already sent today', emailLog);
+      return;
+    }
+    throw err;
+  }
+  const lookupKey = session.metadata?.lookup_key ?? '';
+  const productName = PRODUCTS[lookupKey]?.displayName ?? 'your order';
+  const unsubUrl = `${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}`;
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Rainers <rainers@theerainers.com>',
+      to: [email],
+      subject: `Still want ${productName}?`,
+      html: buildRecoveryHtml(productName, recoveryUrl, email),
+      headers: {
+        'List-Unsubscribe': `<mailto:rainers@theerainers.com?subject=unsubscribe>, <${unsubUrl}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    }),
+  });
+  if (!res.ok) console.error('[stripe-webhook] recovery email failed', res.status, await res.text());
+  else console.log('[stripe-webhook] recovery email sent', { lookupKey, email: emailLog });
 }
 
 async function sendResendDelivery(
@@ -1043,6 +1125,11 @@ export async function POST({ request }: APIContext): Promise<Response> {
     }
 
     // ── subscription renewal ────────────────────────────────────────────────
+    // ── abandoned checkout ──────────────────────────────────────────────────
+    if (event.type === 'checkout.session.expired') {
+      await handleExpiredCheckout(stripe, event.data.object as Stripe.Checkout.Session, db, resendKey);
+    }
+
     if (event.type === 'invoice.payment_succeeded') {
       const invoice = event.data.object as Stripe.Invoice;
       if (invoice.billing_reason !== 'subscription_cycle') {
