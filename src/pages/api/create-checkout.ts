@@ -208,7 +208,7 @@ export async function POST({ request, locals }: { request: Request; locals: unkn
   const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': siteUrl };
 
   try {
-    const body = await request.json() as { lookupKey: string; customerEmail?: string };
+    const body = await request.json() as { lookupKey: string; customerEmail?: string; reminderConsent?: boolean };
     const lookupKey = body.lookupKey;
     // From the pre-checkout "where should we send your access?" step (Base.astro).
     // Prefills Stripe's email field so the buyer never types it twice.
@@ -236,7 +236,11 @@ export async function POST({ request, locals }: { request: Request; locals: unkn
       ...(customerEmail ? { customer_email: customerEmail } : {}),
       success_url: `${siteUrl}${product.successPath}${successSeparator}session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}${product.cancelPath}`,
-      metadata: { lookup_key: lookupKey },
+      metadata: {
+        lookup_key: lookupKey,
+        // Ticked the optional 'email me a link to finish later' box.
+        ...(customerEmail && body.reminderConsent === true ? { reminder_consent: 'yes' } : {}),
+      },
       ...(product.optionalItems ? { optional_items: product.optionalItems } : {}),
       ...(product.collectShipping
         ? { shipping_address_collection: { allowed_countries: [...ALL_SHIPPING_COUNTRIES] } }
@@ -249,13 +253,13 @@ export async function POST({ request, locals }: { request: Request; locals: unkn
       sessionParams.payment_intent_data = { metadata: { lookup_key: lookupKey } };
     }
 
-    // Abandoned-checkout recovery: Stripe shows its own promotional-consent
-    // checkbox (checked or unchecked by the buyer's country), and an expired
-    // session carries a "resume checkout" URL. stripe-webhook.ts emails it on
-    // checkout.session.expired, only when consent was given. 1-hour expiry
-    // (Stripe minimum is 30 min) so the reminder lands while intent is warm.
+    // Abandoned-checkout recovery: an expired session carries a "resume
+    // checkout" URL, which stripe-webhook.ts emails on checkout.session.expired
+    // only when metadata.reminder_consent is set. (Stripe's own
+    // consent_collection.promotions is US-business-only, so it was rejected
+    // for this Latvian account.) 1-hour expiry (Stripe minimum 30 min) so the
+    // reminder lands while intent is warm.
     const recoveryParams: Partial<Stripe.Checkout.SessionCreateParams> = {
-      consent_collection: { promotions: 'auto' },
       after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
     };

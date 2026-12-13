@@ -712,9 +712,9 @@ function buildCanceledHtml(email: string): string {
 
 // ── Abandoned-checkout reminder ────────────────────────────────────────────
 // Fires on checkout.session.expired. create-checkout.ts sets
-// consent_collection.promotions='auto' + after_expiration.recovery and a
-// 1-hour expiry, so this lands about an hour after someone leaves Stripe.
-// Sent only when: Stripe recorded promotional consent, we have an email,
+// after_expiration.recovery and a 1-hour expiry, so this lands about an hour
+// after someone leaves Stripe. Sent only when: the buyer ticked the optional
+// reminder box (metadata.reminder_consent), we have an email,
 // the person hasn't bought since, and they haven't had a reminder today.
 function buildRecoveryHtml(productName: string, recoveryUrl: string, email: string): string {
   const unsubUrl = `${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}`;
@@ -741,7 +741,8 @@ async function handleExpiredCheckout(
 ): Promise<void> {
   const email = session.customer_details?.email ?? session.customer_email ?? '';
   const recoveryUrl = session.after_expiration?.recovery?.url ?? '';
-  const consented = session.consent?.promotions === 'opt_in';
+  // Our own opt-in (pre-checkout step) or, for US accounts, Stripe's box.
+  const consented = session.metadata?.reminder_consent === 'yes' || session.consent?.promotions === 'opt_in';
   const emailLog = email.replace(/(.).*(@.*)/, '$1***$2');
   if (!email || !recoveryUrl || !consented || !resendKey) {
     console.log('[stripe-webhook] expired checkout, no reminder', { email: !!email, recoveryUrl: !!recoveryUrl, consented });
