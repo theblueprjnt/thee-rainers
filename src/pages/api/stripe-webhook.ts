@@ -771,7 +771,9 @@ async function handleExpiredCheckout(
     throw err;
   }
   const lookupKey = session.metadata?.lookup_key ?? '';
-  const productName = PRODUCTS[lookupKey]?.displayName ?? 'your order';
+  const rawName = PRODUCTS[lookupKey]?.displayName ?? '';
+  // "the Masterclass", "The Footwork Blueprint", or a generic fallback.
+  const productName = !rawName ? 'your order' : /^the\s/i.test(rawName) ? rawName : `the ${rawName}`;
   const unsubUrl = `${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}`;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
