@@ -19,9 +19,16 @@ import type { APIContext } from 'astro';
 import { env as cfEnv } from 'cloudflare:workers';
 import { addToKitSequence } from '../../lib/kit';
 import { sendTelegramAlert } from '../../lib/telegram';
+import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../../data/live-workshop.ts';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const KIT_NURTURE_SEQUENCE_ID = '2814253';
 const KIT_WORKSHOP_WAITLIST_TAG_ID = '21454867';
+// Free Dec 26 live workshop registrations (switched from $49 to free 2026-12-16).
+const KIT_WORKSHOP_FREE_TAG_ID = '27469089';
+// Short welcome sequence (6 emails, 10 days) written 2026-12-16 for short-form
+// video signups. Its day-0 email delivers the session plan PDF, so first-training
+// gets no Resend welcome (it would arrive twice).
+const KIT_SHORT_WELCOME_SEQUENCE_ID = '3017829';
 
 function corsHeaders(origin: string): Record<string, string> {
   return {
@@ -140,6 +147,17 @@ ${FUNNEL_MAP}`,
 <p style="font-size:13px;color:#888;margin:0 0 4px;">Keep winning,</p>
 <p style="font-size:13px;color:#888;margin:0;">Rainers</p>`,
   },
+  'live-workshop-free': {
+    subject: `You're in. Free live workshop, ${LIVE_WORKSHOP_DATE_LABEL.replace(/^\w+, /, '')}.`,
+    body: `<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">Your seat is saved.</p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 8px;"><strong>${LIVE_WORKSHOP_DATE_LABEL}</strong></p>
+<p style="font-size:14px;line-height:1.8;color:#555;margin:0 0 24px;">${LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Footwork, defense, and staying loose under pressure, with live Q&amp;A at the end.</p>
+<p style="margin:0 0 24px;"><a href="{{MEET_URL}}" style="display:inline-block;background:#E11D2A;color:#fff;font-family:monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Join the live session →</a></p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">Keep this email, the button above is your way in. Use it a few minutes before we start. A camera is welcome for the Q&amp;A but not required.</p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">Reply and tell me the one thing you want fixed in your boxing. I'll build the Q&amp;A around the answers.</p>
+<p style="font-size:13px;color:#888;margin:0 0 4px;">Keep winning,</p>
+<p style="font-size:13px;color:#888;margin:0;">Rainers</p>`,
+  },
   'first-training': {
     subject: 'Your First Boxing Training Session Plan',
     hideTopLogo: true,
@@ -151,10 +169,13 @@ ${FUNNEL_MAP}`,
   },
 };
 
-// Sources that receive the nurture sequence. Q&A and safe-boxing are excluded.
-const SEQUENCE_SOURCES = new Set([
-  'footwork-foundation', 'popup-footwork-blueprint', 'footwork-blueprint',
-]);
+// Which Kit sequence each source is enrolled in. Sources not listed get none.
+const SEQUENCE_FOR_SOURCE: Record<string, string> = {
+  'footwork-foundation': KIT_NURTURE_SEQUENCE_ID,
+  'popup-footwork-blueprint': KIT_NURTURE_SEQUENCE_ID,
+  'footwork-blueprint': KIT_NURTURE_SEQUENCE_ID,
+  'first-training': KIT_SHORT_WELCOME_SEQUENCE_ID,
+};
 
 // Maps alias sources to their WELCOME_CONFIG key.
 function resolveEmailSource(source: string): string {
@@ -175,16 +196,23 @@ function wrapEmail(body: string, email = '', siteUrl = 'https://theerainers.com'
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:40px 24px;color:#0A0A0A;background:#ffffff;">${topLogo}${body}${bottomLogo}${socialLinks}${unsubFooter}</div>`;
 }
 
-async function sendResendWelcome(resendKey: string, email: string, source: string, siteUrl = 'https://theerainers.com'): Promise<void> {
+async function sendResendWelcome(resendKey: string, email: string, source: string, siteUrl = 'https://theerainers.com', meetUrl = ''): Promise<void> {
+  // first-training: the Kit short welcome sequence's day-0 email delivers the PDF.
+  if (SEQUENCE_FOR_SOURCE[source] === KIT_SHORT_WELCOME_SEQUENCE_ID) return;
   const cfg = WELCOME_CONFIG[resolveEmailSource(source)];
   if (!resendKey || !cfg) return;
+  if (cfg.body.includes('{{MEET_URL}}') && !meetUrl) {
+    console.error('[lead-capture] MEET_WORKSHOP_URL not set, workshop confirmation NOT sent', { source });
+    return;
+  }
+  const body = cfg.body.replaceAll('{{MEET_URL}}', meetUrl);
 
   // Immediate welcome email
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Rainers <rainers@theerainers.com>', to: [email], subject: cfg.subject, html: wrapEmail(cfg.body, email, siteUrl, cfg.hideTopLogo), headers: { 'List-Unsubscribe': `<mailto:rainers@theerainers.com?subject=unsubscribe>, <${siteUrl}/api/unsubscribe?email=${encodeURIComponent(email)}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }),
+      body: JSON.stringify({ from: 'Rainers <rainers@theerainers.com>', to: [email], subject: cfg.subject, html: wrapEmail(body, email, siteUrl, cfg.hideTopLogo), headers: { 'List-Unsubscribe': `<mailto:rainers@theerainers.com?subject=unsubscribe>, <${siteUrl}/api/unsubscribe?email=${encodeURIComponent(email)}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }),
     });
     if (!res.ok) console.error('[lead-capture] Resend welcome failed', res.status, await res.text());
     else console.log('[lead-capture] Resend welcome sent', { source });
@@ -352,18 +380,20 @@ export async function POST({ request, locals }: APIContext): Promise<Response> {
     console.warn('[lead-capture] AIRTABLE_BASE_ID not set — lead will NOT be saved to Airtable', { source, emailLog });
   }
 
-  const shouldEnrollSequence = SEQUENCE_SOURCES.has(source);
+  const sequenceId = SEQUENCE_FOR_SOURCE[source] ?? '';
 
   // All background I/O registered with waitUntil so Cloudflare keeps the
   // Worker alive until every promise settles — not killed on response return.
   waitUntil(Promise.all([
-    sendResendWelcome(resendKey, email, source, e['SITE_URL'] ?? 'https://theerainers.com').catch(() => {}),
+    sendResendWelcome(resendKey, email, source, e['SITE_URL'] ?? 'https://theerainers.com', e['MEET_WORKSHOP_URL'] ?? '').catch(() => {}),
     kitKey
       ? (async () => {
           // workshop-waitlist uses its own dedicated tag, not the general lead tag
           const resolvedTagId = source === 'workshop-waitlist'
             ? KIT_WORKSHOP_WAITLIST_TAG_ID
-            : kitTagId;
+            : source === 'live-workshop-free'
+              ? KIT_WORKSHOP_FREE_TAG_ID
+              : kitTagId;
           const subId = resolvedTagId
             ? await kitApplyTag(kitKey, email, full_name, resolvedTagId).catch((err) => {
                 console.warn('[lead-capture] Kit tag failed', { emailLog, err: String(err) });
@@ -374,8 +404,8 @@ export async function POST({ request, locals }: APIContext): Promise<Response> {
                 return null;
               });
           // No sequence enrollment for workshop-waitlist
-          if (subId && shouldEnrollSequence && source !== 'workshop-waitlist') {
-            await addToKitSequence(kitKey, email, KIT_NURTURE_SEQUENCE_ID).catch((err) =>
+          if (subId && sequenceId) {
+            await addToKitSequence(kitKey, email, sequenceId).catch((err) =>
               console.warn('[lead-capture] Kit enroll failed', { emailLog, err: String(err) }),
             );
           }

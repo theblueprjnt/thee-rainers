@@ -6,21 +6,21 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
 ---
 <Layout
   title="Live Workshop | Thee Rainers"
-  description="A live workshop on footwork, defense, and composure. Remove stiffness in boxing. Live Q&A included, replay included with every seat.">
+  description="A free live workshop on footwork, defense, and composure. Remove stiffness in boxing. 90 minutes on Google Meet, live Q&A included.">
 
   <!-- HERO: copy left, session-details card right (stacks on mobile) -->
   <section class="bg-[#0A0A0A] px-6 md:px-16 lg:px-24 pt-28 md:pt-36 pb-16 md:pb-24">
     <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-12 lg:gap-16 items-center">
       <div>
         <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">
-          Live Workshop · {LIVE_WORKSHOP_DURATION_MINUTES} Minutes
+          Free Live Workshop · {LIVE_WORKSHOP_DURATION_MINUTES} Minutes
         </p>
         <h1 class="font-black text-white uppercase tracking-tighter leading-[0.85] mb-8"
           style="font-size: clamp(3rem, 7vw, 5.75rem);">
           Remove stiffness<br/>in boxing.
         </h1>
         <p class="text-white/80 text-lg md:text-xl leading-relaxed max-w-[540px]">
-          A {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. Every seat includes the replay.
+          A free {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. Save your seat and the join link lands in your inbox.
         </p>
       </div>
 
@@ -33,12 +33,21 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
           <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Length</dt><dd class="text-white font-bold">{LIVE_WORKSHOP_DURATION_MINUTES} minutes</dd></div>
           <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Where</dt><dd class="text-white font-bold">Live on Google Meet</dd></div>
           <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Q&amp;A</dt><dd class="text-white font-bold">Live, included</dd></div>
-          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Replay</dt><dd class="text-white font-bold">Included</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Price</dt><dd class="text-white font-bold">Free</dd></div>
         </dl>
 
-        <button type="button" data-checkout="defense_workshop_standard" class="tr-btn tr-btn--lg w-full justify-center" id="workshop-hero-cta">
-          Get Your Seat · $49
-        </button>
+        <div id="workshop-hero-register">
+        <form id="register-hero" data-register-form class="flex flex-col gap-3">
+          <label for="register-hero-email" class="sr-only">Email</label>
+          <input type="email" id="register-hero-email" name="email" required placeholder="your@email.com" autocomplete="email"
+            class="w-full border border-current/20 bg-white px-5 py-4 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none placeholder:text-[#0A0A0A]/35" />
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <button type="submit" class="tr-btn tr-btn--lg w-full justify-center">Save my free seat</button>
+          <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Try again or email rainers@theerainers.com</p>
+        </form>
+        <p data-register-success class="hidden text-white text-base font-bold leading-relaxed">You're in. Check your inbox for the join link.</p>
+        </div>
+        <a href="/workshop-replay" id="workshop-hero-replay" class="hidden tr-btn tr-btn--lg w-full justify-center">Watch the Replay</a>
       </div>
     </div>
   </section>
@@ -74,28 +83,24 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
         Live Workshop
       </p>
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-4">
-        Get your seat.
+        Save your free seat.
       </h2>
-      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. {LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Every seat includes the replay.</p>
+      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. {LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Free. The join link goes to your inbox the moment you register.</p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[900px]">
-        <div class="border border-[#0A0A0A]/10 p-8 flex flex-col">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-2">Seat</p>
-          <p class="font-black text-[#0A0A0A] text-4xl md:text-5xl mb-4">$49</p>
-          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-8 flex-1">The live session, live Q&amp;A, plus the replay.</p>
-          <button type="button" data-checkout="defense_workshop_standard" class="tr-btn tr-btn--lg w-full justify-center">Get the Seat</button>
-        </div>
-        <div class="border-2 border-[var(--terra)] p-8 flex flex-col relative">
-          <span class="absolute -top-3 left-6 bg-[var(--terra)] text-white text-xs tracking-widest uppercase font-bold px-3 py-1">Most Thorough</span>
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-2">Seat + 1:1 Call</p>
-          <p class="font-black text-[#0A0A0A] text-4xl md:text-5xl mb-4">$199</p>
-          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-8 flex-1">Your seat, plus a 30-minute 1:1 call with Rainers after the workshop.</p>
-          <button type="button" data-checkout="defense_workshop_call" class="tr-btn tr-btn--lg w-full justify-center">Get the Seat + Call</button>
-        </div>
+      <div class="max-w-[520px]">
+        <form id="register-tickets" data-register-form class="flex flex-col gap-3">
+          <label for="register-tickets-email" class="sr-only">Email</label>
+          <input type="email" id="register-tickets-email" name="email" required placeholder="your@email.com" autocomplete="email"
+            class="w-full border border-current/20 bg-white px-5 py-4 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none placeholder:text-[#0A0A0A]/35" />
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <button type="submit" class="tr-btn tr-btn--lg w-full justify-center">Save my free seat</button>
+          <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Try again or email rainers@theerainers.com</p>
+        </form>
+        <p data-register-success class="hidden text-[#0A0A0A] text-base font-bold leading-relaxed">You're in. Check your inbox for the join link.</p>
       </div>
 
       <p class="text-[#0A0A0A]/60 text-sm mt-8">
-        Already have the replay? <a href="/workshop-replay" class="underline hover:text-[#0A0A0A]/60">Watch the Workshop Replay on demand →</a>
+        Can't make it live? <a href="/workshop-replay" class="underline hover:text-[#0A0A0A]/60">The previous workshop is available as a replay →</a>
       </p>
     </div>
   </section>
@@ -116,28 +121,6 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
     </div>
   </section>
 
-  <!-- EARLY ACCESS WAITLIST -->
-  <section class="bg-[var(--warm)] px-6 md:px-16 lg:px-24 py-12 md:py-16 border-t border-[#0A0A0A]/8">
-    <div class="max-w-[640px] mx-auto text-center">
-      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-5">Not ready yet? Get early access to the next date before seats open.</p>
-      <form id="waitlist-form" class="flex flex-col sm:flex-row gap-3 justify-center">
-        <input
-          type="email"
-          id="waitlist-email"
-          required
-          placeholder="your@email.com"
-          autocomplete="email"
-          class="w-full sm:w-[280px] border border-[#0A0A0A]/15 bg-white px-5 py-3 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none transition-colors duration-200 placeholder:text-[#0A0A0A]/30"
-        />
-        <button type="submit" id="waitlist-submit" class="tr-btn tr-btn--lg tr-btn--secondary shrink-0">
-          Join the Waitlist
-        </button>
-      </form>
-      <p id="waitlist-success" class="hidden text-[#0A0A0A] text-sm font-bold tracking-wide mt-4">You're on the list. Keep an eye on your inbox.</p>
-      <p id="waitlist-error" class="hidden text-[var(--red)] text-sm mt-3">Something went wrong. Try again or email rainers@theerainers.com</p>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section class="bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 border-b border-[#0A0A0A]/8">
     <div class="max-w-[1100px] mx-auto">
@@ -149,21 +132,28 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
             What if I can't make the live date?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">The replay is included with every seat, with permanent access after the live session.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Come live if you can, that's where the Q&amp;A happens. The previous workshop is available on demand as the <a href="/workshop-replay" class="underline">Workshop Replay</a>.</p>
         </details>
         <details class="group py-6">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             Do I need a camera?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">A camera is recommended for the Q&A portion. If you can't be on camera, the replay is still yours after the live date.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">A camera is welcome for the Q&amp;A, not required. You can just watch and listen.</p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
+            Is it really free?
+            <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
+          </summary>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Yes. No card, no catch. At the end I'll mention where to go next if you want more structure, that's it.</p>
         </details>
         <details class="group py-6">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             What platform is this on?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Google Meet. The join link is in your confirmation email, sent the moment you get your seat.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Google Meet. The join link is in your confirmation email, sent the moment you save your seat.</p>
         </details>
       </div>
     </div>
@@ -178,42 +168,48 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
 </Layout>
 
 <script>
-  function wireWaitlistForm(): void {
-    const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
-    if (!form || form.dataset.bound === 'true') return;
-    form.dataset.bound = 'true';
+  const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const emailEl = document.getElementById('waitlist-email') as HTMLInputElement | null;
-    const submit  = document.getElementById('waitlist-submit') as HTMLButtonElement | null;
-    const success = document.getElementById('waitlist-success') as HTMLElement;
-    const error   = document.getElementById('waitlist-error') as HTMLElement;
+  function wireRegisterForms(): void {
+    document.querySelectorAll<HTMLFormElement>('form[data-register-form]').forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+      const emailEl = form.querySelector<HTMLInputElement>('input[type="email"]');
+      const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const error = form.querySelector<HTMLElement>('[data-register-error]');
+      const success = form.parentElement?.querySelector<HTMLElement>('[data-register-success]');
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = emailEl?.value.trim() ?? '';
-      if (!email) return;
-
-      if (submit) { submit.disabled = true; submit.textContent = 'One moment...'; }
-      error.classList.add('hidden');
-
-      try {
-        const res = await fetch('/api/lead-capture', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, source: 'workshop-waitlist' }),
-        });
-        const body = await res.json() as { success: boolean };
-        if (!body.success) throw new Error('failed');
-        form.classList.add('hidden');
-        success.classList.remove('hidden');
-      } catch {
-        error.classList.remove('hidden');
-        if (submit) { submit.disabled = false; submit.textContent = 'Join the Waitlist'; }
-      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl?.value.trim() ?? '';
+        if (!EMAIL_OK.test(email)) { emailEl?.focus(); return; }
+        if (submit) { submit.disabled = true; submit.textContent = 'Saving your seat...'; }
+        error?.classList.add('hidden');
+        try {
+          const res = await fetch('/api/lead-capture', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, source: 'live-workshop-free', website: honeypot?.value ?? '' }),
+          });
+          const body = await res.json() as { success: boolean };
+          if (!body.success) throw new Error('failed');
+          // Mark every form on the page as done, so the second one doesn't ask again.
+          document.querySelectorAll<HTMLFormElement>('form[data-register-form]').forEach((f) => {
+            f.classList.add('hidden');
+            f.parentElement?.querySelector('[data-register-success]')?.classList.remove('hidden');
+          });
+          try { localStorage.setItem('tr_checkout_email', email); } catch { /* storage blocked */ }
+          (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { lead_source: 'live-workshop-free' });
+        } catch {
+          error?.classList.remove('hidden');
+          if (submit) { submit.disabled = false; submit.textContent = 'Save my free seat'; }
+        }
+      });
     });
   }
 
-  wireWaitlistForm();
+  wireRegisterForms();
 
   import { LIVE_WORKSHOP_START_MS, LIVE_WORKSHOP_END_MS } from '../data/live-workshop.ts';
 
@@ -236,16 +232,14 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
     const ended = Date.now() > LIVE_WORKSHOP_END_MS;
     const tickets = document.getElementById('tickets');
     const endedSection = document.getElementById('workshop-replay-fallback');
-    const heroCta = document.getElementById('workshop-hero-cta') as HTMLButtonElement | null;
+    const heroRegister = document.getElementById('workshop-hero-register');
+    const heroReplay = document.getElementById('workshop-hero-replay');
     if (!tickets || !endedSection) return;
     if (ended) {
       tickets.classList.add('hidden');
       endedSection.classList.remove('hidden');
-      if (heroCta) {
-        heroCta.removeAttribute('data-checkout');
-        heroCta.textContent = 'Watch the Replay';
-        heroCta.addEventListener('click', () => { window.location.href = '/workshop-replay'; });
-      }
+      heroRegister?.classList.add('hidden');
+      heroReplay?.classList.remove('hidden');
     }
   }
 
