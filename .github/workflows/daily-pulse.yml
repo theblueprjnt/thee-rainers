@@ -1,0 +1,25 @@
+name: Daily Pulse (Telegram scoreboard + reminders)
+
+on:
+  schedule:
+    # 12:30 UTC = 7:30 AM ET. Scoreboard on Mondays, dated reminders on their day.
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+    inputs:
+      force_scoreboard:
+        description: 'Send the scoreboard now, whatever the day'
+        type: boolean
+        default: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger daily pulse
+        run: |
+          URL="https://theerainers.com/api/daily-pulse"
+          if [ "${{ inputs.force_scoreboard }}" = "true" ]; then URL="$URL?force=scoreboard"; fi
+          BODY=$(curl -s -w "\n%{http_code}" "$URL" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}")
+          STATUS=$(echo "$BODY" | tail -n1)
+          echo "$BODY"
+          if [ "$STATUS" != "200" ]; then exit 1; fi
