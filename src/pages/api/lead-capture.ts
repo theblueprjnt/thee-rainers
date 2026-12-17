@@ -127,9 +127,11 @@ ${FUNNEL_MAP}`,
 ${FUNNEL_MAP}`,
   },
   'workshop-waitlist': {
-    subject: 'You are on the list.',
-    body: `<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">You are on the early-access list for the next Live Workshop. We will email you the moment a date and seats open.</p>
-<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 28px;">In the meantime, the <a href="https://theerainers.com/workshop-replay" style="color:#2348C6;">Workshop Replay</a> covers the same five layers of defense, recorded and ready now.</p>
+    subject: 'Your seat for the next workshop is saved.',
+    body: `<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">You are on the list for the next free Live Workshop. When the date is set, you hear first, with the date and your join link.</p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">90 minutes, live on Google Meet. Footwork, defense, and staying loose under pressure, with live Q&amp;A at the end.</p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 20px;">Reply and tell me the one thing you want fixed in your boxing. I build the session around the answers.</p>
+<p style="font-size:14px;line-height:1.8;color:#0A0A0A;margin:0 0 28px;">Want to start now? The <a href="https://theerainers.com/workshop-replay" style="color:#2348C6;">Workshop Replay</a> is recorded and ready.</p>
 <p style="font-size:13px;color:#888;margin:0;">Keep winning,<br/>Rainers</p>`,
   },
   'safe-boxing': {

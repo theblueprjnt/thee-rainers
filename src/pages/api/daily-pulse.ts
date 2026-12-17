@@ -17,13 +17,10 @@ import Stripe from 'stripe';
 import { env as cfEnv } from 'cloudflare:workers';
 import { sendTelegramAlert } from '../../lib/telegram';
 
-const KIT_WORKSHOP_FREE_TAG_ID = '27469089';
+const KIT_WORKSHOP_LIST_TAG_ID = '21454867'; // workshop-waitlist: "save my seat for the next date"
 
 // One-off reminders, keyed by New York date (YYYY-MM-DD). Delete when past.
 const REMINDERS: Record<string, string> = {
-  '2026-12-26':
-    '🥊 Workshop today, 12:00 PM ET on Google Meet (meet.google.com/egr-zxux-tjd). ' +
-    'Registered: {WORKSHOP_REGISTERED}. Plan: teach, Q&A, then point to the Bundle ($30) and the Masterclass ($39 from tomorrow).',
   '2026-12-27':
     '💸 Masterclass is $39 from today until end of Mon Jan 4. Launch email "new year, new fundamentals" goes 10:00 AM ET. ' +
     'Check: open theerainers.com/masterclass, the page should show $39 and checkout should show "New Year Masterclass −$18".',
@@ -70,7 +67,7 @@ function totalCount(data: Record<string, unknown> | null): number | null {
 
 async function workshopRegistered(kitKey: string): Promise<string> {
   if (!kitKey) return '?';
-  const n = totalCount(await kitGet(kitKey, `/tags/${KIT_WORKSHOP_FREE_TAG_ID}/subscribers?per_page=1&include_total_count=true`));
+  const n = totalCount(await kitGet(kitKey, `/tags/${KIT_WORKSHOP_LIST_TAG_ID}/subscribers?per_page=1&include_total_count=true`));
   return n === null ? '?' : String(n);
 }
 
@@ -117,7 +114,7 @@ async function buildScoreboard(e: Record<string, string>): Promise<string> {
     const sinceIso = new Date(since * 1000).toISOString();
     const newSubs = totalCount(await kitGet(kitKey, `/subscribers?created_after=${encodeURIComponent(sinceIso)}&per_page=1&include_total_count=true`));
     lines.push('', `📥 New subscribers: ${newSubs ?? '?'}`);
-    lines.push(`🥊 Free workshop registered (total): ${await workshopRegistered(kitKey)}`);
+    lines.push(`🥊 Workshop list (total): ${await workshopRegistered(kitKey)}`);
 
     const bc = await kitGet(kitKey, '/broadcasts?per_page=20');
     const sent = ((bc?.broadcasts as Array<Record<string, unknown>> | undefined) ?? []).filter((b) => {

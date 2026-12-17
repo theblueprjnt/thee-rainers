@@ -45,19 +45,20 @@ const products = [
     featured: false,
   },
   {
-    image: '/images/defense-workshop-opt.jpg',
-    imageWebp: '/images/defense-workshop-opt.webp',
-    tag: 'Live',
-    title: 'Defense Workshop',
-    sub: '90 Min · Live · Replay Included',
-    desc: 'Camera on. Real-time correction on your movement.',
-    price: 'Waitlist',
+    image: '/images/trb-logo-nobg.png',
+    imageWebp: null,
+    imageFit: 'logo',
+    tag: 'Free · Live',
+    title: 'Live Workshop',
+    sub: '90 Min · Google Meet · Live Q&A',
+    desc: 'Footwork, defense, and staying loose under pressure. Next date coming soon.',
+    price: 'Free',
     price_note: null,
-    href: '/defense-workshop#waitlist',
+    href: '/live-workshop#tickets',
     checkoutKey: null,
     disabled: false,
-    page: '/defense-workshop',
-    cta: 'Join the Waitlist',
+    page: '/live-workshop',
+    cta: 'Save My Seat',
     featured: false,
   },
   {
@@ -143,14 +144,23 @@ const productSchema = JSON.stringify(products.map(p => ({
             )}
             <a href={p.page ?? '/shop'} aria-label={`Learn more about ${p.title}`}
               class={`overflow-hidden relative block bg-[var(--warm)]`}>
-              <picture>
-                <source srcset={p.imageWebp} type="image/webp" />
-                <img src={p.image} alt={p.title}
-                  loading="lazy"
-                  style={`object-position: ${p.imagePosition ?? 'center'};`}
-                  class="w-full object-cover aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-300" />
-              </picture>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+              {p.imageFit === 'logo' ? (
+                <div class="w-full aspect-[4/3] flex items-center justify-center bg-white">
+                  <img src={p.image} alt="Thee Rainers" loading="lazy" width="240" height="300"
+                    class="h-[62%] w-auto group-hover:scale-[1.03] transition-transform duration-300" />
+                </div>
+              ) : (
+                <>
+                  <picture>
+                    {p.imageWebp && <source srcset={p.imageWebp} type="image/webp" />}
+                    <img src={p.image} alt={p.title}
+                      loading="lazy"
+                      style={`object-position: ${p.imagePosition ?? 'center'};`}
+                      class="w-full object-cover aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-300" />
+                  </picture>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+                </>
+              )}
             </a>
             <div class="bg-white p-5 flex flex-col flex-1">
               <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold mb-2">{p.tag}</p>

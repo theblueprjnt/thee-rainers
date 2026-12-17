@@ -2,7 +2,16 @@
 export const prerender = false;
 
 import Layout from '../layouts/Base.astro';
-import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../data/live-workshop.ts';
+import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES, LIVE_WORKSHOP_SCHEDULED } from '../data/live-workshop.ts';
+
+// No date set: the page becomes "save your seat for the next one" and the
+// form joins the workshop list. Date set: the original register-for-the-date flow.
+const scheduled = LIVE_WORKSHOP_SCHEDULED;
+const dateLabel = scheduled ? LIVE_WORKSHOP_DATE_LABEL : 'Next date coming soon';
+const formSource = scheduled ? 'live-workshop-free' : 'workshop-waitlist';
+const successText = scheduled
+  ? "You're in. Check your inbox for the join link."
+  : "You're on the list. You'll get the date and your join link first.";
 ---
 <Layout
   title="Live Workshop | Thee Rainers"
@@ -20,13 +29,15 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
           Remove stiffness<br/>in boxing.
         </h1>
         <p class="text-white/80 text-lg md:text-xl leading-relaxed max-w-[540px]">
-          A free {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. Save your seat and the join link lands in your inbox.
+          A free {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. {scheduled
+            ? 'Save your seat and the join link lands in your inbox.'
+            : 'Save your seat now. When the next date is set, you hear first, with your join link.'}
         </p>
       </div>
 
       <div class="border border-white/15 bg-white/[0.04] p-7 md:p-9">
         <p class="text-[var(--terra)] text-xs tracking-widest uppercase font-bold mb-4">The Session</p>
-        <p class="font-black text-white uppercase tracking-tight text-xl md:text-[1.35rem] leading-snug mb-2" id="workshop-date-label">{LIVE_WORKSHOP_DATE_LABEL}</p>
+        <p class="font-black text-white uppercase tracking-tight text-xl md:text-[1.35rem] leading-snug mb-2" id="workshop-date-label">{dateLabel}</p>
         <p class="text-white/65 text-sm leading-relaxed mb-6" id="workshop-local-time"></p>
 
         <dl class="divide-y divide-white/10 border-y border-white/10 mb-8 text-base">
@@ -37,7 +48,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
         </dl>
 
         <div id="workshop-hero-register">
-        <form id="register-hero" data-register-form class="flex flex-col gap-3">
+        <form id="register-hero" data-register-form data-source={formSource} class="flex flex-col gap-3">
           <label for="register-hero-email" class="sr-only">Email</label>
           <input type="email" id="register-hero-email" name="email" required placeholder="your@email.com" autocomplete="email"
             class="w-full border border-current/20 bg-white px-5 py-4 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none placeholder:text-[#0A0A0A]/35" />
@@ -45,7 +56,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
           <button type="submit" class="tr-btn tr-btn--lg w-full justify-center">Save my free seat</button>
           <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Try again or email rainers@theerainers.com</p>
         </form>
-        <p data-register-success class="hidden text-white text-base font-bold leading-relaxed">You're in. Check your inbox for the join link.</p>
+        <p data-register-success class="hidden text-white text-base font-bold leading-relaxed">{successText}</p>
         </div>
         <a href="/workshop-replay" id="workshop-hero-replay" class="hidden tr-btn tr-btn--lg w-full justify-center">Watch the Replay</a>
       </div>
@@ -85,10 +96,12 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-4">
         Save your free seat.
       </h2>
-      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-10">{LIVE_WORKSHOP_DATE_LABEL}. {LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Free. The join link goes to your inbox the moment you register.</p>
+      <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-10">{scheduled
+        ? `${LIVE_WORKSHOP_DATE_LABEL}. ${LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Free. The join link goes to your inbox the moment you register.`
+        : `${LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Free. The next date is being set. Leave your email and you get the date and your join link before anyone else.`}</p>
 
       <div class="max-w-[520px]">
-        <form id="register-tickets" data-register-form class="flex flex-col gap-3">
+        <form id="register-tickets" data-register-form data-source={formSource} class="flex flex-col gap-3">
           <label for="register-tickets-email" class="sr-only">Email</label>
           <input type="email" id="register-tickets-email" name="email" required placeholder="your@email.com" autocomplete="email"
             class="w-full border border-current/20 bg-white px-5 py-4 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none placeholder:text-[#0A0A0A]/35" />
@@ -96,7 +109,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
           <button type="submit" class="tr-btn tr-btn--lg w-full justify-center">Save my free seat</button>
           <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Try again or email rainers@theerainers.com</p>
         </form>
-        <p data-register-success class="hidden text-[#0A0A0A] text-base font-bold leading-relaxed">You're in. Check your inbox for the join link.</p>
+        <p data-register-success class="hidden text-[#0A0A0A] text-base font-bold leading-relaxed">{successText}</p>
       </div>
 
       <p class="text-[#0A0A0A]/60 text-sm mt-8">
@@ -153,7 +166,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
             What platform is this on?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Google Meet. The join link is in your confirmation email, sent the moment you save your seat.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Google Meet. The join link comes by email: straight away once a date is set, or the moment the next date is announced if you saved your seat before that.</p>
         </details>
       </div>
     </div>
@@ -187,10 +200,11 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
         if (submit) { submit.disabled = true; submit.textContent = 'Saving your seat...'; }
         error?.classList.add('hidden');
         try {
+          const source = form.dataset.source || 'workshop-waitlist';
           const res = await fetch('/api/lead-capture', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, source: 'live-workshop-free', website: honeypot?.value ?? '' }),
+            body: JSON.stringify({ email, source, website: honeypot?.value ?? '' }),
           });
           const body = await res.json() as { success: boolean };
           if (!body.success) throw new Error('failed');
@@ -200,7 +214,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
             f.parentElement?.querySelector('[data-register-success]')?.classList.remove('hidden');
           });
           try { localStorage.setItem('tr_checkout_email', email); } catch { /* storage blocked */ }
-          (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { lead_source: 'live-workshop-free' });
+          (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { lead_source: source });
         } catch {
           error?.classList.remove('hidden');
           if (submit) { submit.disabled = false; submit.textContent = 'Save my free seat'; }
@@ -211,7 +225,7 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
 
   wireRegisterForms();
 
-  import { LIVE_WORKSHOP_START_MS, LIVE_WORKSHOP_END_MS } from '../data/live-workshop.ts';
+  import { LIVE_WORKSHOP_START_MS, LIVE_WORKSHOP_END_MS, LIVE_WORKSHOP_SCHEDULED } from '../data/live-workshop.ts';
 
   function showLocalTime(): void {
     const el = document.getElementById('workshop-local-time');
@@ -243,6 +257,8 @@ import { LIVE_WORKSHOP_DATE_LABEL, LIVE_WORKSHOP_DURATION_MINUTES } from '../dat
     }
   }
 
-  showLocalTime();
-  toggleWorkshopEnded();
+  if (LIVE_WORKSHOP_SCHEDULED) {
+    showLocalTime();
+    toggleWorkshopEnded();
+  }
 </script>
