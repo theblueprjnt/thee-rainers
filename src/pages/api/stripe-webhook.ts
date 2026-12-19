@@ -68,6 +68,7 @@ const ASSET_MAP: Record<string, string[]> = {
   'bundle':            [
     'thefootworkblueprint/The-Footwork-Blueprint-Thee-Rainers.pdf',
     'bundle/thefootworkblueprint/links_theFOOTWORKBlueprint.pdf',
+    'bundle/thefootworkblueprint/masterboxingbasein30days_playbook.pdf',
     'bundle/the shadowboxing blueprint/the shadowboxing blueprint.pdf',
   ],
   // defense-workshop delivers the replay via watch URL (not R2 PDF)
@@ -458,84 +459,115 @@ const DELIVERY_SUBJECTS: Record<string, string> = {
   'masterclass':       'Your Masterclass Access',
 };
 
-function buildDeliveryHtml(slug: string, urls: string[], email: string, env?: Record<string, string>): string {
-  const [url, url2, url3] = urls;
+// Button labels per R2 file, in ASSET_MAP order. buildDeliveryHtml gets one
+// slot per ASSET_MAP entry (undefined = that file's link failed), so a
+// partial delivery still shows the right button for each file that worked.
+const DELIVERY_FILE_LABELS: Record<string, string[]> = {
+  'footwork':     ['Download Footwork Blueprint', 'Download Resource Links', 'Download Master Boxing Base in 30 Days'],
+  'shadowboxing': ['Download Shadowboxing Blueprint'],
+  'bundle':       ['Download Footwork Blueprint', 'Download Footwork Resource Links', 'Download Master Boxing Base in 30 Days', 'Download Shadowboxing Blueprint'],
+};
+
+// "Download all three files now. The links stop working after 7 days."
+// Count and link/links follow how many files actually made it.
+function downloadLine(n: number): string {
+  if (n === 1) return 'Download the file now. The link stops working after 7 days.';
+  const count = n === 2 ? 'both files' : `all ${['', '', 'two', 'three', 'four', 'five'][n] ?? n} files`;
+  return `Download ${count} now. The links stop working after 7 days.`;
+}
+
+function buildDeliveryHtml(slug: string, slots: Array<string | undefined>, email: string, env?: Record<string, string>): string {
   const unsubUrl = `${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}`;
-  const wrap = (inner: string) =>
-    `<div style="font-family:monospace;max-width:540px;margin:0 auto;padding:32px 24px;color:#0A0A0A;">` +
-    `<p style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#888;margin:0 0 24px;">Thee Rainers</p>` +
-    inner +
-    `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 16px;">Questions: <a href="mailto:rainers@theerainers.com" style="color:#E11D2A;">rainers@theerainers.com</a></p>` +
-    `<p style="font-size:11px;text-align:center;margin:0;"><a href="${unsubUrl}" style="color:#ccc;text-decoration:underline;">Unsubscribe</a></p>` +
-    `</div>`;
+  const header = `<p style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#888;margin:0 0 24px;">Thee Rainers</p>`;
+  const unsub = `<p style="font-size:11px;text-align:center;margin:0;"><a href="${unsubUrl}" style="color:#ccc;text-decoration:underline;">Unsubscribe</a></p>`;
+  const open = `<div style="font-family:monospace;max-width:540px;margin:0 auto;padding:32px 24px;color:#0A0A0A;">`;
 
   const btn = (href: string, label: string) =>
     `<p style="margin:0 0 24px;"><a href="${href}" style="display:inline-block;background:#E11D2A;color:#fff;font-family:monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 28px;">${label}</a></p>`;
+  const label = (text: string) =>
+    `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">${text}</p>`;
+  const line = (text: string) =>
+    `<p style="font-size:15px;line-height:1.6;color:#0A0A0A;margin:0 0 20px;">${text}</p>`;
+  const closing =
+    line('Let me know how your rounds go. I read every reply.') +
+    `<p style="font-size:13px;color:#888;margin:0 0 32px;">Keep winning,<br/>Rainers</p>`;
+  const wrap = (inner: string) => open + header + inner + closing + unsub + `</div>`;
 
-  if (slug === 'bundle' && url2 && url3) {
+  const labels = DELIVERY_FILE_LABELS[slug] ?? [];
+  // Buttons for files [from, to) that have a link; '' if none of them do.
+  const buttons = (from: number, to: number) =>
+    slots.slice(from, to).map((u, i) => (u ? btn(u, labels[from + i] ?? 'Download') : '')).join('');
+  const delivered = slots.filter(Boolean).length;
+  const watchUrl = slots[0] ?? '';
+
+  if (slug === 'bundle') {
+    const footwork = buttons(0, 3);
+    const shadow = buttons(3, 4);
     return wrap(
-      `<p style="font-size:15px;line-height:1.6;margin:0 0 24px;">Both blueprints are ready.</p>` +
-      `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">Footwork Blueprint</p>` +
-      btn(url, 'Download Footwork Blueprint') +
-      btn(url2, 'Download Footwork Resource Links') +
-      `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">Shadowboxing Blueprint</p>` +
-      btn(url3, 'Download Shadowboxing Blueprint') +
-      `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 8px;">All links expire in 7 days. Save all files before then.</p>`,
+      line('Both blueprints are ready.') +
+      line(downloadLine(delivered)) +
+      (footwork ? label('Footwork Blueprint') + footwork : '') +
+      (shadow ? label('Shadowboxing Blueprint') + shadow : '') +
+      line("Start with the Footwork Blueprint - that's where the base work begins. Shadowboxing builds on top of it."),
     );
   }
-  if (slug === 'workshop-replay') {
+  if (slug === 'footwork') {
+    const extras = buttons(1, 3);
     return wrap(
-      `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">Your Defense Workshop replay is ready.</p>` +
-      btn(url, 'Watch the Replay') +
-      `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 16px;">90 minutes. Footwork, stance, punch mechanics, defensive structure, live Q&amp;A. This link doesn't expire.</p>`,
+      line('Your Footwork Blueprint is ready.') +
+      line(downloadLine(delivered)) +
+      buttons(0, 1) +
+      (extras ? label('Also included') + extras : ''),
+    );
+  }
+  if (slug === 'shadowboxing') {
+    return wrap(
+      line('Your Shadowboxing Blueprint is ready.') +
+      line(downloadLine(delivered)) +
+      buttons(0, 1) +
+      line('Start with the introduction and common mistakes.'),
     );
   }
   if (slug === 'masterclass') {
     return wrap(
-      `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">The Masterclass is ready.</p>` +
-      btn(url, 'Access the Masterclass') +
-      `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 16px;">Ten lessons in order, plus the 6-week structure video and the Footwork Blueprint PDF. This link doesn't expire.</p>`,
+      line('The Masterclass is ready.') +
+      btn(watchUrl, 'Access the Masterclass') +
+      line('This link does not expire. Keep this email.') +
+      line('Ten lessons in order, plus the 6-week structure video and the Footwork Blueprint PDF. Start with Lesson 01, Intro &amp; Safety Precautions.'),
+    );
+  }
+  // workshop-replay, defense-workshop, and the $29 replay order bump
+  // (delivered as slug 'workshop-replay').
+  if (slug === 'workshop-replay' || slug === 'defense-workshop') {
+    return wrap(
+      line('Your Defense Workshop replay is ready.') +
+      btn(watchUrl, 'Watch the Replay') +
+      line('This link does not expire. Keep this email.') +
+      line('90 minutes. Footwork, stance, punch mechanics, defensive structure, live Q&amp;A.'),
     );
   }
   if (slug === 'greatness') {
-    return wrap(
+    // Retired product, kept as it was (not part of the Dec 2026 copy pass).
+    return (
+      open + header +
       `<p style="font-size:15px;line-height:1.6;margin:0 0 8px;">You are in.</p>` +
       `<p style="font-size:13px;color:#888;line-height:1.6;margin:0 0 24px;">Your Weekly Session membership is active.</p>` +
-      btn(url, 'Access Member Area') +
+      btn(watchUrl, 'Access Member Area') +
       `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">What happens next</p>` +
       `<table style="width:100%;border-collapse:collapse;margin:0 0 16px;">` +
       `<tr><td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:13px;color:#0A0A0A;width:60%;">Tuesday Checkpoint</td><td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:12px;color:#888;text-align:right;">Live on Google Meet, 3pm ET every Tuesday</td></tr>` +
       `<tr><td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:13px;color:#0A0A0A;">Weekly drill</td><td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:12px;color:#888;text-align:right;">Sent by email each week</td></tr>` +
       `<tr><td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:13px;color:#0A0A0A;">Session recordings</td><td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:12px;color:#888;text-align:right;">In the member area after each session</td></tr>` +
       `<tr><td style="padding:10px 0;font-size:13px;color:#0A0A0A;">Manage / cancel</td><td style="padding:10px 0;font-size:12px;color:#888;text-align:right;">Via Customer Portal, link in member area</td></tr>` +
-      `</table>`,
+      `</table>` +
+      `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 16px;">Questions: <a href="mailto:rainers@theerainers.com" style="color:#E11D2A;">rainers@theerainers.com</a></p>` +
+      unsub + `</div>`
     );
   }
-  if (slug === 'footwork' && url2 && url3) {
-    return wrap(
-      `<p style="font-size:15px;line-height:1.6;margin:0 0 24px;">Your Footwork Blueprint is ready.</p>` +
-      btn(url, 'Download Footwork Blueprint') +
-      `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">Also included</p>` +
-      btn(url2, 'Download Resource Links') +
-      btn(url3, 'Download Master Boxing Base in 30 Days') +
-      `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 8px;">All links expire in 7 days. Save all files before then.</p>`,
-    );
-  }
-  if (slug === 'footwork' && url2) {
-    return wrap(
-      `<p style="font-size:15px;line-height:1.6;margin:0 0 24px;">Your Footwork Blueprint is ready.</p>` +
-      btn(url, 'Download Footwork Blueprint') +
-      `<p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin:0 0 10px;">Also included</p>` +
-      btn(url2, 'Download Resource Links') +
-      `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 8px;">Both links expire in 7 days. Save both files before then.</p>`,
-    );
-  }
-  // footwork (single-link fallback) or shadowboxing
-  const label = slug === 'footwork' ? 'Download Footwork Blueprint' : 'Download Shadowboxing Blueprint';
+  // Unknown slug with a link: plain delivery, same voice.
   return wrap(
-    `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">${DELIVERY_SUBJECTS[slug] ?? 'Your purchase'} is ready.</p>` +
-    btn(url, label) +
-    `<p style="font-size:12px;color:#888;line-height:1.6;margin:0 0 8px;">This link expires in 7 days. Save the file before then.</p>`,
+    line(`${DELIVERY_SUBJECTS[slug] ?? 'Your purchase'} is ready.`) +
+    slots.filter((u): u is string => !!u).map((u) => btn(u, 'Download')).join(''),
   );
 }
 
@@ -797,11 +829,11 @@ async function sendResendDelivery(
   resendKey: string,
   email: string,
   slug: string,
-  urls: string[],
+  slots: Array<string | undefined>,
   env?: Record<string, string>,
 ): Promise<void> {
   if (!resendKey) return;
-  if (urls.length === 0) {
+  if (slots.filter(Boolean).length === 0) {
     console.error('[stripe-webhook] FATAL: no delivery URLs generated — Resend email NOT sent', { slug, email });
     await sendTelegramAlert(
       env?.['TELEGRAM_BOT_TOKEN'] ?? '',
@@ -817,10 +849,10 @@ async function sendResendDelivery(
       method: 'POST',
       headers: { 'Authorization': `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'Thee Rainers <rainers@theerainers.com>',
+        from: 'Rainers <rainers@theerainers.com>',
         to: [email],
         subject,
-        html: buildDeliveryHtml(slug, urls, email, env),
+        html: buildDeliveryHtml(slug, slots, email, env),
         headers: {
           'List-Unsubscribe': `<mailto:rainers@theerainers.com?subject=unsubscribe>, <${unsubUrl}>`,
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -843,6 +875,11 @@ async function deliverProduct(email: string, productId: string, e: Record<string
   const token       = generateToken();
   const productSlug = slugHint ?? PRODUCT_MAP[productId] ?? 'unknown';
   const expiringUrls: string[] = [];
+  // One entry per file the buyer paid for (ASSET_MAP order, or the single
+  // watch link). undefined = that link could not be made. `missing` names
+  // them for the Telegram alert.
+  const slots: Array<string | undefined> = [];
+  const missing: string[] = [];
 
   if (productSlug === 'workshop-replay' || productSlug === 'defense-workshop') {
     const watchSecret = e['WATCH_TOKEN_SECRET'] ?? '';
@@ -852,6 +889,8 @@ async function deliverProduct(email: string, productId: string, e: Record<string
       try { expiringUrls.push(await generateWatchUrl(watchSecret, 'workshop-replay')); }
       catch (err) { console.error('[stripe-webhook] Watch URL signing error:', String(err)); }
     }
+    slots.push(expiringUrls[0]);
+    if (!expiringUrls[0]) missing.push('replay watch link');
   } else if (productSlug === 'masterclass') {
     const watchSecret = e['WATCH_TOKEN_SECRET'] ?? '';
     if (!watchSecret) {
@@ -860,6 +899,8 @@ async function deliverProduct(email: string, productId: string, e: Record<string
       try { expiringUrls.push(await generateWatchUrl(watchSecret, 'masterclass')); }
       catch (err) { console.error('[stripe-webhook] Watch URL signing error:', String(err)); }
     }
+    slots.push(expiringUrls[0]);
+    if (!expiringUrls[0]) missing.push('masterclass watch link');
   } else if (productSlug === 'greatness') {
     const watchSecret = e['WATCH_TOKEN_SECRET'] ?? '';
     if (watchSecret) {
@@ -871,25 +912,43 @@ async function deliverProduct(email: string, productId: string, e: Record<string
     } else {
       expiringUrls.push(`${SITE_URL}/community/inside`);
     }
+    slots.push(expiringUrls[0]);
   } else {
     const objectKeys = ASSET_MAP[productSlug] ?? [];
     const r2AccountId = e['R2_ACCOUNT_ID'] ?? '';
     const r2AccessKey = e['R2_ACCESS_KEY_ID'] ?? '';
     const r2SecretKey = e['R2_SECRET_ACCESS_KEY'] ?? '';
     const r2Bucket    = e['R2_BUCKET_NAME'] ?? e['R2_BUCKET'] ?? '';
-    if (r2AccountId && r2AccessKey && r2SecretKey && r2Bucket && objectKeys.length > 0) {
-      try {
-        for (const key of objectKeys) {
-          expiringUrls.push(await generateR2PresignedUrl(r2AccountId, r2AccessKey, r2SecretKey, r2Bucket, key));
-        }
-      } catch (err) { console.error('[stripe-webhook] R2 presign error:', String(err)); }
+    const r2Ready = !!(r2AccountId && r2AccessKey && r2SecretKey && r2Bucket);
+    if (!r2Ready && objectKeys.length > 0) console.error('[stripe-webhook] R2 credentials not set — ' + productSlug + ' buyer will receive no files');
+    // Each file on its own: one failed presign no longer stops the rest.
+    for (const key of objectKeys) {
+      let url: string | undefined;
+      if (r2Ready) {
+        try { url = await generateR2PresignedUrl(r2AccountId, r2AccessKey, r2SecretKey, r2Bucket, key); }
+        catch (err) { console.error('[stripe-webhook] R2 presign error for', key, String(err)); }
+      }
+      slots.push(url);
+      if (url) expiringUrls.push(url);
+      else missing.push(key);
     }
+  }
+
+  // Some but not all links made it: the email still goes out with what
+  // exists (sendResendDelivery), and Rainers gets told which file to send
+  // by hand. Zero links is handled inside sendResendDelivery (no email).
+  if (missing.length > 0 && expiringUrls.length > 0) {
+    await sendTelegramAlert(
+      e['TELEGRAM_BOT_TOKEN'] ?? '',
+      e['TELEGRAM_CHAT_ID'] ?? '',
+      `DELIVERY INCOMPLETE: ${productSlug} bought by ${email.replace(/(.).*(@.*)/, '$1***$2')}. Missing: ${missing.join(', ')}. The email went out with the other links. Send the missing file manually.`,
+    );
   }
 
   // Primary: Resend (direct, no middleman)
   const resendKey = e['RESEND_API_KEY'] ?? '';
   if (resendKey) {
-    await sendResendDelivery(resendKey, email, productSlug, expiringUrls, e);
+    await sendResendDelivery(resendKey, email, productSlug, slots, e);
   }
 
   // Secondary: Make.com webhook (optional — fires if URL is set, for extra automations)
