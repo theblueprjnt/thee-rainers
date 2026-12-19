@@ -87,6 +87,9 @@ async function buildScoreboard(e: Record<string, string>): Promise<string> {
     const byKey: Record<string, { started: number; paid: number }> = {};
     try {
       for await (const s of stripe.checkout.sessions.list({ created: { gte: since }, limit: 100 })) {
+        // Smoke tests (tests/smoke J8) create real sessions with smoke+<n>@theerainers.com.
+        const sessionEmail = s.customer_email || s.customer_details?.email || '';
+        if (/^smoke\+\d+@theerainers\.com$/i.test(sessionEmail)) continue;
         const key = s.metadata?.lookup_key || 'other';
         byKey[key] ??= { started: 0, paid: 0 };
         started++;
