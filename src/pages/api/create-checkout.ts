@@ -43,7 +43,8 @@ const ALL_SHIPPING_COUNTRIES = [
 // three Blueprint checkouts (task 3). Verified read-only against live
 // Stripe 2026-11-22: $29.00 USD, one_time, active.
 const WORKSHOP_REPLAY_BUMP_PRICE_ID = 'price_1UdSi8HzlarU775HTvJw8zvu';
-const BLUEPRINT_OPTIONAL_ITEMS = [{ price: WORKSHOP_REPLAY_BUMP_PRICE_ID }];
+// quantity is required by Stripe (rejected without it as of Dec 2026).
+const BLUEPRINT_OPTIONAL_ITEMS = [{ price: WORKSHOP_REPLAY_BUMP_PRICE_ID, quantity: 1 }];
 
 interface ProductConfig {
   priceId: string;
@@ -51,7 +52,7 @@ interface ProductConfig {
   successPath: string;
   cancelPath: string;
   /** Stripe-native "Add to your order" cross-sell on the Checkout page. */
-  optionalItems?: Array<{ price: string }>;
+  optionalItems?: Array<{ price: string; quantity: number }>;
   /** Turns on Checkout's built-in shipping address step, all countries Stripe supports. */
   collectShipping?: boolean;
 }
