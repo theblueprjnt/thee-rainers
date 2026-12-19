@@ -11,7 +11,7 @@
 
 # Bundle relaunched 2026-08-07 at $24 with a real checkout + confirmation page.
 # /thank-you/bundle rule removed -- it was overriding the real confirmation page.
-/bundle                /shop  301
+# /bundle -> /shop rule removed 2026-12-19: /bundle is now a real product page.
 
 # /command folded into the Grade ladder -- Grade 3 is the 1-on-1 tier now.
 /command                /coaching  301
@@ -60,7 +60,6 @@
 # keeps old links/ads/bookmarks working). Trailing-slash variant listed
 # separately -- with no real file left at the old path, Cloudflare has
 # nothing to fall back to for /shadowboxing-blueprint/ unless it's its
-# own explicit rule (same gap exists on the pre-existing /bundle rule
-# above, not something this change introduced).
+# own explicit rule.
 /shadowboxing-blueprint  /shadowboxing  301
 /shadowboxing-blueprint/ /shadowboxing  301
