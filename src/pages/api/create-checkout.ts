@@ -44,7 +44,17 @@ const ALL_SHIPPING_COUNTRIES = [
 // Stripe 2026-11-22: $29.00 USD, one_time, active.
 const WORKSHOP_REPLAY_BUMP_PRICE_ID = 'price_1UdSi8HzlarU775HTvJw8zvu';
 // quantity is required by Stripe (rejected without it as of Dec 2026).
-const BLUEPRINT_OPTIONAL_ITEMS = [{ price: WORKSHOP_REPLAY_BUMP_PRICE_ID, quantity: 1 }];
+const REPLAY_ADDON = { price: WORKSHOP_REPLAY_BUMP_PRICE_ID, quantity: 1 };
+const BLUEPRINT_OPTIONAL_ITEMS = [REPLAY_ADDON];
+
+// $11 cross-sell add-ons (Dec 2026). Footwork $19 + Shadowboxing add-on $11
+// = $30, exactly the Bundle price, and vice versa. stripe-webhook.ts treats
+// a Blueprint + the other Blueprint's add-on as a Bundle purchase (4-file
+// Bundle email, Bundle tag + sequence). Created in live Stripe 2026-12-19.
+const SHADOWBOXING_ADDON_PRICE_ID = 'price_1UoQmLHzlarU775HmpU4Cjjc'; // prod_UZ9vV79TAun9yB
+const FOOTWORK_ADDON_PRICE_ID     = 'price_1UoQmMHzlarU775HisYBys35'; // prod_UZ9lTK2PhsS4xs
+const SHADOWBOXING_ADDON = { price: SHADOWBOXING_ADDON_PRICE_ID, quantity: 1 };
+const FOOTWORK_ADDON     = { price: FOOTWORK_ADDON_PRICE_ID, quantity: 1 };
 
 interface ProductConfig {
   priceId: string;
@@ -63,14 +73,14 @@ const PRODUCTS: Record<string, ProductConfig> = {
     mode: 'payment',
     successPath: '/thank-you/footwork',
     cancelPath: '/foundation',
-    optionalItems: BLUEPRINT_OPTIONAL_ITEMS,
+    optionalItems: [SHADOWBOXING_ADDON, REPLAY_ADDON],
   },
   shadowboxing: {
     priceId: 'price_2',
     mode: 'payment',
     successPath: '/thank-you/shadowboxing',
     cancelPath: '/shadowboxing',
-    optionalItems: BLUEPRINT_OPTIONAL_ITEMS,
+    optionalItems: [FOOTWORK_ADDON, REPLAY_ADDON],
   },
   bundle: {
     priceId: 'price_1U7ZizHzlarU775HDKLCmNza',
@@ -182,6 +192,8 @@ const PRODUCTS: Record<string, ProductConfig> = {
     mode: 'payment',
     successPath: '/thank-you/masterclass',
     cancelPath: '/masterclass',
+    // Masterclass already includes the Footwork PDF, so only Shadowboxing.
+    optionalItems: [SHADOWBOXING_ADDON],
   },
 
   // greatness_monthly / greatness_annual removed (task 6) -- The Weekly

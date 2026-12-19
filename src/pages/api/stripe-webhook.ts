@@ -1052,12 +1052,36 @@ export async function POST({ request }: APIContext): Promise<Response> {
       // buyer added it on the Blueprint checkout page.
       const WORKSHOP_REPLAY_BUMP_PRICE_ID = 'price_1UdSi8HzlarU775HTvJw8zvu';
       const hasReplayBump = lineItemPriceIds.includes(WORKSHOP_REPLAY_BUMP_PRICE_ID);
+      // $11 cross-sell add-ons (create-checkout.ts). Footwork + Shadowboxing
+      // add-on (or the reverse) = $30 = the Bundle, so it is fulfilled as a
+      // Bundle: 4-file email, Bundle tag, Bundle sequence. Masterclass +
+      // Shadowboxing add-on also gets the Shadowboxing Blueprint email.
+      const SHADOWBOXING_ADDON_PRICE_ID = 'price_1UoQmLHzlarU775HmpU4Cjjc';
+      const FOOTWORK_ADDON_PRICE_ID     = 'price_1UoQmMHzlarU775HisYBys35';
+      const hasShadowboxingAddon = lineItemPriceIds.includes(SHADOWBOXING_ADDON_PRICE_ID);
+      const hasFootworkAddon     = lineItemPriceIds.includes(FOOTWORK_ADDON_PRICE_ID);
 
       if (!email || !productId) {
         console.error('[stripe-webhook] checkout.session.completed missing email or productId', { sessionId: session.id, email: !!email, productId: !!productId });
       } else {
-        const slug = PRODUCT_MAP[productId] ?? LOOKUP_KEY_MAP[session.metadata?.lookup_key ?? ''];
+        const lookupSlug = LOOKUP_KEY_MAP[session.metadata?.lookup_key ?? ''];
+        // With an add-on in the cart, line item 0 could be the add-on's own
+        // product, so the checkout's lookup_key decides what was bought.
+        const baseSlug = (hasShadowboxingAddon || hasFootworkAddon) && lookupSlug
+          ? lookupSlug
+          : (PRODUCT_MAP[productId] ?? lookupSlug);
+        const completesBundle = (baseSlug === 'footwork' && hasShadowboxingAddon)
+          || (baseSlug === 'shadowboxing' && hasFootworkAddon);
+        const slug = completesBundle ? 'bundle' : baseSlug;
         await deliverProduct(email, productId, e, slug);
+        // Masterclass + Shadowboxing add-on: second email with the PDF, plus
+        // the Shadowboxing tag so later emails know they own it.
+        const masterclassPlusShadowboxing = slug === 'masterclass' && hasShadowboxingAddon;
+        if (masterclassPlusShadowboxing) {
+          await deliverProduct(email, '', e, 'shadowboxing');
+          const sbTag = resolveProductTagId('shadowboxing', e);
+          if (sbTag) await tagKit(kitKey, email, sbTag);
+        }
         // Grade purchase confirmation — deliverProduct() correctly no-ops for
         // grade1/2/3 and the two payment-plan slugs (no ASSET_MAP entry,
         // it's a call not a file), so this is the actual confirmation +
@@ -1117,7 +1141,9 @@ export async function POST({ request }: APIContext): Promise<Response> {
         }
         // Telegram sale alert. Awaited: an un-awaited fetch gets cancelled
         // when the Worker returns its response, so the alert never lands.
-        const bumpNote = hasReplayBump ? ' + $29 replay bump' : '';
+        const bumpNote = (completesBundle ? ` (${baseSlug} + $11 ${baseSlug === 'footwork' ? 'shadowboxing' : 'footwork'} add-on)` : '')
+          + (masterclassPlusShadowboxing ? ' + $11 shadowboxing add-on' : '')
+          + (hasReplayBump ? ' + $29 replay bump' : '');
         await sendTelegramAlert(
           e['TELEGRAM_BOT_TOKEN'] ?? '',
           e['TELEGRAM_CHAT_ID'] ?? '',
@@ -1128,7 +1154,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
           Email: email,
           Name: session.customer_details?.name ?? '',
           Status: 'active',
-          Product: hasReplayBump ? `${slug ?? productId} + replay bump` : (slug ?? productId),
+          Product: `${slug ?? productId}${completesBundle ? ' (via add-on)' : ''}${masterclassPlusShadowboxing ? ' + shadowboxing add-on' : ''}${hasReplayBump ? ' + replay bump' : ''}`,
           'Stripe Customer': String(session.customer ?? ''),
           'Stripe Subscription': String(session.subscription ?? ''),
         });
