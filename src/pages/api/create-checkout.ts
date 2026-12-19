@@ -300,7 +300,8 @@ export async function POST({ request, locals }: { request: Request; locals: unkn
       }
     }
 
-    if (customerEmail) {
+    // No alert for smoke-test addresses (smoke+<n>@theerainers.com).
+    if (customerEmail && !/^smoke\+\d+@theerainers\.com$/i.test(customerEmail)) {
       waitUntil(sendTelegramAlert(
         e['TELEGRAM_BOT_TOKEN'] ?? '',
         e['TELEGRAM_CHAT_ID'] ?? '',
