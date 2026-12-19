@@ -161,7 +161,10 @@ test('J7 crawl: key routes return 200', async ({ page }) => {
 // a buyer would see "Checkout temporarily unavailable" right now.
 // Sessions use the smoke+ address: no reminder consent, so no recovery
 // email, and the daily-pulse scoreboard ignores them. They expire unpaid.
-test('J8 checkout: every buy button creates a Stripe session', async ({ page }) => {
+test('J8 checkout: every buy button creates a Stripe session', async ({ page }, testInfo) => {
+  // Server-side check, same on every device: run once per suite to keep
+  // test sessions in Stripe to a minimum.
+  test.skip(testInfo.project.name !== 'desktop', 'checkout API check runs on desktop only');
   const pages = [
     '/shop', '/bundle', '/foundation', '/shadowboxing', '/masterclass',
     '/workshop-replay', '/coaching', '/coaching/grade-1', '/coaching/grade-2',
