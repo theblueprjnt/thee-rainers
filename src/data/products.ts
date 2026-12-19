@@ -54,7 +54,7 @@ export const PRODUCTS: Record<string, Product> = {
     priceCents: 3000,
     currency: 'USD',
     stripePriceId: 'price_1U7ZizHzlarU775HDKLCmNza',
-    pagePath: '/shop',
+    pagePath: '/bundle',
     kitTagId: '19807644',
     status: { state: 'live' },
   },

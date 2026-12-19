@@ -4,6 +4,10 @@ export const prerender = false;
 import Layout from '../layouts/Base.astro';
 import Testimonials from '../components/site/Testimonials.astro';
 import { PRODUCTS } from '../data/products.ts';
+import { activePromo } from '../data/promos.ts';
+
+const masterclassPromo = activePromo('masterclass');
+const masterclassPrice = masterclassPromo ? masterclassPromo.promoPrice : PRODUCTS.masterclass.priceCents / 100;
 
 const dollars = (cents: number) => `$${(cents / 100).toFixed(0)}`;
 
@@ -72,9 +76,26 @@ const products = [
     price_note: null,
     href: null,
     checkoutKey: 'bundle',
-    page: null,
+    page: '/bundle',
     cta: 'Get the Bundle',
     featured: false,
+  },
+  {
+    image: '/images/rainers-training-opt.jpg',
+    imageWebp: '/images/rainers-training-opt.webp',
+    imagePosition: 'center 30%',
+    tag: masterclassPromo ? `${masterclassPromo.name} · Until ${masterclassPromo.endsLabel}` : 'Full Course',
+    title: 'Full Boxing Masterclass',
+    sub: '10 Video Lessons · Footwork Blueprint PDF Included',
+    desc: 'The complete fundamentals, stance to sparring-ready, built in order so every rep stands on the one before it.',
+    price: `$${masterclassPrice}`,
+    price_note: masterclassPromo ? `Regular $${PRODUCTS.masterclass.priceCents / 100}` : null,
+    href: null,
+    checkoutKey: 'masterclass',
+    page: '/masterclass',
+    cta: 'Get the Masterclass',
+    featured: false,
+    wide: true,
   },
 ];
 
@@ -136,7 +157,7 @@ const productSchema = JSON.stringify(products.map(p => ({
       <!-- Blueprint cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {products.map(p => (
-          <div class={`tr-card flex flex-col group transition-colors duration-200 relative ${p.featured ? 'border-2 border-[var(--terra)]/40 hover:border-[var(--terra)]' : 'border border-[#0B0B0C]/10 hover:border-[var(--terra)]/40'}`}>
+          <div class={`tr-card flex flex-col group transition-colors duration-200 relative ${p.wide ? 'md:col-span-2' : ''} ${p.featured ? 'border-2 border-[var(--terra)]/40 hover:border-[var(--terra)]' : 'border border-[#0B0B0C]/10 hover:border-[var(--terra)]/40'}`}>
             {p.featured && (
               <div class="absolute top-3 left-3 z-10 bg-[var(--terra)] text-white text-[9px] font-bold tracking-widest uppercase px-2 py-1">
                 {p.tag}
@@ -156,7 +177,7 @@ const productSchema = JSON.stringify(products.map(p => ({
                     <img src={p.image} alt={p.title}
                       loading="lazy"
                       style={`object-position: ${p.imagePosition ?? 'center'};`}
-                      class="w-full object-cover aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-300" />
+                      class={`w-full object-cover aspect-[4/3] ${p.wide ? 'md:aspect-[21/8]' : ''} group-hover:scale-[1.02] transition-transform duration-300`} />
                   </picture>
                   <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
                 </>

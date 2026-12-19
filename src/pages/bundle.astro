@@ -1,0 +1,226 @@
+---
+import Layout from '../layouts/Base.astro';
+import Testimonials from '../components/site/Testimonials.astro';
+import { PRODUCTS } from '../data/products.ts';
+
+const price = PRODUCTS.bundle.priceCents / 100;
+const separate = (PRODUCTS.footwork.priceCents + PRODUCTS.shadowboxing.priceCents) / 100;
+
+const productSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "The Complete Bundle: Footwork Blueprint + Shadowboxing Blueprint",
+  "description": "Both Blueprints in one order. 56 rounds of footwork drills, the Foundations Footwork video, structured shadowboxing sessions, the 3-minute skill test, printable PDFs and private training group access.",
+  "url": "https://theerainers.com/bundle",
+  "image": "https://theerainers.com/images/bundle-cover-opt.png",
+  "brand": { "@type": "Brand", "name": "Thee Rainers" },
+  "offers": {
+    "@type": "Offer",
+    "price": price.toFixed(2),
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://theerainers.com/bundle",
+  },
+});
+---
+<Layout
+  title="The Complete Bundle: Footwork + Shadowboxing Blueprints | Thee Rainers"
+  description={`Both Blueprints in one order for $${price}. 56 rounds of footwork drills plus structured shadowboxing sessions, skill test, printable PDFs and private training group access.`}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={productSchema} />
+  </Fragment>
+
+  <!-- HERO -->
+  <section id="buy-bar-sentinel" class="bg-[var(--warm)] pt-20 md:pt-36 pb-16 md:pb-20">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20 grid grid-cols-1 md:grid-cols-[58%_42%] gap-10 md:gap-16 items-center">
+
+      <div>
+        <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Bundle · Best Value</p>
+        <h1 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.88] mb-6"
+          style="font-size: clamp(3rem, 8vw, 7rem);">
+          The Complete<br/>Bundle.
+        </h1>
+        <p class="text-[#0A0A0A]/60 text-base md:text-lg leading-relaxed mb-8 max-w-[520px]">
+          Both Blueprints, in the order they work. Footwork builds the base. Shadowboxing turns it into boxing: setups, exits, range, and defense, with or without a partner.
+        </p>
+
+        <div class="flex flex-col gap-3 mb-6 max-w-[420px]">
+          <div class="flex items-baseline gap-3">
+            <span class="font-black text-[#0A0A0A] text-4xl">${price}</span>
+            <span class="text-[#0A0A0A]/40 text-sm line-through">${separate}</span>
+            <span class="text-[#0A0A0A]/40 text-xs uppercase tracking-widest">One time</span>
+          </div>
+          <button type="button" data-checkout="bundle" class="tr-btn">
+            Get the Bundle · ${price} →
+          </button>
+          <p class="text-[11px] text-[#0A0A0A]/30">Secure checkout via Stripe · Instant delivery · <a href="/legal/refund-policy" class="underline hover:text-[#0A0A0A]/60">Refund Policy</a></p>
+        </div>
+
+        <div class="max-w-[420px] border-t border-[#0A0A0A]/10">
+          <div class="flex justify-between items-baseline py-3 border-b border-[#0A0A0A]/10">
+            <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold">Includes</span>
+            <span class="text-[#0A0A0A] text-sm font-bold">2 Blueprints</span>
+          </div>
+          <div class="flex justify-between items-baseline py-3 border-b border-[#0A0A0A]/10">
+            <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold">Rounds</span>
+            <span class="text-[#0A0A0A] text-sm font-bold">100+</span>
+          </div>
+          <div class="flex justify-between items-baseline py-3 border-b border-[#0A0A0A]/10">
+            <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold">Stance</span>
+            <span class="text-[#0A0A0A] text-sm font-bold">Orthodox + Southpaw</span>
+          </div>
+          <div class="flex justify-between items-baseline py-3">
+            <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold">Delivery</span>
+            <span class="text-[#0A0A0A] text-sm font-bold">Instant digital download</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-first md:order-last">
+        <div class="relative bg-[var(--warm)] border border-[#0A0A0A]/10 mx-auto max-w-[480px]">
+          <picture>
+            <source srcset="/images/bundle-cover-opt.webp" type="image/webp" />
+            <img src="/images/bundle-cover-opt.png" alt="The Shadowboxing Blueprint and The Footwork Blueprint"
+              width="1200" height="900"
+              class="w-full h-auto object-contain" />
+          </picture>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHAT'S IN IT -->
+  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
+    <div class="max-w-[920px] mx-auto">
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-10">
+        What's in it?
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0B0B0C]/8">
+        <div class="bg-white p-6 md:p-8">
+          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold mb-2">Step 1 · The base</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-5"><a href="/foundation" class="hover:text-[var(--terra)] transition-colors">The Footwork Blueprint</a></p>
+          <ul class="flex flex-col gap-3 text-[#0A0A0A]/75 text-sm leading-relaxed">
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Foundations Footwork video: how to step and punch without breaking your stance, and how weight transfer drives power and recovery.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>56 rounds of footwork drills, orthodox and southpaw.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Round-by-round breakdown, so you always know what to do next.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>30-Day Base Training Structure.</span></li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 md:p-8">
+          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold mb-2">Step 2 · The boxing</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-5"><a href="/shadowboxing" class="hover:text-[var(--terra)] transition-colors">The Shadowboxing Blueprint</a></p>
+          <ul class="flex flex-col gap-3 text-[#0A0A0A]/75 text-sm leading-relaxed">
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Foundations video on the 6 punches, in attack and defense.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>The 3 shadowboxing mistakes that kill skill.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Full structured sessions you train alongside me. Every round has a focus, a constraint, and an intention.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>The 3-minute Shadowboxing Test and a printable Round Structure PDF.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 p-6 md:p-8 bg-white border border-[#0A0A0A]/10">
+        <p class="text-[var(--navy)] text-[10px] tracking-widest uppercase mb-2 font-bold">With both</p>
+        <p class="text-[#0A0A0A]/75 text-sm leading-relaxed">Private training group access. Lifetime access plus future minor updates. Train it at home, take the PDFs to the gym, come back to it years from now.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY BOTH -->
+  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
+    <div class="max-w-[720px] mx-auto">
+      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Why both</p>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-4xl leading-[0.9] mb-6">
+        The base and what builds on it.
+      </h2>
+      <p class="text-[#0A0A0A]/70 text-base leading-relaxed mb-3">
+        Punches only land as well as your feet put you in position. Footwork alone keeps you balanced, shadowboxing alone keeps you busy. Together they give you movement with a purpose: step in, land, get out.
+      </p>
+      <p class="text-[#0A0A0A]/70 text-base leading-relaxed">
+        Run the Footwork Blueprint first, then add the Shadowboxing sessions on top. One order, one system, ${separate - price} less than buying them one at a time.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHO THIS IS FOR -->
+  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
+    <div class="max-w-[920px] mx-auto">
+      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Who this is for</p>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-4xl leading-[0.9] mb-10">
+        Built for four kinds of athletes.
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0B0B0C]/8">
+        <div class="bg-white p-8">
+          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">01</p>
+          <p class="text-[#0A0A0A] text-sm leading-relaxed">Beginners who want to start in the right order.</p>
+        </div>
+        <div class="bg-white p-8">
+          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">02</p>
+          <p class="text-[#0A0A0A] text-sm leading-relaxed">Fighters who feel stiff, flat-footed, or random when they move.</p>
+        </div>
+        <div class="bg-white p-8">
+          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">03</p>
+          <p class="text-[#0A0A0A] text-sm leading-relaxed">Athletes training alone, without a partner or coach every day.</p>
+        </div>
+        <div class="bg-white p-8">
+          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">04</p>
+          <p class="text-[#0A0A0A] text-sm leading-relaxed">Coaches who want a reusable system for their athletes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <Testimonials filter="remote" heading="Trained from the blueprint" kicker="Results · On Their Own" />
+
+  <!-- FINAL CTA -->
+  <section id="final-cta-section" class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
+    <div class="max-w-[680px] mx-auto text-center">
+      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Both Blueprints</p>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-5xl leading-[0.9] mb-8">
+        Move with purpose. Box with intent.
+      </h2>
+      <button type="button" data-checkout="bundle" class="tr-btn">
+        Get the Bundle · ${price} →
+      </button>
+      <p class="text-[11px] text-[#0A0A0A]/55 mt-4">Instant digital download · ${separate} if bought separately.</p>
+      <p class="text-[11px] text-[#0A0A0A]/30 mt-2">Secure checkout via Stripe · Instant delivery · <a href="/legal/refund-policy" class="underline hover:text-[#0A0A0A]/60">Refund Policy</a></p>
+
+      <div class="mt-12 pt-10 border-t border-[#0A0A0A]/10 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs">
+        <span class="text-[#0A0A0A]/40 uppercase tracking-widest">Want the full fundamentals?</span>
+        <a href="/masterclass" class="text-[#0A0A0A]/55 font-bold tracking-widest uppercase hover:text-[#0A0A0A] transition-colors">See the Masterclass →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY BUY BAR (mobile only) -->
+  <div id="sticky-bar"
+    class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[var(--warm)] border-t border-[#0B0B0C]/12 px-5 py-3 flex items-center justify-between gap-4 translate-y-full transition-transform duration-200 ease-out"
+    aria-hidden="true">
+    <span class="font-black text-[#0A0A0A] uppercase tracking-tight text-sm">Complete Bundle</span>
+    <button type="button" data-checkout="bundle" class="tr-btn" style="padding: 0.75rem 1.5rem; font-size: 0.75rem;">
+      Get the Bundle · ${price} →
+    </button>
+  </div>
+
+</Layout>
+
+<script>
+  {
+    const bar = document.getElementById('sticky-bar') as HTMLElement | null;
+    const sentinel = document.getElementById('buy-bar-sentinel');
+    const finalCta = document.getElementById('final-cta-section');
+    if (bar && sentinel && finalCta) {
+      let heroGone = false;
+      let finalVisible = false;
+      function sync() {
+        const show = heroGone && !finalVisible;
+        bar.classList.toggle('translate-y-full', !show);
+        bar.setAttribute('aria-hidden', String(!show));
+      }
+      new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; sync(); }).observe(sentinel);
+      new IntersectionObserver(([e]) => { finalVisible = e.isIntersecting; sync(); }).observe(finalCta);
+    }
+  }
+</script>

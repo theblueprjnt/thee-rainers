@@ -76,7 +76,7 @@ const PRODUCTS: Record<string, ProductConfig> = {
     priceId: 'price_1U7ZizHzlarU775HDKLCmNza',
     mode: 'payment',
     successPath: '/thank-you/bundle',
-    cancelPath: '/shop',
+    cancelPath: '/bundle',
     optionalItems: BLUEPRINT_OPTIONAL_ITEMS,
   },
 
