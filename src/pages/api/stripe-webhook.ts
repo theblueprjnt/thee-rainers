@@ -135,7 +135,9 @@ const BLUEPRINT_TRIAL_SLUGS = new Set(['footwork', 'shadowboxing', 'bundle']);
 // Post-purchase Kit sequences (created 2026-07-02 via Kit MCP).
 const KIT_REPLAY_SEQ_ID     = '2813703'; // Workshop Replay Buyer — 3 emails, D+2/7/14
 const KIT_COMMUNITY_SEQ_ID  = '2813705'; // Greatness Community Welcome — 3 emails, D+1/3/7
-const KIT_BUNDLE_SEQ_ID     = '2813702'; // Bundle Buyer Nurture — 5 emails, D+0/2/5/9/14
+const KIT_BUNDLE_SEQ_ID     = '2813702'; // Blueprint Buyer Nurture (Footwork, Shadowboxing, Bundle) — 5 emails, D+1/3/6/10/15. Copy refreshed + reactivated 2026-12-22.
+const KIT_MASTERCLASS_SEQ_ID = '3025810'; // Masterclass Buyer (Dec 2026) — 4 emails, D+1/3/5/8, ends on coaching.
+const BLUEPRINT_SEQ_SLUGS = new Set(['footwork', 'shadowboxing', 'bundle']);
 const KIT_WINBACK_SEQ_ID    = '2822141'; // Greatness Win-back — 2 emails, D+3/10
 
 const SEVEN_DAYS_SECONDS  = 7 * 24 * 60 * 60;
@@ -1174,9 +1176,14 @@ export async function POST({ request }: APIContext): Promise<Response> {
         if (slug === 'greatness' && KIT_COMMUNITY_SEQ_ID) {
           await addToKitSequence(kitKey, email, KIT_COMMUNITY_SEQ_ID);
         }
-        // Bundle buyer nurture sequence
-        if (slug === 'bundle' && KIT_BUNDLE_SEQ_ID) {
+        // Blueprint buyer nurture: Footwork, Shadowboxing and Bundle buyers all
+        // get the same sequence (until 2026-12-22 only Bundle did, and the
+        // sequence itself was inactive in Kit, so nobody got it).
+        if (slug && BLUEPRINT_SEQ_SLUGS.has(slug) && KIT_BUNDLE_SEQ_ID) {
           await addToKitSequence(kitKey, email, KIT_BUNDLE_SEQ_ID);
+        }
+        if (slug === 'masterclass' && KIT_MASTERCLASS_SEQ_ID) {
+          await addToKitSequence(kitKey, email, KIT_MASTERCLASS_SEQ_ID);
         }
         // Start the 14-day Community trial for Blueprint buyers.
         if (slug && BLUEPRINT_TRIAL_SLUGS.has(slug)) {
