@@ -20,9 +20,9 @@ const price = promo ? promo.promoPrice : REGULAR;
     <div class="max-w-[820px] mx-auto text-center">
       <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Masterclass</p>
       {promo && (
-        <p class="inline-block bg-[var(--terra)] text-white text-xs md:text-sm font-bold tracking-widest uppercase px-4 py-2 mb-6">
-          {promo.name}: ${promo.promoPrice} <span class="line-through opacity-70">${REGULAR}</span> · until {promo.endsLabel}
-        </p>
+        <button type="button" data-checkout="masterclass" class="inline-block bg-[var(--terra)] text-white text-xs md:text-sm font-bold tracking-widest uppercase px-4 py-2 mb-6 rounded-none cursor-pointer hover:opacity-90 transition-opacity">
+          {promo.name}: ${promo.promoPrice} <span class="line-through opacity-70">${REGULAR}</span> · until {promo.endsLabel} <span aria-hidden="true">&rarr;</span>
+        </button>
       )}
       <h1 class="font-black text-white uppercase tracking-tighter leading-[0.9] mb-6"
         style="font-size: clamp(3rem, 8vw, 8rem);">
@@ -39,9 +39,14 @@ const price = promo ? promo.promoPrice : REGULAR;
         </span>
       </button>
 
-      <a href="#curriculum" class="tr-btn inline-flex">
-        See What's Inside ↓
-      </a>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <button type="button" data-checkout="masterclass" class="tr-btn inline-flex w-full sm:w-auto justify-center">
+          Get Access · ${price} →
+        </button>
+        <a href="#curriculum" class="text-white/70 text-xs font-bold tracking-widest uppercase underline underline-offset-4 hover:text-white">
+          See What's Inside ↓
+        </a>
+      </div>
 
       <p class="text-white/40 text-[11px] tracking-widest uppercase mt-6">Join 100+ aspiring fighters and athletes worldwide</p>
     </div>
@@ -437,14 +442,23 @@ const price = promo ? promo.promoPrice : REGULAR;
     const sentinel = document.getElementById('buy-bar-sentinel');
     const finalCta = document.getElementById('final-cta-section');
     if (bar && sentinel && finalCta) {
+      // Phones: the hero is a full screen of copy and video, so the bar shows
+      // from the first scroll instead of waiting for the whole hero to pass.
+      const isPhone = window.matchMedia('(max-width: 767px)').matches;
       let heroGone = false;
       let finalVisible = false;
+      if (isPhone) {
+        window.addEventListener('scroll', () => {
+          const scrolled = window.scrollY > 120;
+          if (scrolled !== heroGone) { heroGone = scrolled; sync(); }
+        }, { passive: true });
+      }
       function sync() {
         const show = heroGone && !finalVisible;
         bar.classList.toggle('translate-y-full', !show);
         bar.setAttribute('aria-hidden', String(!show));
       }
-      new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; sync(); }).observe(sentinel);
+      if (!isPhone) new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; sync(); }).observe(sentinel);
       new IntersectionObserver(([e]) => { finalVisible = e.isIntersecting; sync(); }).observe(finalCta);
     }
   }

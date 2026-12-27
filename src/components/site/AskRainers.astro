@@ -78,6 +78,22 @@ const chips: [string, string][] = [
 </style>
 
 <script define:vars={{ chips }}>
+  // Pages with a sticky buy bar (#sticky-bar, hidden via translate-y-full):
+  // lift this button above the bar while it shows, so it never covers the
+  // bar's buy button on phones.
+  function liftAboveBuyBar() {
+    const btn = document.getElementById('ar-btn');
+    const bar = document.getElementById('sticky-bar');
+    if (!btn || !bar) return;
+    const sync = () => {
+      const shown = !bar.classList.contains('translate-y-full');
+      btn.style.bottom = shown ? (bar.offsetHeight + 12) + 'px' : '';
+    };
+    new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
+  liftAboveBuyBar();
+
   function initAskRainers() {
     const btn = document.getElementById('ar-btn');
     const panel = document.getElementById('ar-panel');
