@@ -198,19 +198,18 @@ const siteSchema = JSON.stringify({
         // owner request. Added the two Defense Workshop upsell tiers
         // (task 1), the two Grade payment plans (task 5), and the base Grade
         // lookup keys (pre-existing gap, were never tracked here at all).
-        'footwork':                    { id: 'footwork_blueprint',      name: 'Footwork Blueprint',          price:   9 },
+        'footwork':                    { id: 'footwork_blueprint',      name: 'Footwork Blueprint',          price:  19 },
         'shadowboxing':                { id: 'shadowboxing_blueprint',  name: 'Shadowboxing Blueprint',      price:  19 },
-        'bundle':                      { id: 'complete_bundle',         name: 'Complete Bundle',             price:  24 },
+        'bundle':                      { id: 'complete_bundle',         name: 'Complete Bundle',             price:  30 },
         'defense_workshop_standard':   { id: 'defense_workshop',        name: 'Defense Workshop',           price:  49 },
         'defense_workshop_review':     { id: 'defense_workshop_review', name: 'Defense Workshop + Footage Review', price: 99 },
         'defense_workshop_call':       { id: 'defense_workshop_call',   name: 'Defense Workshop + 1:1 Call', price: 199 },
         'workshop_replay':             { id: 'workshop_replay',         name: 'Workshop Replay',             price:  49 },
         'masterclass':                 { id: 'masterclass',             name: 'Masterclass',                 price:  57 },
-        'grade1':                      { id: 'grade1',                  name: 'Grade 1 Foundation',          price: 347 },
-        'grade2':                      { id: 'grade2',                  name: 'Grade 2 Development',         price: 997 },
-        'grade3':                      { id: 'grade3',                  name: 'Grade 3',                     price: 12000 },
-        'grade2_plan':                 { id: 'grade2_plan',             name: 'Grade 2 Development (plan)',  price: 365 },
-        'grade3_plan':                 { id: 'grade3_plan',             name: 'Grade 3 (plan)',              price: 4400 }
+        'program_12w':                 { id: 'program_12w',             name: '12-Week Program',             price: 1997 },
+        'program_12w_plan':            { id: 'program_12w_plan',        name: '12-Week Program (plan)',      price: 697 },
+        'program_12m':                 { id: 'program_12m',             name: '12-Month Program',            price: 5997 },
+        'program_12m_plan':            { id: 'program_12m_plan',        name: '12-Month Program (plan)',     price: 597 }
       };
 
       // Delegated click — fires begin_checkout for ANY buy button site-wide.

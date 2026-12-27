@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/Base.astro';
 import Section from '../components/primitives/Section.astro';
-import PricingCard from '../components/primitives/PricingCard.astro';
 import ProofSection from '../components/blocks/ProofSection.astro';
-import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
+import CoachingPrograms from '../components/blocks/CoachingPrograms.astro';
+const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
 ---
 <Layout
   title="Coaching · Thee Rainers"
-  description="Three grades of 1-on-1 boxing coaching. Pick your level, send your footage, get corrected.">
+  description="1:1 boxing coaching with Rainers. The 12-Week Program and the 12-Month Program. Weekly calls, video feedback, apply to start.">
 
   <!-- ── HERO + WHO THIS IS FOR (one section, no stacked padding) ───────── -->
   <section class="relative bg-white overflow-hidden px-6 md:px-12 lg:px-20 pt-24 md:pt-28 pb-10 md:pb-14">
@@ -15,17 +15,17 @@ import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
       <p class="text-[#0B0B0C]/60 text-[11px] tracking-widest uppercase font-bold mb-6">Thee Rainers Coaching</p>
       <h1 class="font-black uppercase tracking-tighter text-[#0B0B0C] mb-6"
         style="font-size: clamp(3.6rem, 8vw, 8rem); line-height: 0.95;">
-        Coaching, graded.
+        Coaching.
       </h1>
-      <a href="#grades" class="tr-btn">
-        See the grades
+      <a href="#apply" class="tr-btn">
+        Apply for coaching
       </a>
     </div>
 
     <div class="max-w-[720px] mx-auto text-left mt-10 md:mt-12">
       <p class="text-[#0B0B0C]/60 text-[11px] tracking-widest uppercase font-bold mb-4">Who This Is For</p>
       <p class="text-[#0B0B0C]/70 text-base leading-relaxed">
-        First bag session to first sparring. Every step graded.
+        First bag session to first sparring, and on to your first fight. A weekly 1:1 call with Rainers and feedback on your footage.
       </p>
     </div>
   </section>
@@ -42,23 +42,23 @@ import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
         <div class="bg-[var(--warm)] p-6 md:p-8 text-left">
           <p class="text-[#0B0B0C]/60 text-[10px] tracking-widest uppercase font-bold mb-5">01</p>
           <h3 class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-4">
-            Pick your grade
+            Apply
           </h3>
-          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Choose Grade 1, 2, or 3 based on your budget and how much direct contact you want.</p>
+          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Tell Rainers where you are and where you want to go. Two minutes.</p>
         </div>
         <div class="bg-[var(--warm)] p-6 md:p-8 text-left">
           <p class="text-[#0B0B0C]/60 text-[10px] tracking-widest uppercase font-bold mb-5">02</p>
           <h3 class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-4">
-            Start training with TRB
+            Book your call
           </h3>
-          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Get on a call with Rainers, get your weekly plan, and start training.</p>
+          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Pick a time right after you apply. On the call we decide which program fits.</p>
         </div>
         <div class="bg-[var(--warm)] p-6 md:p-8 text-left">
           <p class="text-[#0B0B0C]/60 text-[10px] tracking-widest uppercase font-bold mb-5">03</p>
           <h3 class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-4">
-            Send your footage
+            Train every week
           </h3>
-          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Send your footage, get specific feedback on what to work on next. Run it, repeat, progress.</p>
+          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">A weekly 1:1 call, your footage reviewed, and the next thing to work on. Run it, repeat, progress.</p>
         </div>
       </div>
     </div>
@@ -67,91 +67,36 @@ import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
   <!-- ── SOCIAL PROOF (reuses the existing null-on-empty component) ─────── -->
   <ProofSection />
 
-  <!-- ── THE THREE GRADES ─────────────────────────────────────────────── -->
-  <Section padding="sm" class="bg-white px-6 md:px-12 lg:px-20" id="grades">
-    <div class="max-w-[1280px] mx-auto">
-      <div class="text-center mb-10">
-        <span class="block text-[11px] font-bold tracking-widest uppercase text-[#0B0B0C]/60 mb-4">The Ladder</span>
-        <h2 style="font-size: clamp(2.4rem, 6vw, 6rem);">Pick your grade.</h2>
-        <span class="block w-10 h-0.5 bg-[#0B0B0C]/8 mx-auto mt-5"></span>
-      </div>
+  <CoachingPrograms applyHref="#apply" />
 
-      <!-- Grade 1 -- full-width block. $347 to $12,000 is a 34x spread; three
-           equal columns read as a price comparison, not an entry point. -->
-      <div id="grade-1" class="max-w-[820px] mx-auto mb-10">
-        <PricingCard
-          name="Grade 1 Foundation"
-          price="$347"
-          term="one time · 90 days"
-          outcome="Build the foundation. Footwork, punches, and defense that hold up under pressure."
-          priceId="grade1"
-          featured={true}
-          badge="Start Here"
-          size="lg"
-          ctaLabel="Start Grade 1"
-          features={[
-            'Structured curriculum: footwork, 8 punches, basic defense, rules and etiquette',
-            'Boxing psychology: fear, composure, controlled aggression',
-            'Unlimited video feedback',
-            'Simple metrics: track improvement',
-          ]}
-          anchorLine="One private lesson a week until your first sparring: about $1,300 to $2,000. Grade 1: $347."
-          anchorSource="Typical 1:1 rates in the UK, Germany and the US, one lesson a week for 20 weeks, Nov 2026. Gym fees not included."
-        />
-      </div>
+  <!-- ── APPLY (form -> /api/coaching-capture -> Calendly) ─────────────── -->
+  <section id="apply" class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24 scroll-mt-20">
+    <div class="max-w-[560px] mx-auto">
+      <p class="text-white/60 text-[11px] tracking-widest uppercase font-bold mb-4 text-center">Apply</p>
+      <h2 class="font-black text-white uppercase tracking-tighter leading-[0.9] mb-4 text-center" style="font-size: clamp(2.2rem, 6vw, 4.5rem);">Apply for coaching.</h2>
+      <p class="text-white/60 text-sm leading-relaxed mb-8 text-center">Answer three questions, then book your call with Rainers.</p>
 
-      <p class="text-[#0B0B0C]/40 text-[11px] tracking-widest uppercase font-bold mb-5 text-center max-w-[820px] mx-auto">After Grade 1</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-[2px] max-w-[820px] mx-auto">
-        <div id="grade-2">
-          <PricingCard
-            name="Grade 2 Development"
-            price="$997"
-            term="one time · 90 days"
-            outcome="Sharpen what you have. Structured sparring and a plan built around your footage."
-            priceId="grade2"
-            ctaLabel="Start Grade 2"
-            features={[
-              'Everything in Grade 1 at a higher technical standard, including elastic energy and gear',
-              'Structured plans with monthly goals, drills and progress tracking',
-              'Deeper psychology: handling pressure, emotional regulation in rounds',
-              'Personalised programming adjusted from their footage and goals',
-              'Weekly 1-1 check-in call',
-              'Bonus: a mystery gift, shipped to you. A tool that improves the snap in your punches.',
-            ]}
-            planPriceId="grade2_plan"
-            planLabel="or 3 payments of $365"
-          />
-        </div>
-
-        <div id="grade-3">
-          <PricingCard
-            name="Grade 3"
-            price="$12,000"
-            term="one time · 12 months"
-            outcome="Full access. A program built entirely around you, two calls a week."
-            priceId="grade3"
-            ctaLabel="Apply for Grade 3"
-            note={`Application only. ${GRADE3_MAX_SEATS} seats.`}
-            features={[
-              'Everything in Grade 1 & 2',
-              'Two calls a week, plus a monthly review call on your measurables',
-              'Direct access for footage and messages, fast feedback',
-              'Fully customised training designed around their week',
-              'In-person option',
-            ]}
-            planPriceId="grade3_plan"
-            planLabel="or 3 payments of $4,400"
-          />
-        </div>
-      </div>
+      <form id="apply-form" class="flex flex-col gap-3">
+        <input name="name" required autocomplete="name" placeholder="Your name"
+          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none" />
+        <input name="email" type="email" required autocomplete="email" placeholder="your@email.com"
+          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none" />
+        <textarea name="record" rows="2" required placeholder="Your boxing so far (never trained, a few months, competing...)"
+          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none"></textarea>
+        <textarea name="flaw" rows="2" required placeholder="The one thing holding you back right now"
+          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none"></textarea>
+        <textarea name="goal" rows="2" required placeholder="Where you want to be in 12 weeks"
+          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none"></textarea>
+        <button type="submit" class="tr-btn mt-2" style="width:100%;justify-content:center;">Apply and book my call →</button>
+        <p id="apply-error" class="hidden text-white text-xs mt-1">Something went wrong. Email rainers@theerainers.com and we will set up your call.</p>
+      </form>
     </div>
-  </Section>
+  </section>
 
   <!-- ── BLUEPRINTS (secondary) ───────────────────────────────────────── -->
   <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-14 border-t border-[#0B0B0C]/8">
     <div class="max-w-[1100px] mx-auto">
-      <p class="text-[#0B0B0C]/40 text-[11px] tracking-widest uppercase font-bold mb-8">Not ready for a grade yet? Start here.</p>
+      <p class="text-[#0B0B0C]/40 text-[11px] tracking-widest uppercase font-bold mb-8">Not ready for coaching yet? Start here.</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <a href="/foundation" class="flex flex-col p-6 border border-[#0B0B0C]/10 hover:border-[#0B0B0C]/25 transition-colors duration-200">
           <p class="text-[#0B0B0C]/40 text-[10px] tracking-widest uppercase mb-3">$19 · Footwork Blueprint</p>
@@ -179,10 +124,10 @@ import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
       <div class="flex flex-col divide-y divide-[#0B0B0C]/10 border-t border-b border-[#0B0B0C]/10">
         <details class="group py-5">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
-            What if I don't know which grade to pick?
+            Which program should I pick?
             <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Start with Grade 1. It's the foundation every fighter needs, and you can move up once you've built it.</p>
+          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Apply and we decide on the call. Most people start with the 12-Week Program.</p>
         </details>
         <details class="group py-5">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
@@ -193,10 +138,10 @@ import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
         </details>
         <details class="group py-5">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
-            Can I switch grades later?
+            Can I move to the 12-Month Program later?
             <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Yes. Most fighters start at Grade 1 and move up once they've built the foundation.</p>
+          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Yes. At the end of the 12 weeks you can continue into the 12-Month Program.</p>
         </details>
         <details class="group py-5">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
@@ -210,3 +155,31 @@ import { GRADE3_MAX_SEATS } from '../data/grade3-seats.ts';
   </section>
 
 </Layout>
+
+<script define:vars={{ CALENDLY_URL }}>
+  const form = document.getElementById('apply-form');
+  const err = document.getElementById('apply-error');
+  form?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const data = Object.fromEntries(new FormData(form).entries());
+    btn.disabled = true; btn.textContent = 'Sending...';
+    err.classList.add('hidden');
+    try {
+      const res = await fetch('/api/coaching-capture', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      try { window.trackEvent && window.trackEvent('generate_lead', { source: 'coaching-application' }); } catch (_) {}
+      const u = new URL(CALENDLY_URL);
+      u.searchParams.set('name', String(data.name || ''));
+      u.searchParams.set('email', String(data.email || ''));
+      window.location.href = u.toString();
+    } catch (_) {
+      btn.disabled = false; btn.textContent = 'Apply and book my call →';
+      err.classList.remove('hidden');
+    }
+  });
+</script>

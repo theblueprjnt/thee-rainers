@@ -6,7 +6,7 @@
 // No backend, no tracking, no API cost. Unmatched questions get a
 // pre-filled mailto to Rainers or a booking link, never a guess.
 const chips: [string, string][] = [
-  ['Which grade?', 'Which grade should I pick?'],
+  ['Which program?', 'Which coaching program should I pick?'],
   ['Defense Workshop', 'When is the Defense Workshop?'],
   ['Blueprints', 'What are the Blueprints?'],
   ['Pay in parts', 'Can I pay in parts?'],
@@ -36,7 +36,7 @@ const chips: [string, string][] = [
   <div id="ar-chips" class="flex flex-wrap gap-1.5 px-5 pb-3"></div>
 
   <form id="ar-form" class="flex border-t border-white/10">
-    <input id="ar-input" autocomplete="off" placeholder="Ask about grades, Blueprints, the workshop…"
+    <input id="ar-input" autocomplete="off" placeholder="Ask about coaching, Blueprints, the workshop…"
       aria-label="Your question"
       class="flex-1 min-w-0 bg-transparent border-0 text-white text-sm px-4 py-4 placeholder:text-white/40 focus:outline-none" />
     <button type="submit" aria-label="Send" class="w-14 bg-[var(--terra)] text-white text-xl hover:brightness-90 transition-all duration-200">&rarr;</button>
@@ -109,12 +109,12 @@ const chips: [string, string][] = [
     const BOOKING = 'https://calendly.com/theerainers/1-1';
 
     const answers = {
-      pick: "Start with Grade 1. It's the foundation every fighter needs, and you can move up once you've built it. <a href=\"/coaching\">See the grades</a>",
+      pick: "Apply and Rainers decides with you on the call. Most people start with the 12-Week Program. <a href=\"/coaching#apply\">Apply for coaching</a>",
       feedback: 'Rainers reviews every submission personally. Expect feedback within a few days.',
-      switch: "Yes. Most fighters start at Grade 1 and move up once they've built the foundation. <a href=\"/coaching\">See the grades</a>",
+      switch: "Yes. After the 12-Week Program you can continue into the 12-Month Program. <a href=\"/coaching\">See the programs</a>",
       gym: 'No gym or partner needed. The curriculum is built to work solo, with drills you can run in a mirror or on your own footage.',
-      parts: 'Yes. Grade 2: 3 payments of $365. Grade 3: 3 payments of $4,400.',
-      grades: "Grade 1 Foundation is $347 for 90 days. Grade 2 Development is $997 for 90 days. Grade 3 is $12,000 for 12 months, application only, 5 seats. <a href=\"/coaching\">See the grades</a>",
+      parts: 'Yes. 12-Week Program: 3 payments of $697. 12-Month Program: 12 payments of $597.',
+      grades: "Two programs, both with a weekly 1:1 call and video feedback. The 12-Week Program is $1,997. The 12-Month Program is $5,997. Apply, book a call, and you decide together. <a href=\"/coaching#apply\">Apply for coaching</a>",
       blueprints: 'The Footwork Blueprint and the Shadowboxing Blueprint are $19 each, or $30 together as the Complete Bundle. One-time purchase, instant PDF download.',
       access: 'A download link is sent to the email you use at checkout, usually within a few minutes.',
       masterclass: 'The Masterclass is $57: ten step-by-step video lessons on the complete boxing fundamentals, the 6-week structure and the Footwork Blueprint PDF as bonuses, and lifetime access.',
@@ -124,9 +124,9 @@ const chips: [string, string][] = [
     };
 
     const routes = [
-      [/which grade|pick|choose|start where|beginner|new to/i, 'pick'],
+      [/which grade|which program|pick|choose|start where|beginner|new to/i, 'pick'],
       [/feedback|footage|hear back|review|video/i, 'feedback'],
-      [/switch|move up|upgrade|change grade/i, 'switch'],
+      [/switch|move up|upgrade|change grade|12.?month/i, 'switch'],
       [/gym|partner|equipment|home|solo/i, 'gym'],
       [/part|instal|payment plan|split|3 payments/i, 'parts'],
       [/workshop|defen|zoom|meet|live|dec 26|seat|replay/i, 'workshop'],
@@ -176,7 +176,7 @@ const chips: [string, string][] = [
       syncBtn();
       if (!started) {
         started = true;
-        say("Hey, I'm here with Rainers' own answers. Ask about the grades, the Blueprints, the Defense Workshop, or how feedback works.");
+        say("Hey, I'm here with Rainers' own answers. Ask about coaching, the Blueprints, the Defense Workshop, or how feedback works.");
       }
       input.focus();
     };

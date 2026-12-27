@@ -96,7 +96,9 @@ export async function POST({ request, locals }: APIContext): Promise<Response> {
   // Create tag in Kit (Grow > Tags → "coaching_applicant"), paste numeric ID
   // from the URL (app.kit.com/tags/XXXXX) into KIT_COACHING_TAG_ID env var.
   const kitKey      = e['KIT_API_KEY'] ?? '';
-  const coachingTag = e['KIT_COACHING_TAG_ID'] ?? '';
+  // Applicants get Coaching_Applicant (21691934), not KIT_COACHING_TAG_ID,
+  // which is the paid-coaching/member tag.
+  const coachingTag = '21691934';
   if (kitKey && coachingTag) {
     promises.push(
       (async () => {
@@ -137,7 +139,7 @@ export async function POST({ request, locals }: APIContext): Promise<Response> {
     sendTelegramAlert(
       e['TELEGRAM_BOT_TOKEN'] ?? '',
       e['TELEGRAM_CHAT_ID'] ?? '',
-      `New 1-ON-1 application: ${name || '(no name)'}, ${email}\n${record.split('\n')[0]}`,
+      `COACHING APPLICATION (they're booking a call now): ${name || '(no name)'}, ${email}\n${record.split('\n')[0]}`,
     )
   );
 

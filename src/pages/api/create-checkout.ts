@@ -134,54 +134,35 @@ const PRODUCTS: Record<string, ProductConfig> = {
     cancelPath: '/defense-workshop',
   },
 
-  grade1: {
-    priceId: 'price_1U4q3eHzlarU775Hfstnii3t',
+  // Coaching, 2026-12-27: Grade 1/2/3 retired (zero real checkouts ever,
+  // only smoke sessions). Two programs, sold on a call, paid via the private
+  // /coaching/enroll page Rainers sends after the call. Plans run in
+  // subscription mode and stripe-webhook.ts cancels them after the last
+  // payment (PLAN_TOTAL_PAYMENTS: 3 for the 12-week plan, 12 for 12-month).
+  // Created live 2026-12-27: prod_Vt9Q48l2ihIXme (12-Week), prod_Vt9QHCB0z3n7aG (12-Month).
+  program_12w: {
+    priceId: 'price_1UrN7sHzlarU775HAoxFSEOA', // $1,997 one time
     mode: 'payment',
     successPath: '/thank-you/coaching',
-    cancelPath: '/coaching',
+    cancelPath: '/coaching/enroll',
   },
-  grade2: {
-    priceId: 'price_1U4qbjHzlarU775HijJLIBDl',
-    mode: 'payment',
-    successPath: '/thank-you/coaching',
-    cancelPath: '/coaching',
-    // Grade 2 ships a physical bonus (task 5) -- no other step in the
-    // funnel collects an address, straight to this checkout from the
-    // PricingCard button. Turning on Checkout's native shipping step.
-    collectShipping: true,
-  },
-  grade3: {
-    priceId: 'price_1U4qerHzlarU775HfPUhdhNb',
-    mode: 'payment',
-    successPath: '/thank-you/coaching',
-    cancelPath: '/coaching',
-  },
-
-  // 3-payment plans (task 5). Subscription mode so Stripe handles the
-  // recurring charge, but these are NOT open-ended memberships -- the
-  // webhook (stripe-webhook.ts) tracks payments_made in the subscription's
-  // metadata and calls subscriptions.cancel() right after the 3rd invoice
-  // pays, so no 4th charge ever happens. Fulfillment (confirmation email,
-  // Kit tag, Airtable, GA4, Telegram) fires once, on the first payment only
-  // -- invoice.payment_succeeded renewals do not re-fulfill.
-  // Verified read-only against live Stripe 2026-11-22: $365.00 USD/month,
-  // recurring, active.
-  grade2_plan: {
-    priceId: 'price_1UdTFcHzlarU775HnwooM3gk',
+  program_12w_plan: {
+    priceId: 'price_1UrN7tHzlarU775H5Wb8YLJH', // $697/month x 3
     mode: 'subscription',
     successPath: '/thank-you/coaching',
-    cancelPath: '/coaching',
-    collectShipping: true,
+    cancelPath: '/coaching/enroll',
   },
-  // Counts toward the 5-seat Grade 3 cap, same as the one-time grade3
-  // lookupKey -- see the GRADE3_SEATS_TAKEN check below.
-  // Verified read-only against live Stripe 2026-11-22: $4,400.00 USD/month,
-  // recurring, active.
-  grade3_plan: {
-    priceId: 'price_1UdTH7HzlarU775HTuLyiPhy',
+  program_12m: {
+    priceId: 'price_1UrN7uHzlarU775HWBdiRFmJ', // $5,997 one time
+    mode: 'payment',
+    successPath: '/thank-you/coaching',
+    cancelPath: '/coaching/enroll',
+  },
+  program_12m_plan: {
+    priceId: 'price_1UrN7vHzlarU775HDxcJ6Xbj', // $597/month x 12
     mode: 'subscription',
     successPath: '/thank-you/coaching',
-    cancelPath: '/coaching',
+    cancelPath: '/coaching/enroll',
   },
 
   // $57, reverted from the $79 price (price_1UdTErHzlarU775HQrnlmVcX) at

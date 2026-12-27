@@ -17,9 +17,13 @@
 /command                /coaching  301
 
 # Phase 3: short per-grade URLs to the real sales pages.
-/grade-1                /coaching/grade-1  301
-/grade-2                /coaching/grade-2  301
-/grade-3                /coaching/grade-3  301
+# Grades retired 2026-12-27 -> two programs on /coaching (files kept, never delete a route).
+/grade-1                /coaching  301
+/grade-2                /coaching  301
+/grade-3                /coaching  301
+/coaching/grade-1       /coaching  301
+/coaching/grade-2       /coaching  301
+/coaching/grade-3       /coaching  301
 
 # Legacy
 /vault                 /shop  301

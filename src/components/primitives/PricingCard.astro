@@ -10,7 +10,9 @@ interface Props {
   term?: string;
   outcome: string;
   features: string[];
-  priceId: string;
+  /** Checkout lookupKey. Omit and pass ctaHref for a link CTA (coaching: apply first, no buy button). */
+  priceId?: string;
+  ctaHref?: string;
   ctaLabel: string;
   note?: string;
   featured?: boolean;
@@ -24,7 +26,7 @@ interface Props {
   anchorSource?: string;
 }
 
-const { name, price, term, outcome, features, priceId, ctaLabel, note, featured = false, badge, size = 'default', planPriceId, planLabel, anchorLine, anchorSource } = Astro.props;
+const { name, price, term, outcome, features, priceId, ctaHref, ctaLabel, note, featured = false, badge, size = 'default', planPriceId, planLabel, anchorLine, anchorSource } = Astro.props;
 
 const padding = size === 'lg' ? 'p-8 md:p-12' : 'p-8';
 ---
@@ -77,10 +79,17 @@ const padding = size === 'lg' ? 'p-8 md:p-12' : 'p-8';
   {note && <p class="text-[#0B0B0C]/50 text-xs leading-relaxed">{note}</p>}
 
   <div>
-    <button type="button" data-checkout={priceId}
-      class="tr-btn" style="width:100%;justify-content:center;">
-      {ctaLabel}
-    </button>
+    {ctaHref ? (
+      <a href={ctaHref} class="tr-btn" style="width:100%;justify-content:center;">{ctaLabel}</a>
+    ) : (
+      <button type="button" data-checkout={priceId}
+        class="tr-btn" style="width:100%;justify-content:center;">
+        {ctaLabel}
+      </button>
+    )}
+    {planLabel && !planPriceId && (
+      <p class="w-full text-center text-[#0B0B0C]/50 text-xs mt-3">{planLabel}</p>
+    )}
     {planPriceId && planLabel && (
       <button type="button" data-checkout={planPriceId}
         class="w-full text-center text-[#0B0B0C]/50 text-xs underline hover:text-[#0B0B0C]/70 transition-colors duration-200 mt-3">

@@ -54,7 +54,27 @@ const LOOKUP_KEY_MAP: Record<string, string> = {
   'grade3':                   'grade3',
   'grade2_plan':               'grade2-plan',
   'grade3_plan':               'grade3-plan',
+  'program_12w':              'program-12w',
+  'program_12w_plan':         'program-12w-plan',
+  'program_12m':              'program-12m',
+  'program_12m_plan':         'program-12m-plan',
   'masterclass':              'masterclass',
+};
+
+// Coaching purchases (one-time and plans) share the confirmation email,
+// Kit tag and plan bookkeeping. Grade slugs kept so any legacy plan still
+// winds down correctly; Grades were retired from sale 2026-12-27.
+const COACHING_SLUGS = new Set([
+  'grade1', 'grade2', 'grade3', 'grade2-plan', 'grade3-plan',
+  'program-12w', 'program-12w-plan', 'program-12m', 'program-12m-plan',
+]);
+// Payment plans: how many monthly charges before the subscription is
+// cancelled. Fulfillment happens once, on payment 1.
+const PLAN_TOTAL_PAYMENTS: Record<string, number> = {
+  'grade2-plan': 3,
+  'grade3-plan': 3,
+  'program-12w-plan': 3,
+  'program-12m-plan': 12,
 };
 
 // ── asset map ──────────────────────────────────────────────────────────────
@@ -173,6 +193,10 @@ const GA4_CATALOG: Record<string, { name: string; price: number; category: strin
   'grade3':            { name: 'Grade 3',                    price: 12000, category: 'one_time' },
   'grade2-plan':       { name: 'Grade 2 Development (payment plan)', price: 365,  category: 'payment_plan' },
   'grade3-plan':       { name: 'Grade 3 (payment plan)',             price: 4400, category: 'payment_plan' },
+  'program-12w':       { name: '12-Week Program',                    price: 1997, category: 'one_time' },
+  'program-12w-plan':  { name: '12-Week Program (payment plan)',     price: 697,  category: 'payment_plan' },
+  'program-12m':       { name: '12-Month Program',                   price: 5997, category: 'one_time' },
+  'program-12m-plan':  { name: '12-Month Program (payment plan)',    price: 597,  category: 'payment_plan' },
 };
 
 // ── GA4 Measurement Protocol — server-side purchase event ──────────────────
@@ -1090,8 +1114,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
         // booking email. grade2-plan/grade3-plan get this on their FIRST
         // payment only -- invoice.payment_succeeded handles payments 2 and 3
         // without re-sending this email (see below).
-        const isGradePurchase = slug === 'grade1' || slug === 'grade2' || slug === 'grade3'
-          || slug === 'grade2-plan' || slug === 'grade3-plan';
+        const isGradePurchase = !!slug && COACHING_SLUGS.has(slug);
         if (isGradePurchase) {
           const gradeName  = GA4_CATALOG[slug]?.name ?? slug;
           const priceCents = session.amount_total ?? null;
@@ -1109,7 +1132,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
           // invoice.payment_succeeded knows not to re-fulfill and can count
           // up to the 3rd payment before canceling. One-time grade1/2/3
           // purchases have no subscription, this is a no-op for them.
-          if ((slug === 'grade2-plan' || slug === 'grade3-plan') && session.subscription) {
+          if (slug && PLAN_TOTAL_PAYMENTS[slug] && session.subscription) {
             try {
               await stripe.subscriptions.update(String(session.subscription), {
                 metadata: { lookup_key: session.metadata?.lookup_key ?? '', payments_made: '1' },
@@ -1246,7 +1269,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
       // they have no product-ID entry -- fall back to the subscription's own
       // lookup_key metadata, set at checkout creation.
       const slug = PRODUCT_MAP[productId] ?? LOOKUP_KEY_MAP[subMeta.lookup_key ?? ''];
-      const isGradePlan = slug === 'grade2-plan' || slug === 'grade3-plan';
+      const isGradePlan = !!slug && !!PLAN_TOTAL_PAYMENTS[slug];
 
       if (email && isGradePlan && subId) {
         // 3 payments and done -- fulfillment already happened on payment 1
@@ -1254,6 +1277,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
         // payment, cancel the subscription outright once the 3rd lands so a
         // 4th charge never happens.
         const paymentsMade = (parseInt(subMeta.payments_made ?? '1', 10) || 1) + 1;
+        const totalPayments = PLAN_TOTAL_PAYMENTS[slug] ?? 3;
         const amountCents = invoice.amount_paid ?? null;
         await sendGA4Purchase(e, {
           slug,
@@ -1265,16 +1289,16 @@ export async function POST({ request }: APIContext): Promise<Response> {
         await upsertAirtable(airtableToken, airtableBase, airtableTable, {
           Email: email,
           Status: 'active',
-          Product: `${slug} (payment ${paymentsMade} of 3)`,
+          Product: `${slug} (payment ${paymentsMade} of ${totalPayments})`,
           'Stripe Customer': typeof invoice.customer === 'string' ? invoice.customer : '',
           'Stripe Subscription': subId,
         });
         await sendTelegramAlert(
           e['TELEGRAM_BOT_TOKEN'] ?? '',
           e['TELEGRAM_CHAT_ID'] ?? '',
-          `${slug} payment ${paymentsMade} of 3 received, $${((amountCents ?? 0) / 100).toFixed(0)}, ${email.replace(/(.).*(@.*)/, '$1***$2')}`,
+          `${slug} payment ${paymentsMade} of ${totalPayments} received, $${((amountCents ?? 0) / 100).toFixed(0)}, ${email.replace(/(.).*(@.*)/, '$1***$2')}`,
         );
-        if (paymentsMade >= 3) {
+        if (paymentsMade >= totalPayments) {
           try {
             // Stamp plan_completed before canceling -- customer.subscription.deleted
             // checks this to skip the "Before you go" win-back email, this
@@ -1372,7 +1396,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
       const product = sub.items.data[0]?.price?.product;
       const productId = product && typeof product === 'object' && 'id' in product ? (product as Stripe.Product).id : String(product ?? '');
       const slug = PRODUCT_MAP[productId] ?? LOOKUP_KEY_MAP[sub.metadata?.lookup_key ?? ''];
-      const isGradePlan = slug === 'grade2-plan' || slug === 'grade3-plan';
+      const isGradePlan = !!slug && !!PLAN_TOTAL_PAYMENTS[slug];
       await upsertAirtable(airtableToken, airtableBase, airtableTable, {
         Email: email,
         Status: sub.status,

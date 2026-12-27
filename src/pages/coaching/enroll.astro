@@ -1,0 +1,39 @@
+---
+// Private enrollment page (2026-12-27). Not linked anywhere on the site and
+// noindexed. Rainers sends this link after the sales call. Each button is a
+// normal data-checkout button, so it gets the email step, Stripe Checkout,
+// the coaching confirmation email (Calendly), Kit tag, Telegram and GA4.
+import Layout from '../../layouts/Base.astro';
+---
+<Layout title="Enroll · Thee Rainers Coaching" description="Enrollment for Thee Rainers coaching programs." hideFooterHelp={true}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <section class="bg-white px-6 md:px-12 lg:px-20 pt-24 md:pt-28 pb-16 md:pb-24">
+    <div class="max-w-[720px] mx-auto text-center">
+      <p class="text-[#0B0B0C]/60 text-[11px] tracking-widest uppercase font-bold mb-6">Thee Rainers Coaching</p>
+      <h1 class="font-black uppercase tracking-tighter text-[#0B0B0C] mb-6" style="font-size: clamp(2.8rem, 7vw, 6rem); line-height: 0.95;">
+        Enroll.
+      </h1>
+      <p class="text-[#0B0B0C]/60 text-base leading-relaxed mb-12">Pick the program we agreed on. After payment you get an email to book your first session.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[920px] mx-auto">
+      <div class="border-2 p-8 flex flex-col gap-4" style="border-color: var(--terra);">
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tight text-lg leading-tight">12-Week Program</h2>
+        <p class="text-[#0B0B0C]/60 text-sm">Weekly 1:1 call and unlimited video feedback for 12 weeks.</p>
+        <button type="button" data-checkout="program_12w" class="tr-btn" style="width:100%;justify-content:center;">Pay in full · $1,997 →</button>
+        <button type="button" data-checkout="program_12w_plan" class="w-full text-center text-[#0B0B0C]/70 text-sm underline hover:text-[#0B0B0C]">3 monthly payments of $697</button>
+        <p data-checkout-error class="hidden text-[var(--terra)] text-xs font-bold">Checkout unavailable. Email rainers@theerainers.com</p>
+      </div>
+      <div class="border border-[#0B0B0C]/10 p-8 flex flex-col gap-4">
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tight text-lg leading-tight">12-Month Program</h2>
+        <p class="text-[#0B0B0C]/60 text-sm">Weekly 1:1 call and unlimited video feedback for 12 months.</p>
+        <button type="button" data-checkout="program_12m" class="tr-btn" style="width:100%;justify-content:center;">Pay in full · $5,997 →</button>
+        <button type="button" data-checkout="program_12m_plan" class="w-full text-center text-[#0B0B0C]/70 text-sm underline hover:text-[#0B0B0C]">12 monthly payments of $597</button>
+        <p data-checkout-error class="hidden text-[var(--terra)] text-xs font-bold">Checkout unavailable. Email rainers@theerainers.com</p>
+      </div>
+    </div>
+
+    <p class="text-center text-[#0B0B0C]/40 text-xs mt-10 max-w-[520px] mx-auto">Payment plans charge monthly and stop automatically after the last payment. Secure checkout via Stripe. <a href="/legal/refund-policy" class="underline">Refund Policy</a>.</p>
+  </section>
+</Layout>
