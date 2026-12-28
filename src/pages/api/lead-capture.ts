@@ -192,10 +192,12 @@ function wrapEmail(body: string, email = '', siteUrl = 'https://theerainers.com'
   const unsubFooter = email
     ? `<div style="border-top:1px solid #eee;margin:32px 0 0;padding:16px 0 0;text-align:center;"><p style="font-size:11px;color:#ccc;margin:0;">You received this because you opted in at theerainers.com. <a href="${unsubUrl}" style="color:#ccc;text-decoration:underline;">Unsubscribe</a></p></div>`
     : '';
-  const topLogo = hideTopLogo ? '' : `<div style="text-align:center;margin:0 0 32px;"><img src="${siteUrl}/images/trb-logo-nobg.png" alt="Thee Rainers" width="80" style="height:auto;display:inline-block;" /></div>`;
-  const bottomLogo = `<div style="text-align:center;margin:32px 0 0;"><img src="${siteUrl}/images/trb-logo-nobg.png" alt="Thee Rainers" width="120" style="height:auto;display:inline-block;" /></div>`;
+  // One logo only, at the top (owner, 2026-12-28). hideTopLogo is kept in the
+  // signature for older callers but no longer hides it.
+  void hideTopLogo;
+  const topLogo = `<div style="text-align:center;margin:0 0 32px;"><img src="${siteUrl}/images/trb-logo-nobg.png" alt="Thee Rainers" width="80" style="height:auto;display:inline-block;" /></div>`;
   const socialLinks = `<div style="text-align:center;margin:16px 0 0;font-size:11px;color:#ccc;"><a href="https://www.instagram.com/theerainers" style="color:#ccc;text-decoration:none;margin:0 8px;">Instagram</a>&nbsp;·&nbsp;<a href="https://www.tiktok.com/@theerainers" style="color:#ccc;text-decoration:none;margin:0 8px;">TikTok</a>&nbsp;·&nbsp;<a href="https://www.youtube.com/@Rainers" style="color:#ccc;text-decoration:none;margin:0 8px;">YouTube</a></div>`;
-  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:40px 24px;color:#0A0A0A;background:#ffffff;">${topLogo}${body}${bottomLogo}${socialLinks}${unsubFooter}</div>`;
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:40px 24px;color:#0A0A0A;background:#ffffff;">${topLogo}${body}${socialLinks}${unsubFooter}</div>`;
 }
 
 async function sendResendWelcome(resendKey: string, email: string, source: string, siteUrl = 'https://theerainers.com', meetUrl = ''): Promise<void> {

@@ -785,7 +785,6 @@ function buildRecoveryHtml(productName: string, recoveryUrl: string, email: stri
     `<p style="font-size:14px;color:#555;line-height:1.6;margin:0 0 16px;">If something stopped you, a question, the price, anything, just reply. I read every reply.</p>` +
     `<p style="font-size:15px;line-height:1.6;margin:0 0 4px;">Keep winning,</p>` +
     `<p style="font-size:15px;line-height:1.6;margin:0 0 28px;">Rainers</p>` +
-    `<div style="text-align:center;margin:0 0 12px;"><img src="${SITE_URL}/images/trb-logo-nobg.png" alt="" width="100" style="height:auto;display:inline-block;" /></div>` +
     `<p style="font-size:11px;text-align:center;margin:0;color:#bbb;">You're getting this because you started a checkout at theerainers.com. <a href="${unsubUrl}" style="color:#bbb;text-decoration:underline;">Unsubscribe</a></p>` +
     `</div>`
   );
