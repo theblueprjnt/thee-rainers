@@ -12,7 +12,7 @@ export const SOCIAL_STATS = {
   facebook: 141,
   tiktok: 100,
   threads: 26,
-  youtube: 23,
+  youtube: 60,
 } as const;
 
-export const LAST_UPDATED = '2026-06-07';
+export const LAST_UPDATED = '2026-12-28';

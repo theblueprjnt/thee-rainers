@@ -13,7 +13,7 @@ import HomeContact from '../components/blocks/HomeContact.astro';
 ---
 <Layout
   title="Thee Rainers · Boxing built on structure."
-  description="Boxing built on structure, full defense, and safer progress. The foundation most gyms skip. Free Footwork Blueprint, live workshops, and coaching."
+  description="Boxing built on structure, full defense, and safer progress. The foundation most gyms skip. Free first session plan, live workshops, and coaching."
   hidePromoBar
   navDark>
 
@@ -100,52 +100,6 @@ import HomeContact from '../components/blocks/HomeContact.astro';
   <!-- ── COACHING (12-Week / 12-Month, apply on /coaching) ────────────── -->
   <CoachingPrograms />
 
-  <!-- ── HOMEPAGE LEAD CAPTURE (name, email, background — 3 fields, minimum friction) ── -->
-  <section class="bg-white px-6 md:px-12 lg:px-20 py-16 md:py-20 border-b border-[#0A0A0A]/8">
-    <div class="max-w-[560px] mx-auto text-center">
-      <p class="text-[var(--ink-soft)] text-[11px] tracking-widest uppercase mb-5">Get in touch</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.88] mb-8"
-        style="font-size: clamp(2.1rem, 6vw, 6rem);">
-        Apply for Training.
-      </h2>
-
-      <div id="home-lead-wrap">
-        <form id="home-lead-form" class="flex flex-col gap-3 text-left">
-          <input
-            type="text"
-            id="home-lead-name"
-            required
-            placeholder="Your name"
-            autocomplete="name"
-            class="w-full border border-[#0A0A0A]/15 bg-[#F7F6F4] px-5 py-4 text-[#0A0A0A] text-sm focus:border-[var(--terra)] focus:bg-white focus:outline-none transition-colors duration-200 placeholder:text-[#0A0A0A]/30"
-          />
-          <input
-            type="email"
-            id="home-lead-email"
-            required
-            placeholder="your@email.com"
-            autocomplete="email"
-            class="w-full border border-[#0A0A0A]/15 bg-[#F7F6F4] px-5 py-4 text-[#0A0A0A] text-sm focus:border-[var(--terra)] focus:bg-white focus:outline-none transition-colors duration-200 placeholder:text-[#0A0A0A]/30"
-          />
-          <input
-            type="text"
-            id="home-lead-background"
-            required
-            placeholder="Your background"
-            autocomplete="off"
-            class="w-full border border-[#0A0A0A]/15 bg-[#F7F6F4] px-5 py-4 text-[#0A0A0A] text-sm focus:border-[var(--terra)] focus:bg-white focus:outline-none transition-colors duration-200 placeholder:text-[#0A0A0A]/30"
-          />
-          <button type="submit" id="home-lead-submit" class="tr-btn mt-2">
-            Submit →
-          </button>
-        </form>
-        <p id="home-lead-success" class="hidden text-[#0A0A0A] text-sm font-bold tracking-wide mt-5">Thanks. We will be in touch.</p>
-        <p id="home-lead-error" class="hidden text-[var(--red)] text-sm mt-3">Something went wrong. Try again or email rainers@theerainers.com</p>
-        <p class="text-[11px] text-[#0A0A0A]/60 mt-4">No spam. Unsubscribe any time.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ── GRADE COACHING PROOF (null on empty) ─────────────────────────── -->
   <ProofSection />
 
@@ -166,49 +120,6 @@ import HomeContact from '../components/blocks/HomeContact.astro';
 </Layout>
 
 <script>
-  function wireHomeLeadForm(): void {
-    const form = document.getElementById('home-lead-form') as HTMLFormElement | null;
-    if (!form || form.dataset.bound === 'true') return;
-    form.dataset.bound = 'true';
-
-    const nameEl       = document.getElementById('home-lead-name')       as HTMLInputElement | null;
-    const emailEl      = document.getElementById('home-lead-email')      as HTMLInputElement | null;
-    const backgroundEl = document.getElementById('home-lead-background') as HTMLInputElement | null;
-    const submit  = document.getElementById('home-lead-submit')  as HTMLButtonElement | null;
-    const success = document.getElementById('home-lead-success') as HTMLElement;
-    const error   = document.getElementById('home-lead-error')   as HTMLElement;
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email      = emailEl?.value.trim() ?? '';
-      const full_name  = nameEl?.value.trim() ?? '';
-      const background = backgroundEl?.value.trim() ?? '';
-      if (!email || !full_name) return;
-
-      if (submit) { submit.disabled = true; submit.textContent = 'One moment...'; }
-      error.classList.add('hidden');
-
-      try {
-        await fetch('/api/lead-capture', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, full_name, background, source: 'homepage-lead' }),
-        });
-      } catch {
-        // non-blocking — show success regardless
-      }
-
-      (window as Window & { trackEvent?: (n: string, d: Record<string, unknown>) => void }).trackEvent?.('generate_lead', {
-        lead_source: 'homepage-lead',
-        currency: 'USD',
-        value: 0,
-      });
-
-      form.classList.add('hidden');
-      success.classList.remove('hidden');
-    });
-  }
-
   function wireHeroVideoToggle(): void {
     const video  = document.getElementById('hero-video') as HTMLVideoElement | null;
     const toggle = document.getElementById('hero-video-toggle') as HTMLButtonElement | null;
@@ -231,6 +142,5 @@ import HomeContact from '../components/blocks/HomeContact.astro';
     });
   }
 
-  wireHomeLeadForm();
   wireHeroVideoToggle();
 </script>

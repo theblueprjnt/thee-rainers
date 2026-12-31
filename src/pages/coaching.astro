@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Base.astro';
 import Section from '../components/primitives/Section.astro';
-import ProofSection from '../components/blocks/ProofSection.astro';
+import Testimonials from '../components/site/Testimonials.astro';
 import CoachingPrograms from '../components/blocks/CoachingPrograms.astro';
 const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
 ---
@@ -65,7 +65,7 @@ const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
   </section>
 
   <!-- ── SOCIAL PROOF (reuses the existing null-on-empty component) ─────── -->
-  <ProofSection />
+  <Testimonials ids={["giancarlo-remote", "richards-remote"]} heading="What fighters say." kicker="Field Report" background="white" />
 
   <CoachingPrograms applyHref="#apply" />
 
@@ -127,14 +127,14 @@ const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
             Which program should I pick?
             <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Apply and we decide on the call. Most people start with the 12-Week Program.</p>
+          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Apply and we decide on the call. If you have never sparred, start with the 12-Week Program.</p>
         </details>
         <details class="group py-5">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
             How fast do I hear back after I send footage?
             <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Rainers reviews every submission personally. Expect feedback within a few days.</p>
+          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Rainers reviews every clip personally. You hear back within 48 hours.</p>
         </details>
         <details class="group py-5">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
@@ -148,7 +148,7 @@ const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
             Do I need a gym or a training partner?
             <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">No. The curriculum is built to work solo, with drills you can run in a mirror or on your own footage.</p>
+          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">To start, no. The drills work solo, in a mirror or on your own footage. To spar you need a gym and a partner, and we plan that together.</p>
         </details>
       </div>
     </div>
