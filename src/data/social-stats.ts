@@ -8,11 +8,11 @@
 //   25.9K on Threads → 26
 
 export const SOCIAL_STATS = {
-  instagram: 333,
-  facebook: 141,
-  tiktok: 100,
-  threads: 26,
+  instagram: 330,
+  facebook: 170,
+  tiktok: 110,
+  threads: 30,
   youtube: 60,
 } as const;
 
-export const LAST_UPDATED = '2026-12-28';
+export const LAST_UPDATED = '2026-12-31';

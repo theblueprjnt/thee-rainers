@@ -22,7 +22,7 @@ const products = [
     tag: isFootworkFree ? 'Free · Start Here' : 'Blueprint',
     title: 'Footwork Blueprint',
     sub: '56 Rounds · Orthodox + Southpaw',
-    desc: 'Move with intention from round one.',
+    desc: 'Learn how to step, move and punch without losing your balance. You get 56 rounds of drills, a video and a 30-day structure.',
     imagePosition: 'top',
     price: isFootworkFree ? 'FREE' : dollars(PRODUCTS.footwork.priceCents),
     price_note: null,
@@ -38,7 +38,7 @@ const products = [
     tag: 'Blueprint',
     title: 'Shadowboxing Blueprint',
     sub: '2 Videos + Do-With-Me Training · Orthodox + Southpaw',
-    desc: 'The next layer. 2 videos + do-with-me training.',
+    desc: 'Learn what to work on when you shadowbox. You get two videos and full sessions where you train along with me.',
     imagePosition: 'top',
     price: dollars(PRODUCTS.shadowboxing.priceCents),
     price_note: null,
@@ -55,7 +55,7 @@ const products = [
     tag: 'Free · Live',
     title: 'Live Workshop',
     sub: '90 Min · Google Meet · Live Q&A',
-    desc: 'Footwork, defense, and staying loose under pressure. Next date coming soon.',
+    desc: "We work on footwork, defense and staying loose, and you can ask me questions live. The next date isn't set yet.",
     price: 'Free',
     price_note: null,
     href: '/live-workshop#tickets',
@@ -71,7 +71,7 @@ const products = [
     tag: 'Bundle · Best Value',
     title: 'Complete Bundle',
     sub: 'Footwork + Shadowboxing · 100+ Rounds',
-    desc: 'Both blueprints. The base and what builds on it.',
+    desc: `You get both Blueprints and save ${dollars(PRODUCTS.footwork.priceCents + PRODUCTS.shadowboxing.priceCents - PRODUCTS.bundle.priceCents)}. Start with footwork and add the shadowboxing sessions after that.`,
     price: dollars(PRODUCTS.bundle.priceCents),
     price_note: null,
     href: null,
@@ -87,7 +87,7 @@ const products = [
     tag: masterclassPromo ? `${masterclassPromo.name} · Until ${masterclassPromo.endsLabel}` : 'Full Course',
     title: 'Full Boxing Masterclass',
     sub: '10 Video Lessons · Footwork Blueprint PDF Included',
-    desc: 'The complete fundamentals, stance to sparring-ready, built in order so every rep stands on the one before it.',
+    desc: 'Ten video lessons that take you through stance, defense, punches, the heavy bag and footwork in order. The Footwork Blueprint comes with it.',
     price: `$${masterclassPrice}`,
     price_note: masterclassPromo ? `Regular $${PRODUCTS.masterclass.priceCents / 100}` : null,
     href: null,
@@ -136,7 +136,7 @@ const productSchema = JSON.stringify(products.map(p => ({
   },
 })));
 ---
-<Layout title="Shop · Thee Rainers" description="Step-by-step systems built for boxing. One-time purchase. Download and own it.">
+<Layout title="Shop · Thee Rainers" description="Boxing training plans and video lessons you can do on your own. You pay once and keep them.">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={productSchema} />
   </Fragment>
@@ -145,13 +145,11 @@ const productSchema = JSON.stringify(products.map(p => ({
     <div class="max-w-[1100px] mx-auto">
 
       <div class="mb-12">
-        <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-3">Training</p>
-        <h1 class="font-black text-[#0B0B0C] uppercase tracking-tighter leading-[0.88]"
-          style="font-size: clamp(3rem, 8vw, 8rem);">
-          Everything in order.
+        <h1 class="font-black text-[#0B0B0C] uppercase tracking-tighter leading-[0.92] mb-4 text-balance"
+          style="font-size: clamp(2.6rem, 6.5vw, 6rem);">
+          Train boxing on your own
         </h1>
-        <div class="h-0.5 w-12 bg-[var(--terra)] mt-5 mb-4"></div>
-        <p class="text-[#0B0B0C]/45 text-sm">No gym required.</p>
+        <p class="text-[#0B0B0C]/75 text-lg leading-normal max-w-[520px]">Pick the plan that fits where you are now. You can start at home, without a gym.</p>
       </div>
 
       <!-- Blueprint cards -->
@@ -190,8 +188,8 @@ const productSchema = JSON.stringify(products.map(p => ({
                   <a href={p.page} class="hover:text-[var(--terra)] transition-colors">{p.title}</a>
                 ) : p.title}
               </h2>
-              <p class="text-[#0B0B0C]/50 text-xs mb-3 font-bold">{p.sub}</p>
-              <p class="text-[#0B0B0C]/60 text-xs leading-relaxed flex-1">{p.desc}</p>
+              <p class="text-[#0B0B0C]/65 text-xs mb-3 font-bold">{p.sub}</p>
+              <p class="text-[#0B0B0C]/75 text-sm leading-relaxed flex-1">{p.desc}</p>
               <div class="mt-4 flex items-center justify-between gap-3">
                 <div>
                   <div class="flex items-baseline gap-2">
@@ -205,18 +203,18 @@ const productSchema = JSON.stringify(products.map(p => ({
                       Goes to $19 · <span class="tr-shop-cd"></span>
                     </p>
                   )}
-                  {p.price_note && <p class="text-[10px] text-[#0B0B0C]/50 mt-0.5">{p.price_note}</p>}
+                  {p.price_note && <p class="text-xs text-[#0B0B0C]/65 mt-0.5">{p.price_note}</p>}
                 </div>
                 {p.disabled ? (
-                  <button type="button" disabled class="tr-btn opacity-50 cursor-not-allowed" style="padding: 0.75rem 1.5rem; font-size: 0.625rem;">
+                  <button type="button" disabled class="tr-btn opacity-50 cursor-not-allowed" style="padding: 0.9rem 1.1rem; font-size: 0.6875rem;">
                     Currently Unavailable
                   </button>
                 ) : p.checkoutKey ? (
-                  <button type="button" data-checkout={p.checkoutKey} class="tr-btn" style="padding: 0.75rem 1.5rem; font-size: 0.625rem;">
+                  <button type="button" data-checkout={p.checkoutKey} class="tr-btn" style="padding: 0.9rem 1.1rem; font-size: 0.6875rem;">
                     {p.cta}
                   </button>
                 ) : (
-                  <a href={p.href ?? '/foundation'} class="tr-btn" style="padding: 0.75rem 1.5rem; font-size: 0.625rem;">
+                  <a href={p.href ?? '/foundation'} class="tr-btn" style="padding: 0.9rem 1.1rem; font-size: 0.6875rem;">
                     {p.cta}
                   </a>
                 )}
@@ -229,8 +227,8 @@ const productSchema = JSON.stringify(products.map(p => ({
                 </p>
               )}
               {p.checkoutKey && !p.disabled && (
-                <p class="mt-2 text-[10px] text-[#0B0B0C]/30">
-                  Secure checkout via Stripe · <a href="/legal/refund-policy" class="underline hover:text-[#0B0B0C]/50">Refund Policy</a>
+                <p class="mt-2 text-xs text-[#0B0B0C]/65">
+                  Secure checkout via Stripe · <a href="/legal/refund-policy" class="underline hover:text-[#0B0B0C]">Refund Policy</a>
                 </p>
               )}
             </div>
@@ -240,7 +238,13 @@ const productSchema = JSON.stringify(products.map(p => ({
 
       <!-- Proof -->
       <div class="mt-12 -mx-6 md:-mx-12 lg:-mx-20 border-t border-b border-[#0B0B0C]/8">
-        <Testimonials filter="remote" heading="Trained from the blueprint" kicker="Results · On Their Own" />
+        <Testimonials
+          heading="What clients say"
+          ids={["kevin-remote", "giancarlo-remote", "richards-remote", "elizabeth-inperson", "kristaps-remote", "jacob-remote"]}
+          quotes={{
+            "giancarlo-remote": "He's a really good teacher.",
+            "richards-remote": "There was a good mix of techniques, high intensity stuff and drills that actually made me better.",
+          }} />
       </div>
 
       <!-- FAQ -->
@@ -249,19 +253,19 @@ const productSchema = JSON.stringify(products.map(p => ({
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 max-w-[900px]">
           <div>
             <p class="font-bold text-[#0B0B0C] text-sm mb-1">How do I get access after purchase?</p>
-            <p class="text-[#0B0B0C]/50 text-xs leading-relaxed">A download link is sent to the email you use at checkout. It arrives within a few minutes and is valid for 7 days. Save the PDF once downloaded.</p>
+            <p class="text-[#0B0B0C]/75 text-sm leading-relaxed">You get an email with a download link within a few minutes. The link works for 7 days, so save the PDF when you open it.</p>
           </div>
           <div>
             <p class="font-bold text-[#0B0B0C] text-sm mb-1">Is this a subscription?</p>
-            <p class="text-[#0B0B0C]/50 text-xs leading-relaxed">No. Both Blueprints are one-time purchases. Pay once, own it.</p>
+            <p class="text-[#0B0B0C]/75 text-sm leading-relaxed">No. You pay once and keep it.</p>
           </div>
           <div>
             <p class="font-bold text-[#0B0B0C] text-sm mb-1">Can I use this without a gym?</p>
-            <p class="text-[#0B0B0C]/50 text-xs leading-relaxed">Yes. The Footwork Blueprint requires no equipment. The Shadowboxing Blueprint works anywhere you have space to move.</p>
+            <p class="text-[#0B0B0C]/75 text-sm leading-relaxed">Yes. You don't need any equipment for the Footwork Blueprint, and you can do the Shadowboxing Blueprint anywhere you have space to move.</p>
           </div>
           <div>
             <p class="font-bold text-[#0B0B0C] text-sm mb-1">What if I want live coaching alongside it?</p>
-            <p class="text-[#0B0B0C]/50 text-xs leading-relaxed">1-on-1 coaching comes as a 12-Week Program at $1,997 or a 12-Month Program at $5,997. <a href="/coaching" class="text-[var(--navy)] font-bold hover:opacity-70 transition-opacity">Learn more.</a></p>
+            <p class="text-[#0B0B0C]/75 text-sm leading-relaxed">You can train with me 1-1 for 12 weeks at $1,997 or for 12 months at $5,997. <a href="/coaching" class="text-[var(--navy)] font-bold hover:opacity-70 transition-opacity">Learn more.</a></p>
           </div>
         </div>
       </div>
@@ -277,7 +281,7 @@ const productSchema = JSON.stringify(products.map(p => ({
           </>
         ) : (
           <>
-            <p class="text-[#0B0B0C]/30 text-sm">Start with the Footwork Blueprint. The base carries everything.</p>
+            <p class="text-[#0B0B0C]/75 text-base">If you're not sure which one to get, start with the Footwork Blueprint.</p>
             <button type="button" data-checkout="footwork" class="text-[var(--navy)] text-xs font-bold tracking-widest uppercase hover:opacity-60 transition-opacity whitespace-nowrap bg-transparent border-0 p-0 cursor-pointer">
               Get the Blueprint · $19
             </button>

@@ -4,8 +4,8 @@ export const prerender = false;
 import Layout from '../layouts/Base.astro';
 ---
 <Layout
-  title="Free Guide · First Boxing Training Session Plan | Thee Rainers"
-  description="Know what to do your first session. Warm-up to cooldown, step by step. A free 3-page plan, about 30 minutes."
+  title="Free session plan · Your first boxing session | Thee Rainers"
+  description="A free 3-page plan for your first boxing session, from warm-up to cooldown. It takes about 30 minutes and you can do it at home."
   hideNav
   hideFooter
   hidePromoBar>
@@ -17,21 +17,21 @@ import Layout from '../layouts/Base.astro';
     </picture>
   </a>
 
-  <section class="min-h-[100dvh] flex items-center bg-white px-6 md:px-12 lg:px-16 py-6 md:py-16">
+  <section class="min-h-[100dvh] flex items-center bg-white px-6 md:px-12 lg:px-16 py-6 md:py-16" data-ask-rainers-hide>
     <div class="max-w-[1120px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[50%_50%] gap-5 lg:gap-6 items-center">
 
       <div>
         <span class="inline-block bg-[var(--terra)] text-white text-[10px] font-bold tracking-widest uppercase px-3.5 py-1.5 mb-5">
-          Free Guide
+          Free
         </span>
 
         <h1 class="font-black uppercase tracking-tighter leading-[0.92] mb-5"
           style="font-size: clamp(2.28rem, 6vw, 6rem);">
-          <span class="text-[var(--terra)]">Training manual.</span>
+          <span class="text-[var(--terra)]">Your first session plan</span>
         </h1>
 
-        <p class="text-[#0A0A0A]/55 text-sm md:text-base font-bold mb-6">
-          No structure? Sloppy technique? No real boxing skills?
+        <p class="text-[#0A0A0A]/75 text-base md:text-lg leading-normal mb-5 max-w-[440px]">
+          You'll know exactly what to do in your first boxing session.
         </p>
 
         <ul class="flex flex-col gap-2.5 mb-6">
@@ -39,26 +39,26 @@ import Layout from '../layouts/Base.astro';
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0" aria-hidden="true">
               <path d="M3 8.5L6.2 11.5L13 4.5" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="text-[#0A0A0A] text-sm md:text-base font-bold">4 structured steps</span>
+            <span class="text-[#0A0A0A] text-sm md:text-base font-bold">Warm-up, stance, 4 rounds, cooldown</span>
           </li>
           <li class="flex gap-2.5 items-center">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0" aria-hidden="true">
               <path d="M3 8.5L6.2 11.5L13 4.5" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="text-[#0A0A0A] text-sm md:text-base font-bold">Boost your skills long-term</span>
+            <span class="text-[#0A0A0A] text-sm md:text-base font-bold">You can do it at home</span>
           </li>
           <li class="flex gap-2.5 items-center">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0" aria-hidden="true">
               <path d="M3 8.5L6.2 11.5L13 4.5" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="text-[#0A0A0A] text-sm md:text-base font-bold">Done in 30 minutes, start to finish</span>
+            <span class="text-[#0A0A0A] text-sm md:text-base font-bold">It takes about 30 minutes</span>
           </li>
         </ul>
 
         <div id="ft-wrap" class="max-w-[440px]">
           <form id="ft-form" class="flex flex-col gap-4">
             <div>
-              <label for="ft-email" class="block text-[11px] font-bold tracking-widest uppercase text-[#0A0A0A] mb-2">Email Address</label>
+              <label for="ft-email" class="block text-[11px] font-bold tracking-widest uppercase text-[#0A0A0A] mb-2">Your email</label>
               <input
                 type="email"
                 id="ft-email"
@@ -74,22 +74,22 @@ import Layout from '../layouts/Base.astro';
               id="ft-submit"
               class="w-full inline-flex items-center justify-center rounded-none whitespace-nowrap bg-[var(--red)] text-white font-bold px-6 py-4 text-sm tracking-widest uppercase transition-opacity duration-150 hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red)] focus-visible:ring-offset-2"
             >
-              Download Free Guide
+              Get the free session plan
             </button>
           </form>
 
           <div id="ft-success" class="hidden">
-            <p class="text-[#0A0A0A] text-sm font-bold tracking-wide mb-3">You're in. Check your email, or download it right now below.</p>
+            <p class="text-[#0A0A0A] text-sm font-bold tracking-wide mb-3">The plan is on its way to your email. You can also open it here.</p>
             <a href="/pdfs/first-session-plan.pdf" target="_blank" rel="noopener"
               class="inline-flex items-center justify-center rounded-none whitespace-nowrap bg-[#0A0A0A] text-white font-bold px-6 py-3.5 text-sm tracking-widest uppercase transition-opacity duration-150 hover:opacity-85">
-              Download the Plan →
+              Open the plan →
             </a>
           </div>
 
           <p id="ft-error" class="hidden text-[var(--red)] text-sm mt-3">Something went wrong. Try again or email rainers@theerainers.com</p>
 
-          <p class="text-[10px] text-[#0A0A0A]/35 leading-relaxed mt-4">
-            No spam, unsubscribe any time. Educational material written by a coach, not medical advice.
+          <p class="text-xs text-[#0A0A0A]/70 leading-relaxed mt-4">
+            You'll also get a few training emails from me and can unsubscribe at any time. This is a coach's advice and it doesn't replace medical advice.
           </p>
         </div>
       </div>

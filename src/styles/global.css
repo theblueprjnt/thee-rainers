@@ -32,6 +32,7 @@
   --purple:   #7C3AED;
   --red:      #2348C6;
   --blue:     #2348C6;
+  --blue-on-dark: #C9D3FF; /* blue text on black: #2348C6 measures 2.65:1 there, this measures 13.4:1 */
 }
 
 @theme {

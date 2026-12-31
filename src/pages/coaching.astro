@@ -1,157 +1,186 @@
 ---
 import Layout from '../layouts/Base.astro';
-import Section from '../components/primitives/Section.astro';
 import Testimonials from '../components/site/Testimonials.astro';
 import CoachingPrograms from '../components/blocks/CoachingPrograms.astro';
+import { COACHING, usd } from '../data/coaching';
+
 const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
+
+const benefits = [
+  {
+    title: 'You know what to train',
+    text: "I write your plan around your level, your goal and the days you have, so you don't walk into the gym wondering what to do.",
+  },
+  {
+    title: 'You fix mistakes before they become habits',
+    text: 'Send me as many videos as you want. I look at your feet, your guard and your punches, and you get an answer within 48 hours.',
+  },
+  {
+    title: 'You have a coach to talk to every week',
+    text: 'We go through your training for 45 minutes and plan the next week together.',
+  },
+  {
+    title: 'You learn to stay calm',
+    text: 'We work on fear and composure too, so you can keep thinking when someone is throwing punches at you.',
+  },
+  {
+    title: 'It fits a busy life',
+    text: 'Giancarlo runs his own business and only has one hour to train. Richards kept going while he was travelling.',
+  },
+];
+
+const questions = [
+  {
+    q: 'Does online coaching work for boxing?',
+    a: "Yes. Your stance, your footwork and your punches are easy to see on video, and that's what we work on the most. What I can't do online is hold pads for you or spar with you. When you're ready to spar you'll need a gym and a partner, and we plan that together.",
+  },
+  {
+    q: 'Do I need a gym to start?',
+    a: 'No. You can do the drills on your own at home, in front of a mirror or with your phone filming you.',
+  },
+  {
+    q: 'Which program should I pick?',
+    a: "Apply and we decide on the call. If you've never sparred, start with the 12-Week Program.",
+  },
+  {
+    q: 'Can I continue after the 12 weeks?',
+    a: 'Yes. When the 12 weeks are over you can go on with the 12-Month Program.',
+  },
+];
+
+const field = "w-full bg-white/5 border border-white/40 px-4 py-3.5 text-white text-base focus:border-white focus:outline-none";
 ---
 <Layout
-  title="Coaching · Thee Rainers"
-  description="1:1 boxing coaching with Rainers. The 12-Week Program and the 12-Month Program. Weekly calls, video feedback, apply to start.">
+  title="1-1 online boxing coaching · Thee Rainers"
+  description="Your own boxing coach, wherever you train. I write your plan, answer your videos within 48 hours and talk with you every week."
+  hidePromoBar
+  navDark>
 
-  <!-- ── HERO + WHO THIS IS FOR (one section, no stacked padding) ───────── -->
-  <section class="relative bg-white overflow-hidden px-6 md:px-12 lg:px-20 pt-24 md:pt-28 pb-10 md:pb-14">
-    <div class="max-w-[720px] mx-auto text-center">
-      <p class="text-[#0B0B0C]/60 text-[11px] tracking-widest uppercase font-bold mb-6">Thee Rainers Coaching</p>
-      <h1 class="font-black uppercase tracking-tighter text-[#0B0B0C] mb-6"
-        style="font-size: clamp(3.6rem, 8vw, 8rem); line-height: 0.95;">
-        Coaching.
-      </h1>
-      <a href="#apply" class="tr-btn">
-        Apply for coaching
-      </a>
-    </div>
+  <!-- ── HERO ──────────────────────────────────────────────────────────── -->
+  <section class="bg-[#0A0A0A] text-white overflow-hidden" data-ask-rainers-hide>
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100svh,820px)]">
 
-    <div class="max-w-[720px] mx-auto text-left mt-10 md:mt-12">
-      <p class="text-[#0B0B0C]/60 text-[11px] tracking-widest uppercase font-bold mb-4">Who This Is For</p>
-      <p class="text-[#0B0B0C]/70 text-base leading-relaxed">
-        First bag session to first sparring, and on to your first fight. A weekly 1:1 call with Rainers and feedback on your footage.
-      </p>
+      <div class="flex flex-col justify-center px-6 md:px-12 lg:px-16 pt-26 lg:pt-28 pb-7 lg:pb-14">
+        <div class="max-w-[560px]">
+          <p class="text-white/80 text-xs md:text-sm tracking-widest uppercase font-bold mb-3 lg:mb-5">
+            1-1 online coaching
+          </p>
+          <h1 class="font-black uppercase tracking-tighter mb-4 lg:mb-6"
+            style="font-size: clamp(2.6rem, 5vw, 4.75rem); line-height: 0.92;">
+            Your own boxing coach, wherever you train
+          </h1>
+          <p class="text-lg md:text-xl leading-normal text-white/95 mb-3.5">
+            I make a plan for your level and your week, watch the videos you send me and show you how to fix your mistakes, so you improve faster than you would on your own.
+          </p>
+          <p class="leading-normal text-white/80 mb-5 lg:mb-8">
+            You get a 45-minute call with me every week and an answer on your videos within 48 hours. Coaching starts at {usd(COACHING.twelveWeeks.price)} for 12 weeks.
+          </p>
+          <a href="#apply" class="tr-btn tr-btn--lg w-full md:w-auto">Apply for coaching</a>
+          <p class="mt-3 text-sm leading-normal text-white/75">
+            You answer a few questions and pick a time for a call. Applying is free.
+          </p>
+        </div>
+      </div>
+
+      <picture class="block">
+        <source srcset="/images/rainers-coaching-opt.webp" type="image/webp" />
+        <img src="/images/rainers-coaching-opt.jpg" alt="Rainers holding pads for a client in the ring" decoding="async"
+          class="w-full h-80 md:h-[55vh] lg:h-full object-cover" style="object-position: 50% 25%;" />
+      </picture>
+
     </div>
   </section>
 
-  <!-- ── HOW IT WORKS ──────────────────────────────────────────────────── -->
-  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-16 md:py-24">
-    <div class="max-w-[1100px] mx-auto">
-      <div class="text-center mb-10">
-        <span class="block text-[11px] font-bold tracking-widest uppercase text-[#0B0B0C]/60 mb-4">How It Works</span>
-        <h2 style="font-size: clamp(2.4rem, 6vw, 6rem);">How it works.</h2>
-        <span class="block w-10 h-0.5 bg-[#0B0B0C]/8 mx-auto mt-5"></span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#0B0B0C]/8">
-        <div class="bg-[var(--warm)] p-6 md:p-8 text-left">
-          <p class="text-[#0B0B0C]/60 text-[10px] tracking-widest uppercase font-bold mb-5">01</p>
-          <h3 class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-4">
-            Apply
-          </h3>
-          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Tell Rainers where you are and where you want to go. Two minutes.</p>
-        </div>
-        <div class="bg-[var(--warm)] p-6 md:p-8 text-left">
-          <p class="text-[#0B0B0C]/60 text-[10px] tracking-widest uppercase font-bold mb-5">02</p>
-          <h3 class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-4">
-            Book your call
-          </h3>
-          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">Pick a time right after you apply. On the call we decide which program fits.</p>
-        </div>
-        <div class="bg-[var(--warm)] p-6 md:p-8 text-left">
-          <p class="text-[#0B0B0C]/60 text-[10px] tracking-widest uppercase font-bold mb-5">03</p>
-          <h3 class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-4">
-            Train every week
-          </h3>
-          <p class="text-[#0B0B0C]/60 text-sm leading-relaxed">A weekly 1:1 call, your footage reviewed, and the next thing to work on. Run it, repeat, progress.</p>
-        </div>
+  <!-- ── GIANCARLO, with his long video: he describes the feedback in it ── -->
+  <Testimonials ids={["giancarlo-remote"]} vimeo={{ "giancarlo-remote": "1244255737" }} background="white" />
+
+  <!-- ── WHAT YOU GET ──────────────────────────────────────────────────── -->
+  <section class="bg-[var(--warm)] text-[#0B0B0C] px-6 md:px-12 lg:px-20 py-16 md:py-24">
+    <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1fr] gap-8 lg:gap-16">
+      <h2 class="font-black uppercase tracking-tighter" style="font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 0.95;">
+        What you get when we work together
+      </h2>
+      <div class="border-t-2 border-[#0B0B0C]">
+        {benefits.map((b) => (
+          <div class="py-5 border-b border-[#0B0B0C]/15">
+            <h3 class="font-extrabold text-xl leading-tight tracking-tight mb-1.5">{b.title}</h3>
+            <p class="leading-normal text-[#0B0B0C]/75">{b.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
-
-  <!-- ── SOCIAL PROOF (reuses the existing null-on-empty component) ─────── -->
-  <Testimonials ids={["giancarlo-remote", "richards-remote"]} heading="What fighters say." kicker="Field Report" background="white" />
 
   <CoachingPrograms applyHref="#apply" />
 
-  <!-- ── APPLY (form -> /api/coaching-capture -> Calendly) ─────────────── -->
-  <section id="apply" class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24 scroll-mt-20">
-    <div class="max-w-[560px] mx-auto">
-      <p class="text-white/60 text-[11px] tracking-widest uppercase font-bold mb-4 text-center">Apply</p>
-      <h2 class="font-black text-white uppercase tracking-tighter leading-[0.9] mb-4 text-center" style="font-size: clamp(2.2rem, 6vw, 4.5rem);">Apply for coaching.</h2>
-      <p class="text-white/60 text-sm leading-relaxed mb-8 text-center">Answer three questions, then book your call with Rainers.</p>
+  <Testimonials
+    heading="What other clients say"
+    lead={false}
+    ids={["jacob-remote", "richards-remote", "elizabeth-inperson", "kristaps-remote"]}
+    background="warm" />
 
-      <form id="apply-form" class="flex flex-col gap-3">
-        <input name="name" required autocomplete="name" placeholder="Your name"
-          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none" />
-        <input name="email" type="email" required autocomplete="email" placeholder="your@email.com"
-          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none" />
-        <textarea name="record" rows="2" required placeholder="Your boxing so far (never trained, a few months, competing...)"
-          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none"></textarea>
-        <textarea name="flaw" rows="2" required placeholder="The one thing holding you back right now"
-          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none"></textarea>
-        <textarea name="goal" rows="2" required placeholder="Where you want to be in 12 weeks"
-          class="w-full bg-white/5 border border-white/15 px-5 py-4 text-white text-sm placeholder:text-white/40 focus:border-white/50 focus:outline-none"></textarea>
-        <button type="submit" class="tr-btn mt-2" style="width:100%;justify-content:center;">Apply and book my call →</button>
-        <p id="apply-error" class="hidden text-white text-xs mt-1">Something went wrong. Email rainers@theerainers.com and we will set up your call.</p>
+  <!-- ── QUESTIONS ─────────────────────────────────────────────────────── -->
+  <section class="bg-white text-[#0B0B0C] px-6 md:px-12 lg:px-20 py-16 md:py-24">
+    <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1fr] gap-8 lg:gap-16">
+      <h2 class="font-black uppercase tracking-tighter" style="font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 0.95;">
+        Common questions
+      </h2>
+      <dl class="border-t-2 border-[#0B0B0C]">
+        {questions.map((item) => (
+          <div class="py-5 border-b border-[#0B0B0C]/15">
+            <dt class="font-extrabold text-xl leading-tight tracking-tight mb-1.5">{item.q}</dt>
+            <dd class="leading-normal text-[#0B0B0C]/75">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── APPLY (form -> /api/coaching-capture -> Calendly) ─────────────── -->
+  <section id="apply" class="bg-[#0A0A0A] text-white px-6 md:px-12 lg:px-20 py-16 md:py-24 scroll-mt-20">
+    <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1fr] gap-8 lg:gap-16">
+      <div>
+        <h2 class="font-black uppercase tracking-tighter mb-5" style="font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 0.92;">
+          Apply for coaching
+        </h2>
+        <p class="text-lg leading-normal text-white/90 max-w-[480px]">
+          Answer three short questions and pick a time for a call. On the call we look at where you are now, what you want to get better at and which program fits you.
+        </p>
+      </div>
+
+      <form id="apply-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5 font-bold">
+          Your name
+          <input name="name" required autocomplete="name" class={field} />
+        </label>
+        <label class="flex flex-col gap-1.5 font-bold">
+          Your email
+          <input name="email" type="email" required autocomplete="email" class={field} />
+        </label>
+        <label class="flex flex-col gap-1.5 font-bold">
+          How much boxing have you done so far?
+          <span class="text-sm font-normal text-white/75">For example never trained, a few months, or competing</span>
+          <textarea name="record" rows="2" required class={field}></textarea>
+        </label>
+        <label class="flex flex-col gap-1.5 font-bold">
+          What do you struggle with the most right now?
+          <textarea name="flaw" rows="2" required class={field}></textarea>
+        </label>
+        <label class="flex flex-col gap-1.5 font-bold">
+          What do you want to be able to do in 12 weeks?
+          <textarea name="goal" rows="2" required class={field}></textarea>
+        </label>
+        <button type="submit" class="tr-btn tr-btn--lg w-full mt-1">Apply and pick a time</button>
+        <p id="apply-error" role="alert" class="hidden text-white text-sm">Something went wrong. Please write to me at rainers@theerainers.com and we'll find a time for your call.</p>
       </form>
     </div>
   </section>
 
-  <!-- ── BLUEPRINTS (secondary) ───────────────────────────────────────── -->
-  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-14 border-t border-[#0B0B0C]/8">
-    <div class="max-w-[1100px] mx-auto">
-      <p class="text-[#0B0B0C]/40 text-[11px] tracking-widest uppercase font-bold mb-8">Not ready for coaching yet? Start here.</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <a href="/foundation" class="flex flex-col p-6 border border-[#0B0B0C]/10 hover:border-[#0B0B0C]/25 transition-colors duration-200">
-          <p class="text-[#0B0B0C]/40 text-[10px] tracking-widest uppercase mb-3">$19 · Footwork Blueprint</p>
-          <p class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-3">Stance and footwork before you spend on coaching.</p>
-          <p class="mt-auto text-[var(--navy)] text-[11px] font-bold tracking-widest uppercase">Learn more →</p>
-        </a>
-        <a href="/shop" class="flex flex-col p-6 border border-[#0B0B0C]/10 hover:border-[#0B0B0C]/25 transition-colors duration-200">
-          <p class="text-[#0B0B0C]/40 text-[10px] tracking-widest uppercase mb-3">$30 · Complete Bundle</p>
-          <p class="font-black text-[#0B0B0C] uppercase tracking-tight text-base leading-tight mb-3">Footwork and shadowboxing, together.</p>
-          <p class="mt-auto text-[var(--navy)] text-[11px] font-bold tracking-widest uppercase">Learn more →</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── RISK LINE ─────────────────────────────────────────────────────── -->
-  <section class="bg-white px-6 md:px-12 lg:px-20 py-10 text-center">
-    <p class="text-[#0B0B0C]/40 text-xs max-w-[520px] mx-auto">Coaching isn't refundable once your first session starts. If it isn't producing clear progress, we keep working at no charge until it does. See the <a href="/legal/refund-policy" class="underline hover:text-[#0B0B0C]/60">Refund Policy</a>.</p>
-  </section>
-
-  <!-- ── FAQ (single-column accordion) ───────────────────────────────── -->
-  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-16 md:py-24">
-    <div class="max-w-[720px] mx-auto">
-      <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl leading-tight mb-10 text-left">Common Questions</h2>
-      <div class="flex flex-col divide-y divide-[#0B0B0C]/10 border-t border-b border-[#0B0B0C]/10">
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
-            Which program should I pick?
-            <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
-          </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Apply and we decide on the call. If you have never sparred, start with the 12-Week Program.</p>
-        </details>
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
-            How fast do I hear back after I send footage?
-            <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
-          </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Rainers reviews every clip personally. You hear back within 48 hours.</p>
-        </details>
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
-            Can I move to the 12-Month Program later?
-            <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
-          </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">Yes. At the end of the 12 weeks you can continue into the 12-Month Program.</p>
-        </details>
-        <details class="group py-5">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0B0B0C] text-sm">
-            Do I need a gym or a training partner?
-            <span class="shrink-0 text-[#0B0B0C]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
-          </summary>
-          <p class="text-[#0B0B0C]/50 text-xs leading-relaxed mt-3">To start, no. The drills work solo, in a mirror or on your own footage. To spar you need a gym and a partner, and we plan that together.</p>
-        </details>
-      </div>
-    </div>
+  <!-- ── FREE PLAN, for people who are not ready ──────────────────────── -->
+  <section class="bg-[var(--warm)] text-[#0B0B0C] px-6 md:px-12 lg:px-20 py-12 md:py-16">
+    <p class="max-w-[1100px] mx-auto text-lg leading-normal">
+      If you're not ready for coaching yet, you can start with the <a href="/first-training" class="text-[var(--blue)] font-bold underline underline-offset-4 hover:opacity-75">free session plan</a>.
+    </p>
   </section>
 
 </Layout>
@@ -178,7 +207,7 @@ const CALENDLY_URL = 'https://calendly.com/theerainers/1-1';
       u.searchParams.set('email', String(data.email || ''));
       window.location.href = u.toString();
     } catch (_) {
-      btn.disabled = false; btn.textContent = 'Apply and book my call →';
+      btn.disabled = false; btn.textContent = 'Apply and pick a time';
       err.classList.remove('hidden');
     }
   });

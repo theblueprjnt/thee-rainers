@@ -120,6 +120,8 @@ Platforms: 600K+ across IG, TikTok, FB, YouTube, Threads (rented — individual 
 ```
 Retired: The Weekly Session / Greatness Community (`/community`, 301s to `/coaching`). Zero active subscribers at retirement. Checkout can no longer be triggered at all as of 2026-11-19 — `greatness_monthly`/`greatness_annual` were removed from `create-checkout.ts`'s PRODUCTS map entirely, not just hidden from the UI.
 
+**Update 2026-12-31:** the Grades are retired. `/coaching` sells a 12-Week Program ($1,997) and a 12-Month Program ($5,997), prices in `src/data/coaching.ts`. The homepage has five blocks: hero, non-damage boxing, clients, where to start, free session plan. The free plan has one name everywhere: free session plan.
+
 ## Pages inventory (reflects the live route map as of 2026-11-19 — the previous version of this section, still describing `/workshop`, `/vault`, `/command`, `/library`, `/arena` as live destinations, was badly out of date)
 - `/` — home: hero, proof, old-way/new-way, the ladder (free guide → bundle → Defense Workshop → Masterclass → Grades), Apply for Training form, Videos section, FAQ, final CTA
 - `/about` — founder
@@ -375,9 +377,11 @@ Read and report before changing anything. State what exists, what the problem is
 - No em dashes (—) or en dashes (–) in visible copy. Use a period or comma. Code comments and server log strings are not visible copy.
 - No exclamation marks anywhere.
 - No hype voice, no rhetorical headers.
-- Short, direct sentences. State the thing. Move on.
+- Write full, natural sentences that you could say to someone in the gym. Use a short sentence where it helps, not everywhere. (Rainers, 2026-12-31. The old rule asked for short sentences everywhere and made the site sound like AI.)
+- Say what the reader gets out of it. No slogan or statement added after a sentence. No labels like "for beginners" or "for parents". Headings have no period.
+- Do not take wording from his videos. A lot of it was written by AI. `/` and `/coaching` are the reference for the voice.
 - Show WHY, never HOW. Pages diagnose and invite — they do not teach the curriculum before someone pays.
-- Never state numeric buyer counts. Replace with proof density or remove. Exception, owner override 2026-11-30: `/foundation` (Footwork Blueprint) shows a literal "120+ sales" badge in its hero, a deliberate exception to this rule for this one product/page. Don't extend it to other pages without a fresh explicit ask.
+- Never state numeric buyer counts. Replace with proof density or remove. Exception, owner override 2026-11-30: `/foundation` (Footwork Blueprint) shows a literal "120+ sales" badge in its hero, a deliberate exception to this rule for this one product/page. Don't extend it to other pages without a fresh explicit ask. Second exception, owner 2026-12-31: `/masterclass` says that 100+ people have bought his training plans. Keep it worded as buyers of the plans, because far fewer people bought the Masterclass itself.
 - Full voice rules: `.claude/skills/trb-voice/SKILL.md`
 
 ### gitignore — macOS case-insensitive trap

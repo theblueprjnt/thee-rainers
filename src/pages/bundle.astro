@@ -10,7 +10,7 @@ const productSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "The Complete Bundle: Footwork Blueprint + Shadowboxing Blueprint",
-  "description": "Both Blueprints in one order. 56 rounds of footwork drills, the Foundations Footwork video, structured shadowboxing sessions, the 3-minute skill test, printable PDFs and private training group access.",
+  "description": "Both Blueprints in one order. You get 56 rounds of footwork drills, the footwork video, full shadowboxing sessions, the 3-minute test and PDFs you can print.",
   "url": "https://theerainers.com/bundle",
   "image": "https://theerainers.com/images/bundle-cover-opt.png",
   "brand": { "@type": "Brand", "name": "Thee Rainers" },
@@ -25,7 +25,7 @@ const productSchema = JSON.stringify({
 ---
 <Layout
   title="The Complete Bundle: Footwork + Shadowboxing Blueprints | Thee Rainers"
-  description={`Both Blueprints in one order for $${price}. 56 rounds of footwork drills plus structured shadowboxing sessions, skill test, printable PDFs and private training group access.`}>
+  description={`Both Blueprints in one order for $${price}. You get 56 rounds of footwork drills, full shadowboxing sessions and PDFs you can print.`}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={productSchema} />
   </Fragment>
@@ -38,22 +38,22 @@ const productSchema = JSON.stringify({
         <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Bundle · Best Value</p>
         <h1 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.88] mb-6"
           style="font-size: clamp(3rem, 8vw, 7rem);">
-          The Complete<br/>Bundle.
+          The Complete<br/>Bundle
         </h1>
         <p class="text-[#0A0A0A]/60 text-base md:text-lg leading-relaxed mb-8 max-w-[520px]">
-          Both Blueprints, in the order they work. Footwork builds the base. Shadowboxing turns it into boxing: setups, exits, range, and defense, with or without a partner.
+          You get both Blueprints and save ${separate - price}. Start with footwork, and when you feel balanced, add the shadowboxing sessions.
         </p>
 
         <div class="flex flex-col gap-3 mb-6 max-w-[420px]">
           <div class="flex items-baseline gap-3">
             <span class="font-black text-[#0A0A0A] text-4xl">${price}</span>
-            <span class="text-[#0A0A0A]/40 text-sm line-through">${separate}</span>
-            <span class="text-[#0A0A0A]/40 text-xs uppercase tracking-widest">One time</span>
+            <span class="text-[#0A0A0A]/65 text-sm line-through">${separate}</span>
+            <span class="text-[#0A0A0A]/65 text-xs uppercase tracking-widest">One time</span>
           </div>
           <button type="button" data-checkout="bundle" class="tr-btn">
             Get the Bundle · ${price} →
           </button>
-          <p class="text-[11px] text-[#0A0A0A]/30">Secure checkout via Stripe · Instant delivery · <a href="/legal/refund-policy" class="underline hover:text-[#0A0A0A]/60">Refund Policy</a></p>
+          <p class="text-xs text-[#0A0A0A]/65">Secure checkout via Stripe · Instant delivery · <a href="/legal/refund-policy" class="underline hover:text-[#0A0A0A]">Refund Policy</a></p>
         </div>
 
         <div class="max-w-[420px] border-t border-[#0A0A0A]/10">
@@ -113,8 +113,8 @@ const productSchema = JSON.stringify({
           <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-xl mb-5"><a href="/shadowboxing" class="hover:text-[var(--terra)] transition-colors">The Shadowboxing Blueprint</a></p>
           <ul class="flex flex-col gap-3 text-[#0A0A0A]/75 text-sm leading-relaxed">
             <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Foundations video on the 6 punches, in attack and defense.</span></li>
-            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>The 3 shadowboxing mistakes that kill skill.</span></li>
-            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Full structured sessions you train alongside me. Every round has a focus, a constraint, and an intention.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>The 3 shadowboxing mistakes that hold people back.</span></li>
+            <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>Full sessions where you train along with me and I tell you what to focus on in every round.</span></li>
             <li class="flex gap-3"><span class="text-[var(--terra)] shrink-0">◆</span><span>The 3-minute Shadowboxing Test and a printable Training Structure PDF.</span></li>
           </ul>
         </div>
@@ -122,7 +122,7 @@ const productSchema = JSON.stringify({
 
       <div class="mt-6 p-6 md:p-8 bg-white border border-[#0A0A0A]/10">
         <p class="text-[var(--navy)] text-[10px] tracking-widest uppercase mb-2 font-bold">With both</p>
-        <p class="text-[#0A0A0A]/75 text-sm leading-relaxed">Private training group access. Lifetime access plus future minor updates. Train it at home, take the PDFs to the gym, come back to it years from now.</p>
+        <p class="text-[#0A0A0A]/75 text-sm leading-relaxed">You get private training group access, lifetime access and future minor updates. You can train at home, take the PDFs to the gym and come back to them years from now.</p>
       </div>
     </div>
   </section>
@@ -130,66 +130,42 @@ const productSchema = JSON.stringify({
   <!-- WHY BOTH -->
   <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
     <div class="max-w-[720px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Why both</p>
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-4xl leading-[0.9] mb-6">
-        The base and what builds on it.
+        Why they work together
       </h2>
       <p class="text-[#0A0A0A]/70 text-base leading-relaxed mb-3">
-        Punches only land as well as your feet put you in position. Footwork alone keeps you balanced, shadowboxing alone keeps you busy. Together they give you movement with a purpose: step in, land, get out.
+        Your punches land when your feet put you in the right place. The Footwork Blueprint teaches you to move and stay balanced, and the Shadowboxing Blueprint teaches you to use that when you attack and defend.
       </p>
       <p class="text-[#0A0A0A]/70 text-base leading-relaxed">
-        Run the Footwork Blueprint first, then add the Shadowboxing sessions on top. One order, one system, ${separate - price} less than buying them one at a time.
+        Do the Footwork Blueprint first and add the shadowboxing sessions after that. Together they cost ${separate - price} less than buying them one at a time.
       </p>
-    </div>
-  </section>
-
-  <!-- WHO THIS IS FOR -->
-  <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
-    <div class="max-w-[920px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Who this is for</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-4xl leading-[0.9] mb-10">
-        Built for four kinds of athletes.
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0B0B0C]/8">
-        <div class="bg-white p-8">
-          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">01</p>
-          <p class="text-[#0A0A0A] text-sm leading-relaxed">Beginners who want to start in the right order.</p>
-        </div>
-        <div class="bg-white p-8">
-          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">02</p>
-          <p class="text-[#0A0A0A] text-sm leading-relaxed">Fighters who feel stiff, flat-footed, or random when they move.</p>
-        </div>
-        <div class="bg-white p-8">
-          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">03</p>
-          <p class="text-[#0A0A0A] text-sm leading-relaxed">Athletes training alone, without a partner or coach every day.</p>
-        </div>
-        <div class="bg-white p-8">
-          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase mb-3">04</p>
-          <p class="text-[#0A0A0A] text-sm leading-relaxed">Coaches who want a reusable system for their athletes.</p>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- PROOF -->
-  <Testimonials filter="remote" heading="Trained from the blueprint" kicker="Results · On Their Own" />
+  <Testimonials
+    heading="What clients say"
+    ids={["kevin-remote", "giancarlo-remote", "richards-remote", "elizabeth-inperson", "kristaps-remote", "jacob-remote"]}
+    quotes={{
+      "giancarlo-remote": "He's a really good teacher.",
+      "richards-remote": "There was a good mix of techniques, high intensity stuff and drills that actually made me better.",
+    }} />
 
   <!-- FINAL CTA -->
   <section id="final-cta-section" class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-12 md:py-20 border-b border-[#0A0A0A]/8">
     <div class="max-w-[680px] mx-auto text-center">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Both Blueprints</p>
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-3xl md:text-5xl leading-[0.9] mb-8">
-        Move with purpose. Box with intent.
+        Get both Blueprints
       </h2>
       <button type="button" data-checkout="bundle" class="tr-btn">
         Get the Bundle · ${price} →
       </button>
-      <p class="text-[11px] text-[#0A0A0A]/55 mt-4">Instant digital download · ${separate} if bought separately.</p>
-      <p class="text-[11px] text-[#0A0A0A]/30 mt-2">Secure checkout via Stripe · Instant delivery · <a href="/legal/refund-policy" class="underline hover:text-[#0A0A0A]/60">Refund Policy</a></p>
+      <p class="text-xs text-[#0A0A0A]/75 mt-4">You pay ${separate} if you buy them one at a time.</p>
+      <p class="text-xs text-[#0A0A0A]/65 mt-2">Secure checkout via Stripe · Instant delivery · <a href="/legal/refund-policy" class="underline hover:text-[#0A0A0A]">Refund Policy</a></p>
 
       <div class="mt-12 pt-10 border-t border-[#0A0A0A]/10 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs">
-        <span class="text-[#0A0A0A]/40 uppercase tracking-widest">Want the full fundamentals?</span>
-        <a href="/masterclass" class="text-[#0A0A0A]/55 font-bold tracking-widest uppercase hover:text-[#0A0A0A] transition-colors">See the Masterclass →</a>
+        <span class="text-[#0A0A0A]/75">If you want video lessons on all the fundamentals</span>
+        <a href="/masterclass" class="inline-flex items-center min-h-11 text-[#0A0A0A]/75 font-bold tracking-widest uppercase hover:text-[#0A0A0A] transition-colors">See the Masterclass →</a>
       </div>
     </div>
   </section>

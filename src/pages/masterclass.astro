@@ -3,6 +3,7 @@
 // without a redeploy (see src/data/promos.ts).
 export const prerender = false;
 import Layout from '../layouts/Base.astro';
+import Testimonials from '../components/site/Testimonials.astro';
 import { activePromo } from '../data/promos.ts';
 
 // Dev-only preview: /masterclass?promo_now=2026-12-28 (ignored in production).
@@ -12,24 +13,24 @@ const REGULAR = 57;
 const price = promo ? promo.promoPrice : REGULAR;
 ---
 <Layout
-  title="Masterclass · The Complete Boxing Fundamentals | Thee Rainers"
-  description="Ten step-by-step video lessons plus the Footwork Blueprint PDF (56+ rounds). Stance to sparring-ready, built in order so every rep stands on the one before it.">
+  title="Masterclass · Learn boxing step by step | Thee Rainers"
+  description="Ten video lessons that take you through stance, defense, punches, the heavy bag and footwork in order. The Footwork Blueprint comes with it.">
 
   <!-- HERO -->
   <section id="buy-bar-sentinel" class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 pt-28 md:pt-40 pb-16 md:pb-24">
     <div class="max-w-[820px] mx-auto text-center">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Masterclass</p>
+      <p class="text-[var(--blue-on-dark)] text-xs font-bold tracking-widest uppercase mb-4">Masterclass</p>
       {promo && (
         <button type="button" data-checkout="masterclass" class="inline-block bg-[var(--terra)] text-white text-xs md:text-sm font-bold tracking-widest uppercase px-4 py-2 mb-6 rounded-none cursor-pointer hover:opacity-90 transition-opacity">
           {promo.name}: ${promo.promoPrice} <span class="line-through opacity-70">${REGULAR}</span> · until {promo.endsLabel} <span aria-hidden="true">&rarr;</span>
         </button>
       )}
       <h1 class="font-black text-white uppercase tracking-tighter leading-[0.9] mb-6"
-        style="font-size: clamp(3rem, 8vw, 8rem);">
-        Masterclass.
+        style="font-size: clamp(2.5rem, 7vw, 6.5rem);">
+        Learn boxing step by step
       </h1>
       <p class="text-white/60 text-base md:text-lg leading-relaxed mb-10 max-w-[560px] mx-auto">
-        The complete boxing fundamentals masterclass in ten lessons.
+        Ten video lessons that take you through stance, defense, punches, the heavy bag and footwork in order, so you always know what to train next.
       </p>
 
       <button type="button" class="vimeo-facade relative block w-full bg-white border border-white/10 mb-10 max-w-[720px] mx-auto overflow-hidden cursor-pointer" style="padding-top: 56.25%;" data-vimeo-id="1244251517" data-vimeo-title="vsl" aria-label="Play video">
@@ -48,16 +49,15 @@ const price = promo ? promo.promoPrice : REGULAR;
         </a>
       </div>
 
-      <p class="text-white/40 text-[11px] tracking-widest uppercase mt-6">Join 100+ aspiring fighters and athletes worldwide</p>
+      <p class="text-white/75 text-sm mt-6">100+ people have bought my training plans</p>
     </div>
   </section>
 
   <!-- CURRICULUM -->
   <section id="curriculum" class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[1100px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">What's inside</p>
       <h2 class="font-black text-white uppercase tracking-tighter text-3xl md:text-4xl leading-[0.9] mb-10">
-        The structure.
+        The ten lessons
       </h2>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
         <div class="bg-white p-4 md:p-5 flex flex-col items-center text-center gap-2">
@@ -138,8 +138,8 @@ const price = promo ? promo.promoPrice : REGULAR;
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 pb-16 md:pb-20">
     <div class="max-w-[680px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/10 pt-10">
       <div class="text-center sm:text-left">
-        <p class="text-white/40 text-[11px] tracking-widest uppercase mb-1">Masterclass</p>
-        <p class="font-black text-white uppercase tracking-tighter text-xl leading-tight">Ready to start?</p>
+        <p class="font-black text-white uppercase tracking-tighter text-xl leading-tight mb-1">Get the Masterclass</p>
+        <p class="text-white/75 text-sm">All ten lessons and the Footwork Blueprint</p>
       </div>
       <button type="button" data-checkout="masterclass" class="tr-btn shrink-0">
         Get Access · ${price} →
@@ -147,67 +147,18 @@ const price = promo ? promo.promoPrice : REGULAR;
     </div>
   </section>
 
-  <!-- TESTIMONIALS ROW (video) -->
-  <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
-    <div class="max-w-[1100px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4 text-center">What others say</p>
-      <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-12 text-center">
-        They did it. So can you.
-      </h2>
-      <div class="flex flex-wrap justify-center gap-6">
-        <div class="flex flex-col w-[calc((100%-1.5rem)/2-1px)] md:w-[calc((100%-3rem)/3-1px)] lg:w-[calc((100%-6rem)/5-1px)]">
-          <button type="button" class="vimeo-facade relative block w-full bg-white border border-white/10 mb-3 overflow-hidden cursor-pointer" style="padding-top: 100%;" data-vimeo-id="1244252839" data-vimeo-title="Jacob's review" aria-label="Play Jacob's review">
-            <img src="/images/course-jacob-thumb.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <span class="absolute inset-0 bg-[#0A0A0A]/25 flex items-center justify-center">
-              <span class="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-[#0A0A0A] text-sm">▶</span>
-            </span>
-          </button>
-          <p class="text-white/70 text-xs leading-relaxed mb-2">"I lost 4.8kg in 6 weeks and felt more powerful than ever."</p>
-          <p class="mt-auto text-white/35 text-[10px] tracking-widest uppercase">Jacob</p>
-        </div>
-        <div class="flex flex-col w-[calc((100%-1.5rem)/2-1px)] md:w-[calc((100%-3rem)/3-1px)] lg:w-[calc((100%-6rem)/5-1px)]">
-          <button type="button" class="vimeo-facade relative block w-full bg-white border border-white/10 mb-3 overflow-hidden cursor-pointer" style="padding-top: 100%;" data-vimeo-id="1244253311" data-vimeo-title="Richard's review" aria-label="Play Richard's review">
-            <img src="/images/course-richard-thumb.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <span class="absolute inset-0 bg-[#0A0A0A]/25 flex items-center justify-center">
-              <span class="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-[#0A0A0A] text-sm">▶</span>
-            </span>
-          </button>
-          <p class="text-white/70 text-xs leading-relaxed mb-2">"Every session felt different. A good mix of techniques and drills that actually made me better."</p>
-          <p class="mt-auto text-white/35 text-[10px] tracking-widest uppercase">Richard</p>
-        </div>
-        <div class="flex flex-col w-[calc((100%-1.5rem)/2-1px)] md:w-[calc((100%-3rem)/3-1px)] lg:w-[calc((100%-6rem)/5-1px)]">
-          <button type="button" class="vimeo-facade relative block w-full bg-white border border-white/10 mb-3 overflow-hidden cursor-pointer" style="padding-top: 100%;" data-vimeo-id="1244253557" data-vimeo-title="Elizabeth's review" aria-label="Play Elizabeth's review">
-            <img src="/images/course-elizabeth-thumb.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <span class="absolute inset-0 bg-[#0A0A0A]/25 flex items-center justify-center">
-              <span class="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-[#0A0A0A] text-sm">▶</span>
-            </span>
-          </button>
-          <p class="text-white/70 text-xs leading-relaxed mb-2">"I gained strength and confidence I never thought possible."</p>
-          <p class="mt-auto text-white/35 text-[10px] tracking-widest uppercase">Elizabeth</p>
-        </div>
-        <div class="flex flex-col w-[calc((100%-1.5rem)/2-1px)] md:w-[calc((100%-3rem)/3-1px)] lg:w-[calc((100%-6rem)/5-1px)]">
-          <button type="button" class="vimeo-facade relative block w-full bg-white border border-white/10 mb-3 overflow-hidden cursor-pointer" style="padding-top: 100%;" data-vimeo-id="1244255475" data-vimeo-title="Kristaps's review" aria-label="Play Kristaps's review">
-            <img src="/images/course-kristaps-thumb.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <span class="absolute inset-0 bg-[#0A0A0A]/25 flex items-center justify-center">
-              <span class="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-[#0A0A0A] text-sm">▶</span>
-            </span>
-          </button>
-          <p class="text-white/70 text-xs leading-relaxed mb-2">"After the first month, I know sparring will be easier and more fun."</p>
-          <p class="mt-auto text-white/35 text-[10px] tracking-widest uppercase">Kristaps</p>
-        </div>
-        <div class="flex flex-col w-[calc((100%-1.5rem)/2-1px)] md:w-[calc((100%-3rem)/3-1px)] lg:w-[calc((100%-6rem)/5-1px)]">
-          <button type="button" class="vimeo-facade relative block w-full bg-white border border-white/10 mb-3 overflow-hidden cursor-pointer" style="padding-top: 100%;" data-vimeo-id="1244255737" data-vimeo-title="Giancarlo's review" aria-label="Play Giancarlo's review">
-            <img src="/images/course-giancarlo-thumb.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <span class="absolute inset-0 bg-[#0A0A0A]/25 flex items-center justify-center">
-              <span class="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-[#0A0A0A] text-sm">▶</span>
-            </span>
-          </button>
-          <p class="mt-auto text-white/35 text-[10px] tracking-widest uppercase">Giancarlo</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- CLIENTS. Kevin is first because he is the one who talks about the course.
+       Everyone else trained with Rainers, and the line under each name says how. -->
+  <Testimonials
+    heading="What clients say"
+    background="void"
+    ids={["kevin-remote", "giancarlo-remote", "richards-remote", "elizabeth-inperson", "kristaps-remote", "jacob-remote"]}
+    quotes={{
+      "giancarlo-remote": "He's a really good teacher.",
+      "richards-remote": "There was a good mix of techniques, high intensity stuff and drills that actually made me better.",
+    }} />
 
+  <!-- Loads the film at the top of this page only after a click. -->
   <script is:inline>
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('.vimeo-facade');
@@ -234,32 +185,16 @@ const price = promo ? promo.promoPrice : REGULAR;
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-3">
       <div class="bg-white p-8 text-center">
-        <p class="font-black text-[#0A0A0A] uppercase tracking-tighter text-lg mb-3">Real Progress</p>
-        <p class="text-[#0A0A0A]/65 text-sm leading-relaxed">Step-by-step structure. Every lesson builds on the one before.</p>
+        <p class="font-black text-[#0A0A0A] uppercase tracking-tighter text-lg mb-3">In the right order</p>
+        <p class="text-[#0A0A0A]/75 text-sm leading-relaxed">Every lesson builds on the one before it, so you know what comes next.</p>
       </div>
       <div class="bg-white p-8 text-center">
-        <p class="font-black text-[#0A0A0A] uppercase tracking-tighter text-lg mb-3">100+ Students, 500K+ Followers</p>
-        <p class="text-[#0A0A0A]/65 text-sm leading-relaxed">Aspiring fighters and athletes training this system worldwide.</p>
+        <p class="font-black text-[#0A0A0A] uppercase tracking-tighter text-lg mb-3">100+ people have bought my plans</p>
+        <p class="text-[#0A0A0A]/75 text-sm leading-relaxed">I also have 500K+ followers across Instagram, Facebook, TikTok, YouTube and Threads.</p>
       </div>
       <div class="bg-white p-8 text-center">
-        <p class="font-black text-[#0A0A0A] uppercase tracking-tighter text-lg mb-3">Beginner to Advanced</p>
-        <p class="text-[#0A0A0A]/65 text-sm leading-relaxed">Start from zero or sharpen what you already have. Every lesson moves you forward.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5-STAR REVIEWS -->
-  <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
-    <div class="max-w-[920px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-      <div class="text-center md:text-left">
-        <p class="text-[var(--terra)] text-base tracking-widest mb-4">★★★★★</p>
-        <p class="text-white text-base leading-relaxed mb-4">"After the first month of training I know going into sparrings will be a lot easier for me and more fun."</p>
-        <p class="text-white/40 text-[11px] tracking-widest uppercase">Kristaps</p>
-      </div>
-      <div class="text-center md:text-left">
-        <p class="text-[var(--terra)] text-base tracking-widest mb-4">★★★★★</p>
-        <p class="text-white text-base leading-relaxed mb-4">"I've already got a lot of value out of it, going back to it for the second time because I know there's so much more that I didn't get the first time."</p>
-        <p class="text-white/40 text-[11px] tracking-widest uppercase">Kevin</p>
+        <p class="font-black text-[#0A0A0A] uppercase tracking-tighter text-lg mb-3">You can start from zero</p>
+        <p class="text-[#0A0A0A]/75 text-sm leading-relaxed">The first lessons cover safety, hand wraps and your stance, so you don't need any experience.</p>
       </div>
     </div>
   </section>
@@ -268,8 +203,8 @@ const price = promo ? promo.promoPrice : REGULAR;
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 pb-16 md:pb-20">
     <div class="max-w-[680px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/10 pt-10">
       <div class="text-center sm:text-left">
-        <p class="text-white/40 text-[11px] tracking-widest uppercase mb-1">Masterclass</p>
-        <p class="font-black text-white uppercase tracking-tighter text-xl leading-tight">Ready to start?</p>
+        <p class="font-black text-white uppercase tracking-tighter text-xl leading-tight mb-1">Get the Masterclass</p>
+        <p class="text-white/75 text-sm">All ten lessons and the Footwork Blueprint</p>
       </div>
       <button type="button" data-checkout="masterclass" class="tr-btn shrink-0">
         Get Access · ${price} →
@@ -280,18 +215,16 @@ const price = promo ? promo.promoPrice : REGULAR;
   <!-- WHAT'S INCLUDED -->
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[720px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">What's inside</p>
       <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-8">
         What's in it?
       </h2>
       <ul class="flex flex-col gap-4">
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Step-by-step structure. Every lesson builds on the last.</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Ten video lessons covering the complete boxing fundamentals.</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Bonus: the 6-week structure, with a video walkthrough.</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Bonus: the Footwork Blueprint PDF, 56+ rounds of drills.</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Direct email access to ask Rainers questions.</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Lifetime access. Revisit any lesson whenever you want.</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">One-time payment.</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Ten video lessons that cover the boxing fundamentals in order</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">A 6-week training structure, with a video that walks you through it</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">The Footwork Blueprint PDF with 56+ rounds of drills</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">You can email me your questions</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Lifetime access, so you can go back to any lesson whenever you want</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">You pay once</p></li>
       </ul>
     </div>
   </section>
@@ -299,35 +232,34 @@ const price = promo ? promo.promoPrice : REGULAR;
   <!-- COMPARISON TABLE -->
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[820px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Why this and not free content</p>
       <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-10">
-        No more random videos.
+        The Masterclass or free YouTube videos
       </h2>
       <div class="bg-white overflow-x-auto">
         <div class="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-3 border-b border-[#0A0A0A]/10 min-w-[480px]">
-          <span class="text-[#0A0A0A]/40 text-[10px] tracking-widest uppercase">Feature</span>
+          <span class="text-[#0A0A0A]/65 text-[10px] tracking-widest uppercase">Feature</span>
           <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold w-32 text-center">Masterclass</span>
-          <span class="text-[#0A0A0A]/40 text-[10px] tracking-widest uppercase w-32 text-center">Free YouTube</span>
+          <span class="text-[#0A0A0A]/65 text-[10px] tracking-widest uppercase w-32 text-center">Free YouTube</span>
         </div>
         <div class="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-3 border-b border-[#0A0A0A]/10 items-center min-w-[480px]">
-          <span class="text-[#0A0A0A] text-sm">Structured, step-by-step path</span>
+          <span class="text-[#0A0A0A] text-sm">The lessons are in order, step by step</span>
           <span class="text-[#0A0A0A] text-sm font-bold w-32 text-center">Yes</span>
-          <span class="text-[#0A0A0A]/40 text-sm w-32 text-center">No</span>
+          <span class="text-[#0A0A0A]/65 text-sm w-32 text-center">No</span>
         </div>
         <div class="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-3 border-b border-[#0A0A0A]/10 items-center min-w-[480px]">
-          <span class="text-[#0A0A0A] text-sm">Built for boxing fundamentals specifically</span>
-          <span class="text-[#0A0A0A] text-sm font-bold w-32 text-center">100% Focused</span>
-          <span class="text-[#0A0A0A]/40 text-sm w-32 text-center">Mixed, generic</span>
-        </div>
-        <div class="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-3 border-b border-[#0A0A0A]/10 items-center min-w-[480px]">
-          <span class="text-[#0A0A0A] text-sm">Direct access to ask questions</span>
+          <span class="text-[#0A0A0A] text-sm">It covers the boxing fundamentals</span>
           <span class="text-[#0A0A0A] text-sm font-bold w-32 text-center">Yes</span>
-          <span class="text-[#0A0A0A]/40 text-sm w-32 text-center">No</span>
+          <span class="text-[#0A0A0A]/65 text-sm w-32 text-center">Some videos do</span>
+        </div>
+        <div class="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-3 border-b border-[#0A0A0A]/10 items-center min-w-[480px]">
+          <span class="text-[#0A0A0A] text-sm">You can ask me questions</span>
+          <span class="text-[#0A0A0A] text-sm font-bold w-32 text-center">Yes</span>
+          <span class="text-[#0A0A0A]/65 text-sm w-32 text-center">No</span>
         </div>
         <div class="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-3 items-center min-w-[480px]">
-          <span class="text-[#0A0A0A] text-sm">One-time payment</span>
-          <span class="text-[#0A0A0A] text-sm font-bold w-32 text-center">Yes</span>
-          <span class="text-[#0A0A0A]/40 text-sm w-32 text-center">Ad-supported, endless search</span>
+          <span class="text-[#0A0A0A] text-sm">What you pay</span>
+          <span class="text-[#0A0A0A] text-sm font-bold w-32 text-center">One payment</span>
+          <span class="text-[#0A0A0A]/65 text-sm w-32 text-center">Free, with ads</span>
         </div>
       </div>
     </div>
@@ -336,31 +268,30 @@ const price = promo ? promo.promoPrice : REGULAR;
   <!-- BONUS STACK + PRICE -->
   <section id="offer" class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[680px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4 text-center">What you'll get</p>
-      <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-10 text-center">
-        Masterclass
+      <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6 text-center">
+        Get the Masterclass
       </h2>
 
-      <p class="text-white/75 text-base leading-relaxed mb-8 text-center">Ten video lessons plus the Footwork Blueprint. Everything you need to go from first rep to sparring-ready.</p>
+      <p class="text-white/85 text-base leading-relaxed mb-8 text-center">You learn the fundamentals in the right order and practise them on your own, at your own pace.</p>
 
       <ul class="flex flex-col gap-4 mb-10">
         <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Ten step-by-step video lessons</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Bonus: the 6-week structure, with a video walkthrough</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Bonus: the Footwork Blueprint PDF, 56+ rounds of drills</p></li>
-        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">Direct email access to ask Rainers questions</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">A 6-week training structure, with a video that walks you through it</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">The Footwork Blueprint PDF with 56+ rounds of drills</p></li>
+        <li class="flex gap-3 items-baseline"><span class="text-[var(--terra)] font-bold shrink-0">◆</span><p class="text-white/75 text-base leading-relaxed">You can email me your questions</p></li>
       </ul>
 
       <div class="border-t border-white/10 pt-8 text-center">
         <div class="flex items-baseline justify-center gap-3 mb-6">
           <span class="font-black text-white text-4xl">${price}</span>
-          {promo && <span class="text-white/45 text-xl line-through">${REGULAR}</span>}
-          <span class="text-white/40 text-xs uppercase tracking-widest">One time</span>
+          {promo && <span class="text-white/65 text-xl line-through">${REGULAR}</span>}
+          <span class="text-white/65 text-xs uppercase tracking-widest">One time</span>
         </div>
-        {promo && <p class="text-[var(--terra)] text-sm font-bold tracking-wide -mt-3 mb-6">{promo.name}, until {promo.endsLabel}</p>}
+        {promo && <p class="text-[var(--blue-on-dark)] text-sm font-bold tracking-wide -mt-3 mb-6">{promo.name}, until {promo.endsLabel}</p>}
         <button type="button" data-checkout="masterclass" class="tr-btn">
           Get the Masterclass · ${price} →
         </button>
-        <p class="text-[11px] text-white/30 mt-4">Secure checkout via Stripe · Instant access · 7-Day Money-Back Guarantee · <a href="/legal/refund-policy" class="underline hover:text-white/60">Refund Policy</a></p>
+        <p class="text-xs text-white/70 mt-4">Secure checkout via Stripe · Instant access · 7-Day Money-Back Guarantee · <a href="/legal/refund-policy" class="underline hover:text-white/60">Refund Policy</a></p>
       </div>
     </div>
   </section>
@@ -368,26 +299,25 @@ const price = promo ? promo.promoPrice : REGULAR;
   <!-- GUARANTEE -->
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[680px] mx-auto text-center">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-4">Risk-free</p>
       <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
         7-Day Money-Back Guarantee
       </h2>
-      <p class="text-white/70 text-base leading-relaxed">If the Masterclass is not what you expected, for any reason, email us within 7 days of purchase for a full refund. No questions asked.</p>
+      <p class="text-white/70 text-base leading-relaxed">If the Masterclass isn't what you expected, for any reason, email me within 7 days of purchase and you get a full refund, no questions asked.</p>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="bg-[#0A0A0A] px-6 md:px-12 lg:px-20 py-16 md:py-24">
     <div class="max-w-[820px] mx-auto">
-      <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase mb-8">FAQ</p>
+      <h2 class="font-black text-white uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-8">Common questions</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <details class="bg-white p-6">
           <summary class="font-bold text-[#0A0A0A] text-base cursor-pointer list-none">Is there a refund if I'm not satisfied?</summary>
-          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">Yes. The Masterclass carries a 7-day money-back guarantee. Email us within 7 days of purchase for a full refund, no questions asked.</p>
+          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">Yes. Email me within 7 days of purchase and you get a full refund, no questions asked.</p>
         </details>
         <details class="bg-white p-6">
           <summary class="font-bold text-[#0A0A0A] text-base cursor-pointer list-none">Do I get lifetime access?</summary>
-          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">Yes. Once you're in, every lesson and the PDF are yours to keep. Go at your own pace and revisit lessons whenever you want.</p>
+          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">Yes. Every lesson and the PDF are yours to keep, so you can go at your own pace and come back whenever you want.</p>
         </details>
         <details class="bg-white p-6">
           <summary class="font-bold text-[#0A0A0A] text-base cursor-pointer list-none">Can beginners take this course?</summary>
@@ -395,7 +325,11 @@ const price = promo ? promo.promoPrice : REGULAR;
         </details>
         <details class="bg-white p-6">
           <summary class="font-bold text-[#0A0A0A] text-base cursor-pointer list-none">What makes this different from free YouTube videos?</summary>
-          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">This isn't random lessons. It's ten lessons in order, each one building on the last, with the Footwork Blueprint and direct access to ask questions. Free content isn't built as one system.</p>
+          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">On YouTube you have to find out for yourself what to watch first. Here you get ten lessons in order with the Footwork Blueprint, and you can email me your questions.</p>
+        </details>
+        <details class="bg-white p-6">
+          <summary class="font-bold text-[#0A0A0A] text-base cursor-pointer list-none">Will you watch my technique?</summary>
+          <p class="text-[#0A0A0A]/65 text-sm leading-relaxed mt-3">Not in the Masterclass. You go through the lessons on your own and can email me your questions. If you want me to watch your videos and correct your technique, that's <a href="/coaching" class="text-[var(--blue)] font-bold underline underline-offset-4">1-1 coaching</a>.</p>
         </details>
       </div>
     </div>
@@ -405,22 +339,21 @@ const price = promo ? promo.promoPrice : REGULAR;
   "Meet your coach" / Rainers. origin story (At 16, I was lost...). See git history. -->
 
   <!-- FINAL CTA -->
-  <section id="final-cta-section" class="relative px-6 md:px-12 lg:px-20 py-20 md:py-28 overflow-hidden">
+  <section id="final-cta-section" class="relative isolate px-6 md:px-12 lg:px-20 py-20 md:py-28 overflow-hidden">
     <picture class="absolute inset-0 -z-10">
       <source srcset="/images/herocropped.webp" type="image/webp" />
       <img src="/images/herocropped.png" alt="" class="w-full h-full object-cover object-top" loading="lazy" />
     </picture>
     <div class="absolute inset-0 -z-10 bg-[#0A0A0A]/80"></div>
     <div class="max-w-[680px] mx-auto text-center">
-      <p class="text-white/60 text-[11px] tracking-widest uppercase mb-4">Masterclass</p>
       <h2 class="font-black text-white uppercase tracking-tighter text-3xl md:text-5xl leading-[0.9] mb-8">
-        Build the fundamentals once.<br/>Use them forever.
+        Start with the first lesson today
       </h2>
       <button type="button" data-checkout="masterclass" class="tr-btn">
-        Try It Risk-Free · ${price} →
+        Get the Masterclass · ${price} →
       </button>
-      <p class="text-[11px] text-white/70 mt-4">Instant access.</p>
-      <p class="text-[11px] text-white/40 mt-2">Secure checkout via Stripe · 7-Day Money-Back Guarantee · <a href="/legal/refund-policy" class="underline hover:text-white/70">Refund Policy</a></p>
+      <p class="text-sm text-white/85 mt-4">You get access right after you pay.</p>
+      <p class="text-xs text-white/75 mt-2">Secure checkout via Stripe · 7-Day Money-Back Guarantee · <a href="/legal/refund-policy" class="underline hover:text-white/70">Refund Policy</a></p>
     </div>
   </section>
 

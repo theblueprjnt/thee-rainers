@@ -15,25 +15,25 @@ import { WORKSHOP_DATE_SHORT } from '../data/workshop.ts';
           <img src="/images/logo-trb-opt.png" alt="Thee Rainers" class="h-10 w-auto" />
         </picture>
       </a>
-      <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">Boxing Performance</p>
-      <p class="text-[#0A0A0A]/45 text-sm leading-relaxed max-w-[280px]">Built for people who think in structures.</p>
+      <p class="text-[#0A0A0A] text-lg font-bold">Boxing built on structure</p>
+      <p class="text-[#0A0A0A]/75 text-sm leading-relaxed max-w-[300px]">I'm Rainers and I teach boxing step by step.</p>
     </div>
 
     <!-- Links stack -->
     <div class="w-full flex flex-col gap-3">
 
-      <!-- 1. Free Footwork Blueprint — top of funnel, every visitor sees this -->
-      <a href="/foundation"
-        class="tr-link tr-link-primary group">
-        <span class="tr-link-label">Footwork Blueprint</span>
-        <span class="tr-link-meta">$19 →</span>
+      <!-- 1. Free session plan: the one next step for someone new -->
+      <a href="/first-training"
+        class="tr-link tr-link-accent group">
+        <span class="tr-link-label text-white">Free session plan</span>
+        <span class="tr-link-meta text-white">Free →</span>
       </a>
 
-      <!-- 2. Live Workshop — gradient, 2026 hero offer -->
-      <a href="/defense-workshop#tickets"
-        class="tr-link tr-link-accent group">
-        <span class="tr-link-label text-white">Defense Workshop</span>
-        <span class="tr-link-meta text-white/85">$49 →</span>
+      <!-- 2. 1-1 coaching -->
+      <a href="/coaching"
+        class="tr-link tr-link-primary group">
+        <span class="tr-link-label">1-1 coaching</span>
+        <span class="tr-link-meta">Apply →</span>
       </a>
 
       <!-- 3. Latest video — pairs topically with the Workshop offer above -->
@@ -59,11 +59,11 @@ import { WORKSHOP_DATE_SHORT } from '../data/workshop.ts';
         <span class="tr-link-meta">Blueprints · from $19 →</span>
       </a>
 
-      <!-- 6. Workshop Replay — now included with Defense Workshop -->
-      <a href="/defense-workshop"
+      <!-- 6. Workshop replay -->
+      <a href="/workshop-replay"
         class="tr-link tr-link-quiet group">
-        <span class="tr-link-label">Workshop Replay</span>
-        <span class="tr-link-meta">Included with Workshop →</span>
+        <span class="tr-link-label">Defense Workshop replay</span>
+        <span class="tr-link-meta">$49 →</span>
       </a>
 
       <!-- Divider -->
@@ -72,36 +72,26 @@ import { WORKSHOP_DATE_SHORT } from '../data/workshop.ts';
       <!-- 8. Social platforms — follow loop -->
       <div class="grid grid-cols-2 gap-3">
         <a href="https://www.instagram.com/theerainers" target="_blank" rel="noopener"
-          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/45 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
+          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/80 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
           <span>Instagram</span>
-          <span class="opacity-60 whitespace-nowrap">{SOCIAL_STATS.instagram}K →</span>
+          <span class="opacity-85 whitespace-nowrap">{SOCIAL_STATS.instagram}K →</span>
         </a>
         <a href="https://www.tiktok.com/@theerainers" target="_blank" rel="noopener"
-          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/45 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
+          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/80 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
           <span>TikTok</span>
-          <span class="opacity-60 whitespace-nowrap">{SOCIAL_STATS.tiktok}K →</span>
+          <span class="opacity-85 whitespace-nowrap">{SOCIAL_STATS.tiktok}K →</span>
         </a>
         <a href="https://www.facebook.com/theerainers" target="_blank" rel="noopener"
-          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/45 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
+          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/80 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
           <span>Facebook</span>
-          <span class="opacity-60 whitespace-nowrap">{SOCIAL_STATS.facebook}K →</span>
+          <span class="opacity-85 whitespace-nowrap">{SOCIAL_STATS.facebook}K →</span>
         </a>
         <a href="https://www.threads.com/@theerainers" target="_blank" rel="noopener"
-          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/45 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
+          class="flex items-center justify-between gap-2 border border-[#0A0A0A]/10 px-4 py-3 text-[10px] text-[#0A0A0A]/80 tracking-widest uppercase hover:text-[#0A0A0A] hover:border-[#0A0A0A]/25 transition-all duration-200">
           <span>Threads</span>
-          <span class="opacity-60 whitespace-nowrap">{SOCIAL_STATS.threads}K →</span>
+          <span class="opacity-85 whitespace-nowrap">{SOCIAL_STATS.threads}K →</span>
         </a>
       </div>
-
-      <!-- Divider -->
-      <div class="border-t border-[#0A0A0A]/8 my-1"></div>
-
-      <!-- 9. Private Architecture — bottom, highest intent -->
-      <a href="/command"
-        class="w-full flex items-center justify-between gap-3 px-6 py-4 text-sm font-bold tracking-widest uppercase transition-opacity duration-200 hover:opacity-80 text-white bg-[var(--purple)]">
-        <span>1-on-1 Coaching</span>
-        <span class="text-xs opacity-80 whitespace-nowrap">Application Only →</span>
-      </a>
 
     </div>
 

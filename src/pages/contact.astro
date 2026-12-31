@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Container from '../components/primitives/Container.astro';
-import Pill from '../components/primitives/Pill.astro';
 import Rule from '../components/primitives/Rule.astro';
 
 const inputClass =
@@ -13,7 +12,8 @@ const labelClass = 'block font-medium text-navy mb-2';
 
 <Base
   title="Contact · Thee Rainers"
-  description="For partnerships, press, and anything that needs a human reply."
+  description="Write to me and I'll help you choose where to start with boxing."
+  hideFooterHelp
 >
   <section class="bg-bg pt-36 pb-24 md:pt-44 md:pb-32">
     <Container size="page">
@@ -21,17 +21,14 @@ const labelClass = 'block font-medium text-navy mb-2';
 
         <!-- Hero -->
         <div class="mb-12">
-          <div class="mb-5">
-            <Pill>Get in touch</Pill>
-          </div>
           <h1
             class="font-bold text-navy mb-4"
             style="font-size: var(--font-size-h1); line-height: 1.1;"
           >
-            Reach out.
+            Write to me
           </h1>
           <p class="text-muted leading-[1.55]" style="font-size: var(--font-size-body);">
-            For partnerships, press, and anything that needs a human reply.
+            Tell me how much boxing you've done and what you want to get better at, and I'll help you choose where to start. You can also write to me about partnerships or press.
           </p>
         </div>
 
@@ -81,13 +78,12 @@ const labelClass = 'block font-medium text-navy mb-2';
 
           <div>
             <label for="contact-phone" class={labelClass} style="font-size: var(--font-size-small);">
-              Phone (with country code)
+              Phone with country code (optional)
             </label>
             <input
               type="tel"
               name="phone"
               id="contact-phone"
-              required
               autocomplete="tel"
               placeholder="+371 20 000 000"
               class={inputClass}
@@ -97,7 +93,7 @@ const labelClass = 'block font-medium text-navy mb-2';
 
           <div>
             <label for="contact-reason" class={labelClass} style="font-size: var(--font-size-small);">
-              Reason
+              What is it about?
             </label>
             <div class="relative">
               <select
@@ -107,7 +103,8 @@ const labelClass = 'block font-medium text-navy mb-2';
                 class={`${inputClass} appearance-none pr-10 cursor-pointer`}
                 style="font-size: var(--font-size-body);"
               >
-                <option value="" disabled selected>Select a reason</option>
+                <option value="" disabled selected>Choose one</option>
+                <option value="Where to start">Where to start</option>
                 <option value="Workshop">Workshop</option>
                 <option value="Coaching">Coaching</option>
                 <option value="Partnership">Partnership</option>
@@ -156,7 +153,7 @@ const labelClass = 'block font-medium text-navy mb-2';
           </div>
 
           <p class="text-muted m-0" style="font-size: var(--font-size-small);">
-            We reply within two business days. We honor the Sabbath, so Saturday messages get a Monday reply.
+            I answer within two business days. I keep the Sabbath, so if you write on a Saturday you'll hear from me on Monday.
           </p>
         </form>
 
@@ -188,7 +185,7 @@ const labelClass = 'block font-medium text-navy mb-2';
       const messages: Record<string, string> = {
         invalid_email:   'Please enter a valid email address.',
         invalid_phone:   'Please enter a valid phone number with at least 7 digits.',
-        missing_fields:  'All fields are required.',
+        missing_fields:  'Please fill in your name, your email, the subject and your message.',
         delivery_failed: 'Delivery failed. Please try again.',
         bad_request:     'Something went wrong. Please try again.',
       };

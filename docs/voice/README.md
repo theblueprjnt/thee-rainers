@@ -14,7 +14,7 @@ The hard rules (banned punctuation, banned words, locked names) live in `.claude
 
 ## Core voice (one register, five flavours)
 
-Owner-grade. Calm. Objective. Diagnoses better than the reader can. Physical language — what the movement does to the fighter. Short, declarative, period-ended. Substance under every claim. Faith woven, never preached.
+Owner-grade. Calm. Objective. Diagnoses better than the reader can. Physical language — what the movement does to the fighter. Write full, natural sentences that you could say to someone in the gym. Use a short sentence where it helps, not everywhere. Substance under every claim. Faith woven, never preached.
 
 The five surfaces above are not five different voices. They are the same voice at different distances from the reader: a public sales page is colder than a DM reply, but neither sounds different from the same person.
 

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Base.astro';
 import { SOCIAL_STATS } from '../data/social-stats';
 ---
-<Layout title="About · Thee Rainers" description="Thee Rainers is the operating system built from the floor up. From film, data, and the body itself. For athletes whose ambition has outpaced their gym.">
+<Layout title="About · Thee Rainers" description="I'm Rainers, a boxer and boxing coach. I've been in martial arts for 15+ years and coached boxing for 6+ years across Europe.">
 
   <!-- Identity: heading full-width, then balanced 2-col -->
   <section class="bg-white px-8 md:px-16 lg:px-24 pt-16 md:pt-28 pb-10 md:pb-14 border-b border-[#0A0A0A]/8">
@@ -10,21 +10,20 @@ import { SOCIAL_STATS } from '../data/social-stats';
 
       <!-- Full-width heading — no competing with image -->
       <div class="mb-10 md:mb-14">
-        <p class="text-[var(--ink-soft)] text-[11px] tracking-widest uppercase mb-6">Thee Rainers · @theerainers</p>
-        <h1 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.82]"
-          style="font-size: clamp(3rem, 8vw, 8rem);">
-          Built from<br/>the floor up.
+        <h1 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.92] max-w-[900px]"
+          style="font-size: clamp(2.6rem, 6.5vw, 6rem);">
+          I'm Rainers, a boxer and boxing coach
         </h1>
       </div>
 
       <!-- 2-col: text left, image right — center-aligned so short text + tall image balance -->
       <div class="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-12 md:gap-20 items-start">
         <div class="flex flex-col gap-6">
-          <p class="text-[#0A0A0A]/55 leading-relaxed" style="font-size: clamp(1rem, 1.25vw, 1.125rem); max-width: 520px;">
-            My gym gave me fragments. I needed something that held together, so I built it. Film, training data, my own body, and what the fighters and coaches I respect were doing on the floor.
+          <p class="text-[#0A0A0A]/80 text-lg leading-relaxed max-w-[540px]">
+            In my own gym I learned a bit of everything, but nobody showed me how it fits together. So I started to put it in order myself. I studied film, tested it in my own training and learned from the fighters and coaches I respect.
           </p>
-          <p class="text-[#0A0A0A]/30 text-base leading-relaxed max-w-[520px]">
-            The Blueprints came first. The Workshop came after. The way I coach is the same logic, applied 1-on-1.
+          <p class="text-[#0A0A0A]/80 text-lg leading-relaxed max-w-[540px]">
+            That's where the Blueprints and the Masterclass come from, and it's how I coach people 1-1 today.
           </p>
         </div>
         <div class="hidden md:block max-w-[360px] mx-auto md:ml-auto md:mr-0">
@@ -40,7 +39,7 @@ import { SOCIAL_STATS } from '../data/social-stats';
               />
             </picture>
           </div>
-          <p class="text-[#0A0A0A]/20 text-[10px] tracking-widest uppercase mt-4">In the work.</p>
+          <p class="text-[#0A0A0A]/65 text-sm mt-4">Coaching in the Netherlands</p>
         </div>
       </div>
 
@@ -48,23 +47,18 @@ import { SOCIAL_STATS } from '../data/social-stats';
   </section>
 
   <!-- The standard -->
-  <section class="bg-white px-8 md:px-16 lg:px-24 pb-14 md:pb-16">
+  <section class="bg-white px-8 md:px-16 lg:px-24 pt-14 md:pt-20 pb-14 md:pb-16">
     <div class="max-w-[1280px] mx-auto w-full">
       <div class="max-w-[720px]">
-        <p class="text-[var(--ink-soft)] text-[11px] tracking-widest uppercase mb-6">Why I coach this way</p>
-        <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.9] mb-8"
-          style="font-size: clamp(2.4rem, 6vw, 6rem);">
-          I teach non-damage boxing.
+        <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.95] mb-8"
+          style="font-size: clamp(2.25rem, 5vw, 4.5rem);">
+          I teach <span class="whitespace-nowrap">non-damage</span> boxing
         </h2>
-        <div class="flex flex-col gap-5 text-[#0A0A0A]/60 text-base leading-relaxed">
-          <p>15+ years in martial arts. 6+ years coaching boxing across Europe, adults and kids, groups and one-on-one.</p>
-          <p>Long enough to love this sport and long enough to see what it takes from people when nobody builds structure around it.</p>
-          <p>Most boxing training runs on chaos. Random drills. Sparring too early. Damage worn like a badge. Most people who would love this sport never start. They stay quiet, afraid of getting hurt or of wasting years without real progress.</p>
-          <p>So here is my standard. Full offense. Full defense. Minimum unnecessary head trauma. Structure first.</p>
-          <p>For beginners, that means skill and confidence without gambling your health.</p>
-          <p>For fighters, better defense and longer careers.</p>
-          <p>For parents, a kid who learns to fight and stays whole.</p>
-          <p class="text-[#0A0A0A]/80 font-bold">Boxing should build people, not break them. People are worth protecting.</p>
+        <div class="flex flex-col gap-5 text-[#0A0A0A]/80 text-lg leading-relaxed">
+          <p>I've been in martial arts for 15+ years and coached boxing for 6+ years across Europe, with adults and kids, in groups and 1-1. I love this sport, and I've also seen what it can take from people when there's no structure.</p>
+          <p>A lot of people start sparring too early and take punches they never needed to take. Others would love to box but never start, because they're afraid of getting hurt or of training for years without getting better.</p>
+          <p>That's why you start with footwork and defense with me, and why you only spar if you want to and when you're ready. There's always some risk in boxing and I'll be honest with you about it.</p>
+          <p>For me, boxing should build people up.</p>
         </div>
       </div>
     </div>
@@ -90,54 +84,43 @@ import { SOCIAL_STATS } from '../data/social-stats';
 
       <!-- What I built -->
       <div class="border-t border-[#0A0A0A]/8 pt-16 mb-12">
-        <p class="text-[var(--ink-soft)] text-[11px] tracking-widest uppercase mb-12">What I built</p>
+        <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter leading-[0.95] mb-8" style="font-size: clamp(2.25rem, 5vw, 4.5rem);">How you can train with me</h2>
         <div class="flex flex-col divide-y divide-[#0A0A0A]/8">
 
           <a href="/shop"
             class="grid grid-cols-1 sm:grid-cols-[200px_1fr] py-8 gap-3 sm:gap-12 items-start group hover:opacity-80 transition-opacity duration-200">
             <div class="pt-0.5">
               <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">Blueprints</p>
-              <p class="text-[#0A0A0A]/25 text-[10px] tracking-wide mt-1">/shop →</p>
+              <p class="text-[#0A0A0A]/65 text-[10px] tracking-wide mt-1">/shop →</p>
             </div>
             <div>
-              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">Footwork first. Shadowboxing second.</p>
-              <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">I kept watching people train hard and not get better. So I wrote the order. Stance, then footwork, then how to put it together when nobody is holding pads for you. The Blueprints are what I wish someone had handed me at the start.</p>
+              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">On your own, with a plan</p>
+              <p class="text-[#0A0A0A]/75 text-base leading-relaxed">I kept seeing people train hard and not get better, so I wrote down the order. First your stance, then your footwork, and then how to put it together when nobody is holding pads for you. It's what I wish someone had given me at the start.</p>
             </div>
           </a>
 
 
-          <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] py-8 gap-3 sm:gap-12 items-start">
-            <div class="pt-0.5">
-              <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">How I coach</p>
-              <p class="text-[#0A0A0A]/25 text-[10px] tracking-wide mt-1">One thing per session</p>
-            </div>
-            <div>
-              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">One thing to fix. Not ten.</p>
-              <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">I send people home with one thing to run in the next session. Ten things never get done. One thing changes the way you move. Do that for a year and you are not the same fighter.</p>
-            </div>
-          </div>
-
           <a href="/coaching"
             class="grid grid-cols-1 sm:grid-cols-[200px_1fr] py-8 gap-3 sm:gap-12 items-start group hover:opacity-80 transition-opacity duration-200">
             <div class="pt-0.5">
-              <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">1-on-1 Coaching</p>
-              <p class="text-[#0A0A0A]/25 text-[10px] tracking-wide mt-1">Application only →</p>
+              <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">1-1 coaching</p>
+              <p class="text-[#0A0A0A]/65 text-[10px] tracking-wide mt-1">/coaching →</p>
             </div>
             <div>
-              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">1-of-1.</p>
-              <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">A small number of athletes at a time. The work is shaped around your fight, your body, your schedule. Application only because the work has to be a fit on both sides.</p>
+              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">With me as your coach</p>
+              <p class="text-[#0A0A0A]/75 text-base leading-relaxed">I write your plan, watch your videos and talk with you every week. You apply first and we have a call, so we both know it's a good fit.</p>
             </div>
           </a>
 
           <a href="/safe"
             class="grid grid-cols-1 sm:grid-cols-[200px_1fr] py-8 gap-3 sm:gap-12 items-start group hover:opacity-80 transition-opacity duration-200">
             <div class="pt-0.5">
-              <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">For Parents, Coaches, Gyms</p>
-              <p class="text-[#0A0A0A]/25 text-[10px] tracking-wide mt-1">/safe →</p>
+              <p class="text-[var(--ink-soft)] text-[10px] tracking-widest uppercase">Coaches, gyms and parents</p>
+              <p class="text-[#0A0A0A]/65 text-[10px] tracking-wide mt-1">/safe →</p>
             </div>
             <div>
-              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">Non-damage boxing.</p>
-              <p class="text-[#0A0A0A]/50 text-sm leading-relaxed">Full offense and defense with minimum unnecessary head trauma. A structured framework for parents, coaches, and gym owners who want safer boxing without removing the craft.</p>
+              <p class="font-black text-[#0A0A0A] text-base uppercase tracking-tight leading-tight mb-2">How I limit contact in training</p>
+              <p class="text-[#0A0A0A]/75 text-base leading-relaxed">You can read how I keep head contact low while people still learn all of boxing, and why it matters.</p>
             </div>
           </a>
 
@@ -145,32 +128,32 @@ import { SOCIAL_STATS } from '../data/social-stats';
 
         <!-- Social follow bar -->
         <div class="mt-10 pt-8 border-t border-[#0A0A0A]/8">
-          <p class="text-[#0A0A0A]/20 text-[10px] tracking-widest uppercase mb-6">Follow the work</p>
+          <p class="text-[#0A0A0A]/75 text-base font-bold mb-5">Follow my training</p>
           <div class="flex flex-wrap gap-x-8 gap-y-3">
             <a href="https://www.instagram.com/theerainers" target="_blank" rel="noopener"
               class="flex items-center gap-2 group hover:opacity-60 transition-opacity duration-200">
-              <span class="text-[#0A0A0A]/50 text-[11px] tracking-widest uppercase font-bold">Instagram</span>
-              <span class="text-[#0A0A0A]/40 text-[11px]">{SOCIAL_STATS.instagram}K →</span>
+              <span class="text-[#0A0A0A]/75 text-[11px] tracking-widest uppercase font-bold">Instagram</span>
+              <span class="text-[#0A0A0A]/65 text-[11px]">{SOCIAL_STATS.instagram}K →</span>
             </a>
             <a href="https://www.tiktok.com/@theerainers" target="_blank" rel="noopener"
               class="flex items-center gap-2 group hover:opacity-60 transition-opacity duration-200">
-              <span class="text-[#0A0A0A]/50 text-[11px] tracking-widest uppercase font-bold">TikTok</span>
-              <span class="text-[#0A0A0A]/40 text-[11px]">{SOCIAL_STATS.tiktok}K →</span>
+              <span class="text-[#0A0A0A]/75 text-[11px] tracking-widest uppercase font-bold">TikTok</span>
+              <span class="text-[#0A0A0A]/65 text-[11px]">{SOCIAL_STATS.tiktok}K →</span>
             </a>
             <a href="https://www.youtube.com/@theerainers" target="_blank" rel="noopener"
               class="flex items-center gap-2 group hover:opacity-60 transition-opacity duration-200">
-              <span class="text-[#0A0A0A]/50 text-[11px] tracking-widest uppercase font-bold">YouTube</span>
-              <span class="text-[#0A0A0A]/40 text-[11px]">{SOCIAL_STATS.youtube}K →</span>
+              <span class="text-[#0A0A0A]/75 text-[11px] tracking-widest uppercase font-bold">YouTube</span>
+              <span class="text-[#0A0A0A]/65 text-[11px]">{SOCIAL_STATS.youtube}K →</span>
             </a>
             <a href="https://www.facebook.com/theerainers" target="_blank" rel="noopener"
               class="flex items-center gap-2 group hover:opacity-60 transition-opacity duration-200">
-              <span class="text-[#0A0A0A]/50 text-[11px] tracking-widest uppercase font-bold">Facebook</span>
-              <span class="text-[#0A0A0A]/40 text-[11px]">{SOCIAL_STATS.facebook}K →</span>
+              <span class="text-[#0A0A0A]/75 text-[11px] tracking-widest uppercase font-bold">Facebook</span>
+              <span class="text-[#0A0A0A]/65 text-[11px]">{SOCIAL_STATS.facebook}K →</span>
             </a>
             <a href="https://www.threads.com/@theerainers" target="_blank" rel="noopener"
               class="flex items-center gap-2 group hover:opacity-60 transition-opacity duration-200">
-              <span class="text-[#0A0A0A]/50 text-[11px] tracking-widest uppercase font-bold">Threads</span>
-              <span class="text-[#0A0A0A]/40 text-[11px]">{SOCIAL_STATS.threads}K →</span>
+              <span class="text-[#0A0A0A]/75 text-[11px] tracking-widest uppercase font-bold">Threads</span>
+              <span class="text-[#0A0A0A]/65 text-[11px]">{SOCIAL_STATS.threads}K →</span>
             </a>
           </div>
         </div>
@@ -179,10 +162,10 @@ import { SOCIAL_STATS } from '../data/social-stats';
 
       <!-- CTA -->
       <div class="border-t border-[#0A0A0A]/8 pt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <p class="text-[#0A0A0A]/30 text-sm max-w-[400px] leading-relaxed">The system is built. The next step is yours.</p>
-        <div class="flex flex-col sm:flex-row gap-4 shrink-0">
-          <a href="/shop" class="blue-btn inline-flex items-center justify-center font-bold border-2 border-[var(--blue)] text-[var(--blue)] bg-transparent px-10 py-4 text-sm tracking-widest uppercase transition-all duration-200 hover:bg-[var(--blue)] hover:text-white whitespace-nowrap">Get the Blueprints →</a>
-          <a href="/first-training" class="inline-flex items-center justify-center font-bold border border-[#0A0A0A]/15 text-[#0A0A0A]/40 bg-transparent px-10 py-4 text-sm tracking-widest uppercase transition-all duration-200 hover:border-[#0A0A0A]/30 hover:text-[#0A0A0A]/60 whitespace-nowrap">Start Free →</a>
+        <p class="text-[#0A0A0A]/80 text-lg max-w-[420px] leading-normal">If you want to try it today, start with the free session plan.</p>
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <a href="/first-training" class="tr-btn tr-btn--lg px-4! sm:px-9!">Get the free session plan</a>
+          <a href="/shop" class="tr-btn tr-btn--lg tr-btn--secondary px-4! sm:px-9!">See the Blueprints</a>
         </div>
       </div>
 

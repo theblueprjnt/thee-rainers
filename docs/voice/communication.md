@@ -16,9 +16,9 @@ Name the trap before you name the product. The reader has to think *yes that is 
 
 Movement words. "Stance breaks." "Weight drops." "Chain disconnects." Avoid abstract management words. "Optimise," "leverage," "calibrate" all fail this test.
 
-### 3. Short, declarative, period-ended
+### 3. Full, natural sentences
 
-Most sentences under twelve words. Period at the end. The rhythm builds momentum and survives translation.
+Write full, natural sentences that you could say to someone in the gym. Use a short sentence where it helps, not everywhere. A page of short sentences with a period after each one sounds like AI. (Changed by Rainers on 31 December 2026.)
 
 ### 4. Faith woven, never preached
 
@@ -26,7 +26,7 @@ Most sentences under twelve words. Period at the end. The rhythm builds momentum
 
 ### 5. Dead simple English
 
-A real share of the tribe reads through a translation app. Clever phrasing dies in translation. Concrete words and short sentences survive. When in doubt, say it the simplest way.
+A real share of the tribe reads through a translation app. Clever phrasing dies in translation. Concrete words and clear sentences survive. When in doubt, say it the simplest way.
 
 ### 6. Earn before you ask
 
@@ -43,7 +43,7 @@ If I write "this works," there is a specific reason it works directly under it. 
 - Exclamation marks !
 - Rhetorical questions as section headers
 - "Not X, it is Y" standalone constructions
-- "Masterclass," "calibration," "real X"
+- "Calibration," "real X"
 - Numeric buyer counts ("114 fighters bought this")
 - Hype, hyperbole, urgency theatre
 

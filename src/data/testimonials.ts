@@ -1,101 +1,92 @@
 // src/data/testimonials.ts
-// Single source of truth for social proof. Mirrors social-stats.ts.
+// People who trained with Rainers, in their own words. One source for every page.
 //
-// HARD RULE: every entry is REAL and CONSENTED. Do not invent. Do not include
-// anyone who has not explicitly agreed to public display. A withdrawn consent
-// is a hard remove — never "subtle". This file is reviewed before every push.
+// HARD RULES
+// - Real people, real words, and their own yes to being shown.
+// - `hidden: true` keeps a person off every page. Change it to false only when
+//   that person has said yes in writing.
+// - Do not reword a quote. Every line below was checked against the captions of
+//   the person's own YouTube video on 31 December 2026.
+// - `about` says how the person trained, so nobody reads a coaching result as a
+//   result of a $19 plan.
 //
-// ORDERING NOTE: The array order encodes ICP relevance — the visitor sees the
-// featured spotlight first, then the row in array order. Most-similar-to-ICP
-// first. The visitor's eye moves down the page; we put the strongest match
-// where the eye lands.
-//
-// WHY THESE FIELDS:
-// - `setting` (remote | in_person) maps a testimonial to the right product.
-//   Remote = "I trained alone from the blueprint" -> sells the Blueprints.
-//   In-person = "I trained live with Rainers" -> sells the Workshop / coaching.
-// - `persona` is the self-identification hook. A 50yo visitor converts when he
-//   sees a 50yo win; a woman converts when she sees a woman; a busy professional
-//   converts when he sees another busy professional. Match proof to viewer.
-// - `youtubeId` from unlisted Shorts. Vertical (9:16) — the component frames
-//   them vertically, no letterboxing. Leave empty for text-only testimonials.
+// The order here is the order on the page.
 
 export interface Testimonial {
   id: string;
   name: string;
-  persona: string;          // self-ID hook: who this viewer recognizes themselves in
-  setting: "remote" | "in_person";
-  youtubeId?: string;       // unlisted Short ID (optional — empty = text-only card)
-  quote: string;            // their words — REPLACE placeholders with real lines
-  featured?: boolean;       // at most ONE featured per rendered section
+  about: string;
+  setting: "remote" | "in_person" | "course";
+  youtubeId: string;        // unlisted video on Rainers' own channel
+  image: string;            // still shown before anyone presses play
+  imageFocus: string;       // object-position of the still
+  quote: string;
+  hidden?: boolean;
 }
 
 export const testimonials: Testimonial[] = [
-  // ─── 1. GIANCARLO — entrepreneur, 6 months online coaching ──────────────
-  // Closest to ICP: paying online client who went the distance. Featured.
   {
     id: "giancarlo-remote",
     name: "Giancarlo",
-    persona: "Entrepreneur · 6 months in the system",
+    about: "Entrepreneur, 1-1 online coaching",
     setting: "remote",
     youtubeId: "VCj0Dgfoako",
-    // Pulled from his existing on-site testimonial. Real line, his words.
-    quote:
-      "My footwork makes sense. I can see openings instead of just swinging.",
-    featured: true,
+    image: "/images/client-giancarlo.jpg",
+    imageFocus: "50% 40%",
+    // 1:24 in the video. He says "a very busy life, wants to get into boxing
+    // properly". The word "and" was added so it reads well.
+    quote: "I would recommend this program to anybody that has a very busy life and wants to get into boxing properly.",
   },
-
-  // ─── 2. KEVIN — civil engineer, trains at home ──────────────────────────
-  // Working professional, trained remote. Strong ICP signal: same demographic
-  // as your highest-intent buyers (busy professionals with structured minds).
   {
-    id: "kevin-remote",
-    name: "Kevin",
-    persona: "Civil engineer · Trains at home",
+    // An older note in this file said that Jacob declined to be shown.
+    // Rainers confirmed on 2026-12-31 that Jacob gave his written yes, so he is shown.
+    id: "jacob-remote",
+    name: "Jacob",
+    about: "1-1 online coaching and sparring",
     setting: "remote",
-    youtubeId: "_W5iFlCIKow",
-    // No quote — video carries the proof. Card renders as video + name + persona.
-    quote: "",
+    youtubeId: "CH6Iw2djxqE",
+    image: "/images/course-jacob-thumb.jpg",
+    imageFocus: "52% 50%",
+    quote: "I would go to group sessions where I wasn't progressing as fast as I wanted to. Since I've started on the program, my growth has been rapid as an athlete and more specifically as a boxer.",
   },
-
-  // ─── 3. ELIZABETH — digital marketer, in person ─────────────────────────
-  // ICP-adjacent: woman, working professional, in-person. Persona is "moving
-  // away" per Rainers, but real, female, and a working professional — useful
-  // diversity in the lineup.
-  {
-    id: "elizabeth-inperson",
-    name: "Elizabeth",
-    persona: "Digital marketer · Trained in person",
-    setting: "in_person",
-    youtubeId: "KOWohmgNMNI",
-    quote: "I know what to do and where to focus, instead of doing junk volume.",
-  },
-
-  // ─── 4. RICHARDS — startup founder, remote + sparring ────────────────────
-  // Per Rainers's correction: he is REMOTE + sparring, not pure in-person.
-  // The footage shows him sparring 3 months in.
   {
     id: "richards-remote",
     name: "Richards",
-    persona: "Startup founder · 3 months in the system",
+    about: "Startup founder, 1-1 online coaching and sparring",
     setting: "remote",
     youtubeId: "LY8MNzbhg2o",
-    quote: "Every session felt different. A good mix of techniques, high intensity stuff, and drills that actually made me better. Even while traveling, the remote program kept me on track.",
+    image: "/images/course-richard-thumb.jpg",
+    imageFocus: "50% 62%",
+    quote: "One-on-one coaching honestly is one of the best things you can choose.",
   },
-
-  // ─── Removed entries ─────────────────────────────────────────────────────
-  // Jacob (CH6Iw2djxqE):   declined consent to public sharing. Hard remove.
-  // Kristaps (4TllJueBQKo): dropped per Rainers's updated ICP lineup.
-  // 50+ student (_W5iFlCIKow): dropped per Rainers's updated ICP lineup.
+  {
+    id: "elizabeth-inperson",
+    name: "Elizabeth",
+    about: "Digital marketer, trained with me in person",
+    setting: "in_person",
+    youtubeId: "KOWohmgNMNI",
+    image: "/images/course-elizabeth-thumb.jpg",
+    imageFocus: "58% 50%",
+    quote: "Before I started training, I was definitely lacking in direction and self-confidence. After the first couple of sessions, I already started feeling more confident.",
+  },
+  {
+    id: "kristaps-remote",
+    name: "Kristaps",
+    about: "Trained with me online",
+    setting: "remote",
+    youtubeId: "4TllJueBQKo",
+    image: "/images/client-kristaps.jpg",
+    imageFocus: "50% 50%",
+    quote: "Before I started, I wasn't as confident as I am today.",
+  },
+  {
+    id: "kevin-remote",
+    name: "Kevin",
+    about: "Civil engineer, bought my course",
+    setting: "course",
+    youtubeId: "_W5iFlCIKow",
+    image: "/images/client-kevin.jpg",
+    imageFocus: "50% 30%",
+    quote: "I've already gotten a lot of value out of it. I'm going back to it for a second time because I know there's so much more that I didn't get the first time.",
+  },
 ];
-
-// Verifiable usage proof. Keep TRUE. Update as it grows.
-export const proofStats = {
-  fightersTraining: "120+", // fighters training the system (per /footwork-foundation)
-};
-
-// Helpers the component uses to match proof to context.
-export const remoteTestimonials = () =>
-  testimonials.filter((t) => t.setting === "remote");
-export const inPersonTestimonials = () =>
-  testimonials.filter((t) => t.setting === "in_person");

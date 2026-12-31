@@ -1,82 +1,54 @@
 ---
 import Layout from '../layouts/Base.astro';
+import WhyICoach from '../components/blocks/WhyICoach.astro';
 import Testimonials from '../components/site/Testimonials.astro';
 import OfferStack from '../components/blocks/OfferStack.astro';
-import ProofSection from '../components/blocks/ProofSection.astro';
-import Objections from '../components/blocks/Objections.astro';
-import FootworkVisualizer from '../components/blocks/FootworkVisualizer.astro';
-import CoachingPrograms from '../components/blocks/CoachingPrograms.astro';
-import WhyICoach from '../components/blocks/WhyICoach.astro';
-import BlueprintCallout from '../components/blocks/BlueprintCallout.astro';
-import FollowTheWork from '../components/blocks/FollowTheWork.astro';
-import HomeContact from '../components/blocks/HomeContact.astro';
+import HomeFinalCta from '../components/blocks/HomeFinalCta.astro';
 ---
 <Layout
-  title="Thee Rainers · Boxing built on structure."
-  description="Boxing built on structure, full defense, and safer progress. The foundation most gyms skip. Free first session plan, live workshops, and coaching."
+  title="Thee Rainers · Boxing built on structure"
+  description="I'm Rainers and I teach boxing step by step. Start with a free 30-minute session plan you can do at home, or train with me 1-1 online."
   hidePromoBar
+  hideFooterHelp
   navDark>
 
-  <!-- ── HERO — 50/50 split, video right, matches the Myron/Astra reference scale ── -->
-  <section class="relative bg-[#0A0A0A] overflow-hidden" data-ask-rainers-hide>
-    <div class="grid grid-cols-1 md:grid-cols-2 md:min-h-[100svh]">
+  <!-- ── HERO: text first on every screen, the film under it on phones ───── -->
+  <section class="bg-[#0A0A0A] text-white overflow-hidden" data-ask-rainers-hide>
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[min(100svh,860px)]">
 
-      <!-- Copy -->
-      <div id="hero-options" class="relative z-10 order-2 md:order-1 flex flex-col justify-center px-6 md:px-12 lg:px-16 py-14 md:justify-start md:pt-28 md:pb-10 scroll-mt-20">
-        <div class="md:max-w-[560px]">
-          <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">
-            Thee Rainers · Structured Boxing
+      <div class="flex flex-col justify-center px-6 md:px-12 lg:px-16 pt-26 lg:pt-28 pb-4 lg:pb-14">
+        <div class="max-w-[540px]">
+          <p class="text-white/80 text-xs md:text-sm tracking-widest uppercase font-bold mb-3 lg:mb-5">
+            Your first choice for boxing
           </p>
-          <h1 class="font-black uppercase tracking-tighter text-white mb-8"
-            style="font-size: clamp(3.25rem, 7.5vw, 6.75rem); line-height: 0.9;">
-            Your<br/><span class="text-[var(--terra)]">first choice</span><br/>for boxing.
+          <h1 class="font-black uppercase tracking-tighter mb-4 lg:mb-7"
+            style="font-size: clamp(3.15rem, 6.9vw, 6.25rem); line-height: 0.9;">
+            Boxing<br/>built on<br/>structure
           </h1>
-          <p class="text-white/60 text-base md:text-lg leading-relaxed mb-12 max-w-[440px]">
-            Full offense. Full defense. Minimum unnecessary damage.
+          <p class="text-lg md:text-xl leading-normal text-white/95 mb-5 lg:mb-8">
+            I'm Rainers. I teach boxing step by step, so you always know what to train next and you learn without taking punches you don't need.
           </p>
-          <div class="flex flex-col sm:flex-row flex-wrap gap-3">
-            <a href="/first-training" class="tr-btn md:px-10! md:py-5! md:text-sm!">
-              Free Training
-            </a>
-            <a href="/shop" class="tr-btn tr-btn--ghost md:px-10! md:py-5! md:text-sm!">
-              Shop
-            </a>
-            <a href="/masterclass" class="tr-btn tr-btn--ghost md:px-10! md:py-5! md:text-sm!">
-              Masterclass
-            </a>
-            <a href="/coaching" class="tr-btn tr-btn--ghost md:px-10! md:py-5! md:text-sm!">
-              1-1 Coaching
-            </a>
-          </div>
+          <a href="/first-training" class="tr-btn tr-btn--lg w-full md:w-auto">Get the free session plan</a>
+          <p class="mt-3 text-sm leading-normal text-white/75">
+            It's a 30-minute session you can do at home, and I send it to your email.
+          </p>
+          <a href="/coaching" class="mt-1 inline-flex items-center min-h-11 font-bold underline underline-offset-4 hover:opacity-80 transition-opacity">Or train with me 1-1</a>
         </div>
       </div>
 
-      <!-- Film -->
-      <div class="relative order-1 md:order-2 h-[74vh] md:h-auto">
+      <div class="relative h-96 md:h-[60vh] lg:h-auto">
         <video id="hero-video"
           class="absolute inset-0 w-full h-full object-cover object-top"
-          autoplay muted loop playsinline preload="auto"
+          autoplay muted loop playsinline preload="metadata" poster="/images/hero-film.webp"
           aria-label="Rainers training footwork and bag work">
           <source src="/api/video?file=hero.mp4" type="video/mp4" />
         </video>
-        <!-- Mobile only: the film fills the first screen, so this jumps straight to the four options below it. -->
-        <div class="md:hidden absolute inset-x-0 bottom-16 flex justify-center pointer-events-none">
-          <a href="#hero-options" aria-label="See the options"
-            class="pointer-events-auto w-12 h-12 rounded-full border border-white/40 bg-black/50 text-white flex items-center justify-center">
-            <svg class="w-5 h-5 mt-1 motion-safe:animate-bounce" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
-              <path d="M5 8l5 5 5-5" />
-            </svg>
-          </a>
-        </div>
-        <p class="absolute bottom-6 left-6 text-white/70 text-[11px] md:text-sm tracking-widest uppercase font-bold">
-          Rainers, in the work.
-        </p>
         <button id="hero-video-toggle" type="button" aria-label="Pause the film"
-          class="absolute bottom-6 right-6 w-9 h-9 md:w-12 md:h-12 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors duration-200">
-          <svg id="hero-video-icon-pause" class="w-3.5 h-3.5 md:w-5 md:h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          class="absolute bottom-4 right-4 w-11 h-11 md:w-12 md:h-12 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors duration-200">
+          <svg id="hero-video-icon-pause" class="w-4 h-4 md:w-5 md:h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path d="M6 4h3v12H6zM11 4h3v12h-3z" />
           </svg>
-          <svg id="hero-video-icon-play" class="w-3.5 h-3.5 md:w-5 md:h-5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg id="hero-video-icon-play" class="w-4 h-4 md:w-5 md:h-5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path d="M6 4l10 6-10 6z" />
           </svg>
         </button>
@@ -85,37 +57,15 @@ import HomeContact from '../components/blocks/HomeContact.astro';
     </div>
   </section>
 
-  <!-- ── WHY I COACH THIS WAY (full-bleed blue, ported from Astra reference) ── -->
   <WhyICoach />
 
-  <!-- ── FOOTWORK VISUALIZER (interactive, ported from Astra reference) ── -->
-  <FootworkVisualizer />
-
-  <!-- ── BLUEPRINT CALLOUT ($19 Footwork Blueprint, single-product card) ── -->
-  <BlueprintCallout />
-
-  <!-- ── OFFER STACK (blueprints, bundle, workshop, masterclass) ────────── -->
-  <OfferStack />
-
-  <!-- ── COACHING (12-Week / 12-Month, apply on /coaching) ────────────── -->
-  <CoachingPrograms />
-
-  <!-- ── GRADE COACHING PROOF (null on empty) ─────────────────────────── -->
-  <ProofSection />
-
-  <!-- ── PROOF ─────────────────────────────────────────────────────────── -->
   <div id="proof" class="scroll-mt-20">
-    <Testimonials heading="What fighters say." kicker="Field Report" background="white" />
+    <Testimonials heading="What clients say" background="warm" />
   </div>
 
-  <!-- ── BEFORE YOU START (old way vs our way) ────────────────────────── -->
-  <Objections />
+  <OfferStack />
 
-  <!-- ── FOLLOW THE WORK (social, ported from Astra reference) ──────────── -->
-  <FollowTheWork />
-
-  <!-- ── CONTACT (final CTA headline merged with a real contact form) ───── -->
-  <HomeContact />
+  <HomeFinalCta />
 
 </Layout>
 

@@ -15,7 +15,7 @@ const productSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Book",
   "name": "The Footwork Blueprint",
-  "description": "Win Fights with Footwork. A practical playbook to move with balance, control, and intent. 56 rounds of drills, Foundations Footwork video, 30-Day Base Training Structure.",
+  "description": "56 rounds of footwork drills for orthodox and southpaw, a video that shows you how to do them and a 30-day training structure.",
   "url": "https://theerainers.com/foundation",
   "image": "https://theerainers.com/images/3d_thefootworkblueprint_cover.jpg",
   "inLanguage": ["en"],
@@ -32,7 +32,7 @@ const productSchema = JSON.stringify({
 ---
 <Layout
   title={isFootworkFree ? "The Footwork Blueprint · Free Download | Thee Rainers" : "The Footwork Blueprint | Thee Rainers"}
-  description={isFootworkFree ? "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw. Free download." : "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw."}
+  description={isFootworkFree ? "The Footwork Blueprint. 56 rounds of drills, full video breakdown, 30-Day base training structure. Orthodox and Southpaw. Free download." : "56 rounds of footwork drills for orthodox and southpaw, a video that shows you how to do them and a 30-day training structure."}
   hidePromoBar>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={productSchema} />
@@ -55,16 +55,15 @@ const productSchema = JSON.stringify({
       <div class="order-2 md:order-1">
         <h1 class="font-black text-[#0B0B0C] uppercase tracking-tighter leading-[0.9] mb-5"
           style="font-size: clamp(2.25rem, 4.5vw, 4rem);">
-          The Footwork<br/>Blueprint.
+          The Footwork<br/>Blueprint
         </h1>
         <div class="inline-flex items-center gap-2 border border-[var(--terra)]/30 bg-[var(--terra)]/10 text-[var(--terra)] text-xs font-bold tracking-wide px-4 py-2 mb-6">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           120+ sales
         </div>
-        <p class="text-[#0B0B0C]/60 text-base md:text-lg leading-relaxed mb-2 max-w-[520px]">
-          Win fights with footwork, and take fewer hits doing it. A practical playbook to move with balance, control, and intent. Every step has a job.
+        <p class="text-[#0B0B0C]/75 text-base md:text-lg leading-relaxed mb-8 max-w-[520px]">
+          Good footwork keeps you balanced and gets you out of the way of punches. You get 56 rounds of drills, a video that shows you how to do them and a 30-day structure, so you know what to do in every session.
         </p>
-        <p class="text-[#0B0B0C]/35 text-sm mb-8 max-w-[520px]">For people who want to move with purpose.<br/>Rainers</p>
 
         {isFootworkFree ? (
           <!-- Free: email capture form -->
@@ -103,7 +102,7 @@ const productSchema = JSON.stringify({
               class="inline-flex items-center justify-center rounded-none whitespace-nowrap bg-[var(--red)] text-white font-bold px-8 py-4 text-sm tracking-widest uppercase transition-opacity duration-150 hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red)] focus-visible:ring-offset-2">
               I want this · {priceDollars}
             </button>
-            <p class="text-[11px] text-[#0B0B0C]/35">One-time purchase. Instant PDF download. <a href="/legal/refund-policy" class="underline hover:text-[#0B0B0C]/60 transition-colors">Refund Policy</a>.</p>
+            <p class="text-xs text-[#0B0B0C]/65">You pay once and get the download right away. <a href="/legal/refund-policy" class="underline hover:text-[#0B0B0C] transition-colors">Refund Policy</a></p>
           </div>
         )}
 
@@ -119,7 +118,7 @@ const productSchema = JSON.stringify({
           </div>
           <div class="flex justify-between items-baseline py-3 border-b border-[#0B0B0C]/10">
             <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold">Format</span>
-            <span class="text-[#0B0B0C] text-sm font-bold">21-page playbook, zero filler</span>
+            <span class="text-[#0B0B0C] text-sm font-bold">21-page playbook</span>
           </div>
           <div class="flex justify-between items-baseline py-3">
             <span class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold">Delivery</span>
@@ -129,13 +128,13 @@ const productSchema = JSON.stringify({
 
         <!-- Cross-sell: Shadowboxing Blueprint + Bundle -->
         <div class="max-w-[520px] mt-8 pt-8 border-t border-[#0B0B0C]/10">
-          <p class="text-[#0B0B0C]/40 text-[11px] tracking-widest uppercase font-bold mb-4">Want more?</p>
+          <p class="text-[#0B0B0C]/75 text-base mb-4">You can also start with shadowboxing or get both.</p>
           <div class="flex flex-col sm:flex-row gap-3">
             <a href="/shadowboxing"
               class="flex-1 inline-flex items-center justify-center text-center border border-[#0B0B0C]/20 text-[#0B0B0C] font-bold px-5 py-4 text-sm tracking-wide uppercase transition-colors duration-150 hover:border-[#0B0B0C]/40">
               Shadowboxing Blueprint · $19
             </a>
-            <a href="/shop"
+            <a href="/bundle"
               class="flex-1 inline-flex items-center justify-center text-center border border-[var(--terra)] text-[var(--terra)] font-bold px-5 py-4 text-sm tracking-wide uppercase transition-colors duration-150 hover:bg-[var(--terra)] hover:text-white">
               Get Both · $30
             </a>
@@ -170,150 +169,131 @@ const productSchema = JSON.stringify({
 
       <!-- What's in it? -->
       <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
           What's in it?
         </h2>
-
-        <ul class="space-y-4">
+        <ul class="space-y-5">
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
-              <span class="text-[#0B0B0C] font-bold">Foundations Footwork Video <span class="text-[var(--terra)]">(NEW)</span></span>: a clear breakdown of how to step and punch without breaking your stance, how weight transfer affects power and recovery, and how elite fighters stay balanced while moving, striking, and resetting. This is the logic behind the drills, so you know why you're doing them.
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">Foundations footwork video <span class="text-[var(--terra)] text-xs">NEW</span></span>
+              I show you how to step and punch without breaking your stance, how your weight moves behind a punch and how top fighters stay balanced while they move. After that you know why you're doing each drill.
             </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
-              <span class="text-[#0B0B0C] font-bold">56 rounds of drills</span> built to create elite movement, Orthodox and Southpaw.
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">56 rounds of drills</span>
+              Every drill is explained round by round for orthodox and southpaw, so you always know what to do next.
             </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
-              <span class="text-[#0B0B0C] font-bold">Built for every combat sport</span>: used by boxers, kickboxers, MMA strikers, and their coaches.
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">30-day base training structure <span class="text-[var(--terra)] text-xs">NEW</span></span>
+              It shows you how to fit the drills into your own training, so you don't have to guess.
             </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
-              <span class="text-[#0B0B0C] font-bold">Round-by-round breakdown</span>: every drill laid out clearly, so you always know exactly what to do next.
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">It works for every combat sport</span>
+              You can use it for boxing, kickboxing and MMA.
             </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
-              <span class="text-[#0B0B0C] font-bold">30-Day Base Training Structure <span class="text-[var(--terra)]">(NEW)</span></span>: a simple way to apply the drills correctly instead of guessing, so you know how to run the Blueprint inside your own training.
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">Private community chat</span>
+              You can talk with other people who train with the Blueprint and get tips.
             </p>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">
-              <span class="text-[#0B0B0C] font-bold">Private community chat</span>: early access, connect with other fighters, get tips.
-            </p>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Who this is for -->
-      <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
-          Who this is for.
-        </h2>
-        <ul class="space-y-3">
-          <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">Boxers and combat athletes who want better balance, angles, and movement.</p>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">Fighters who feel stiff, flat-footed, or inconsistent when moving.</p>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">Coaches who want a simple footwork structure they can reuse.</p>
           </li>
         </ul>
       </div>
 
       <!-- How it helps -->
       <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
-          Here's how it helps you become a better boxer.
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
+          How it helps you become a better boxer
         </h2>
-        <ul class="space-y-3">
+        <ul class="space-y-5">
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Balance</span>: keep your footing while moving and throwing punches, stance and mechanics first.</p>
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">Balance</span>
+              You keep your footing while you move and throw punches.
+            </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Power</span>: transfer force from your feet instead of just your arms.</p>
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">Power</span>
+              You learn to use your feet to put more power into your punches.
+            </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Ring control</span>: hold the center instead of getting pushed around it.</p>
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">Ring control</span>
+              You hold the center instead of getting pushed around.
+            </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Pressure</span>: apply it and escape it easier, both directions.</p>
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">Pressure</span>
+              It gets easier to put pressure on someone and to get out when they pressure you.
+            </p>
           </li>
           <li class="flex gap-3">
-            <span class="text-[var(--terra)] font-bold shrink-0">-</span>
-            <p class="text-[#0B0B0C]/70 text-sm leading-relaxed"><span class="text-[#0B0B0C] font-bold">Bonus</span>: learn how to choose the right drills for your progress without wasting time.</p>
+            <span class="text-[var(--terra)] font-bold shrink-0" aria-hidden="true">-</span>
+            <p class="text-[#0B0B0C]/75 text-base leading-relaxed">
+              <span class="block text-[#0B0B0C] font-bold">The right drills</span>
+              You learn how to pick the drills that fit where you are now, so you don't waste time.
+            </p>
           </li>
         </ul>
       </div>
 
-      <!-- How can I make sure it has value? -->
+      <!-- Value -->
       <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
-          How can I make sure it has value?
+        <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-4">How can I make sure it has value?</p>
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
+          Buy once, train forever
         </h2>
-        <p class="text-[#0B0B0C] font-bold text-sm mb-4">Buy once. Train forever.</p>
-        <ul class="space-y-3">
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Open the Blueprint even five years from now, pick drills, and train.</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Save time by learning the way top fighters train.</li>
-        </ul>
+        <p class="text-[#0B0B0C]/75 text-base leading-relaxed">You can open the Blueprint even five years from now, pick drills and train. You save time by learning the way top fighters train.</p>
       </div>
 
-      <!-- Why me? -->
+      <!-- Who made it -->
       <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
-          Why me?
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
+          I'm Rainers
         </h2>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed mb-3">It's not about me.</p>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed mb-3">I gathered top fighters' and coaches' knowledge in one place to give you the skills needed to win.</p>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed">These drills are tested and proven.</p>
+        <p class="text-[#0B0B0C]/75 text-base leading-relaxed">I'm a boxer and a coach. I took what top fighters and coaches do with their feet, tested it in my own training and put it in one place for you.</p>
       </div>
 
-      <!-- Who gets the most out of it? -->
+      <!-- No time -->
       <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
-          Who gets the most out of it?
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
+          If your training week is already full
         </h2>
-        <p class="text-[#0B0B0C]/70 text-sm leading-relaxed">People who have wasted time watching scattered YouTube tutorials and want effective training that lasts.</p>
-      </div>
-
-      <!-- Hesitation? -->
-      <div class="mb-14">
-        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-6">
-          Hesitation?
-        </h2>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed mb-5">If you think you don't have space for footwork drills in your current training plan: reduce other workouts by 20 percent and do footwork in the remaining time. You will feel the improvement in your movement, attacks, and defense.</p>
+        <p class="text-[#0B0B0C]/75 text-base leading-relaxed mb-5">Take 20% off your other workouts and do footwork in that time. You'll feel the difference in how you move, attack and defend.</p>
         <a href="https://www.loom.com/share/5dcc29c1138645858c2a100cb2fd1350?sid=875dcfa4-96c0-411d-8548-0655d993cfb4"
           target="_blank" rel="noopener"
-          class="text-[var(--terra)] text-[11px] font-bold tracking-widest uppercase hover:opacity-80 transition-opacity inline-flex items-center gap-2">
-          Watch: Preview on Loom <span aria-hidden="true">→</span>
+          class="text-[var(--terra)] text-xs font-bold tracking-widest uppercase hover:opacity-80 transition-opacity inline-flex items-center gap-2 min-h-11">
+          Watch a preview <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <!-- Bonuses -->
+      <!-- What else -->
       <div class="border-t border-[#0B0B0C]/10 pt-10">
-        <p class="text-[var(--terra)] text-[11px] tracking-widest uppercase font-bold mb-5">Bonuses</p>
-        <ul class="space-y-3">
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Loom video breakdown: 4 bases explained</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Perfect for solo training, gym warmups, and skill gaps</li>
-          <li class="text-[#0B0B0C]/70 text-sm leading-relaxed">Lifetime access, plus future minor updates</li>
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.95] mb-6">
+          What else you get
+        </h2>
+        <ul class="space-y-3 text-[#0B0B0C]/75 text-base leading-relaxed">
+          <li>A video where I explain the 4 bases of footwork</li>
+          <li>You can use it on your own or as a warm-up in the gym</li>
+          <li>Lifetime access and future minor updates</li>
         </ul>
       </div>
 
@@ -322,22 +302,42 @@ const productSchema = JSON.stringify({
 
   <!-- TESTIMONIALS -->
   <div class="border-t border-[#0A0A0A]/8">
-    <Testimonials heading="What fighters say." kicker="Field Report" />
+    <Testimonials
+      heading="What clients say"
+      ids={["kevin-remote", "giancarlo-remote", "richards-remote", "elizabeth-inperson", "kristaps-remote", "jacob-remote"]}
+      quotes={{
+        "giancarlo-remote": "He's a really good teacher.",
+        "richards-remote": "There was a good mix of techniques, high intensity stuff and drills that actually made me better.",
+      }} />
   </div>
+
+  <!-- FINAL CTA -->
+  {!isFootworkFree && (
+    <section class="bg-[var(--warm)] px-6 md:px-12 lg:px-20 py-14 md:py-20 border-t border-[#0B0B0C]/8">
+      <div class="max-w-[680px] mx-auto text-center">
+        <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-3xl md:text-5xl leading-[0.9] mb-8">
+          Get the Footwork Blueprint
+        </h2>
+        <button type="button" data-checkout="footwork" class="tr-btn">
+          Get the Blueprint · {priceDollars} →
+        </button>
+        <p class="text-xs text-[#0B0B0C]/65 mt-4">You pay once and get the download right away. <a href="/legal/refund-policy" class="underline hover:text-[#0B0B0C]">Refund Policy</a></p>
+      </div>
+    </section>
+  )}
 
   <!-- UPSELL: Defense Workshop -->
   <section class="bg-white px-6 md:px-12 lg:px-20 py-14 md:py-20 border-t border-[#0B0B0C]/8">
     <div class="max-w-[1100px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div class="max-w-[640px]">
-        <p class="text-[#0B0B0C]/50 text-[10px] tracking-widest uppercase mb-3">When the base holds · Next step</p>
         <h2 class="font-black text-[#0B0B0C] uppercase tracking-tighter text-2xl md:text-3xl leading-[0.9] mb-4">
-          The Defense Workshop.
+          The Defense Workshop
         </h2>
-        <p class="text-[#0B0B0C]/55 text-sm leading-relaxed">A live session on the five layers of defense in boxing. Replay included.</p>
+        <p class="text-[#0B0B0C]/75 text-base leading-relaxed">When your footwork is there, you can work on your defense next. This is the recording of my live session on the five layers of defense in boxing.</p>
       </div>
-      <a href="/defense-workshop#tickets"
+      <a href="/workshop-replay"
         class="tr-btn shrink-0">
-        Reserve Seat · $49
+        Get the replay · $49
       </a>
     </div>
   </section>

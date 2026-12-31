@@ -97,9 +97,9 @@ export async function POST({ request }: APIContext): Promise<Response> {
   }
 
   // ── validate ─────────────────────────────────────────────────────────
-  if (!full_name || !email || !phone || !reason || !message) {
+  if (!full_name || !email || !reason || !message) {
     return isJson
-      ? jsonResponse({ success: false, error: 'All fields are required.' }, 400, headers)
+      ? jsonResponse({ success: false, error: 'Please fill in your name, your email, the subject and your message.' }, 400, headers)
       : redirectResponse('/contact?error=missing_fields');
   }
 
@@ -109,7 +109,8 @@ export async function POST({ request }: APIContext): Promise<Response> {
       : redirectResponse('/contact?error=invalid_email');
   }
 
-  if (phoneDigits(phone) < 7) {
+  // The phone number is optional, so it is only checked when there is one.
+  if (phone && phoneDigits(phone) < 7) {
     return isJson
       ? jsonResponse({ success: false, error: 'A valid phone number is required.' }, 400, headers)
       : redirectResponse('/contact?error=invalid_phone');
@@ -127,7 +128,7 @@ export async function POST({ request }: APIContext): Promise<Response> {
       const safeReason  = escapeHtml(reason);
       const safeName    = escapeHtml(full_name);
       const safeEmail   = escapeHtml(email);
-      const safePhone   = escapeHtml(phone);
+      const safePhone   = escapeHtml(phone || 'Not given');
       const safeMessage = escapeHtml(message).replace(/\n/g, '<br/>');
       const html =
         `<div style="font-family:monospace;max-width:600px;margin:0 auto;padding:32px 24px;color:#0A0A0A;">` +

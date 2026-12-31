@@ -10,40 +10,40 @@ const scheduled = LIVE_WORKSHOP_SCHEDULED;
 const dateLabel = scheduled ? LIVE_WORKSHOP_DATE_LABEL : 'Next date coming soon';
 const formSource = scheduled ? 'live-workshop-free' : 'workshop-waitlist';
 const successText = scheduled
-  ? "You're in. Check your inbox for the join link."
-  : "You're on the list. You'll get the date and your join link first.";
+  ? "Your seat is saved and the link is in your email."
+  : "Your seat is saved. You'll get the date and the link by email first.";
 ---
 <Layout
   title="Live Workshop | Thee Rainers"
-  description="A free live workshop on footwork, defense, and composure. Remove stiffness in boxing. 90 minutes on Google Meet, live Q&A included.">
+  description="A free 90-minute live workshop on Google Meet. We work on your footwork, your defense and how to stay loose, and you can ask me questions live.">
 
   <!-- HERO: copy left, session-details card right (stacks on mobile) -->
   <section class="bg-[#0A0A0A] px-6 md:px-16 lg:px-24 pt-28 md:pt-36 pb-16 md:pb-24">
     <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-12 lg:gap-16 items-center">
       <div>
-        <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">
-          Free Live Workshop · {LIVE_WORKSHOP_DURATION_MINUTES} Minutes
+        <p class="text-[var(--blue-on-dark)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">
+          Free live workshop · {LIVE_WORKSHOP_DURATION_MINUTES} minutes
         </p>
         <h1 class="font-black text-white uppercase tracking-tighter leading-[0.85] mb-8"
           style="font-size: clamp(3rem, 7vw, 5.75rem);">
-          Remove stiffness<br/>in boxing.
+          Remove stiffness<br/>in boxing
         </h1>
         <p class="text-white/80 text-lg md:text-xl leading-relaxed max-w-[540px]">
-          A free {LIVE_WORKSHOP_DURATION_MINUTES}-minute live session on footwork, defense, and composure. Live Q&amp;A included. {scheduled
-            ? 'Save your seat and the join link lands in your inbox.'
-            : 'Save your seat now. When the next date is set, you hear first, with your join link.'}
+          We work on your footwork, your defense and how to stay loose, and you can ask me questions live. {scheduled
+            ? 'Save your seat and you get the link by email.'
+            : "The next date isn't set yet, so leave your email and you'll get the date and the link first."}
         </p>
       </div>
 
       <div class="border border-white/15 bg-white/[0.04] p-7 md:p-9">
-        <p class="text-[var(--terra)] text-xs tracking-widest uppercase font-bold mb-4">The Session</p>
+        <p class="text-[var(--blue-on-dark)] text-xs tracking-widest uppercase font-bold mb-4">The session</p>
         <p class="font-black text-white uppercase tracking-tight text-xl md:text-[1.35rem] leading-snug mb-2" id="workshop-date-label">{dateLabel}</p>
         <p class="text-white/65 text-sm leading-relaxed mb-6" id="workshop-local-time"></p>
 
         <dl class="divide-y divide-white/10 border-y border-white/10 mb-8 text-base">
           <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Length</dt><dd class="text-white font-bold">{LIVE_WORKSHOP_DURATION_MINUTES} minutes</dd></div>
           <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Where</dt><dd class="text-white font-bold">Live on Google Meet</dd></div>
-          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Q&amp;A</dt><dd class="text-white font-bold">Live, included</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Questions</dt><dd class="text-white font-bold">You can ask me live</dd></div>
           <div class="flex justify-between gap-4 py-3"><dt class="text-white/60">Price</dt><dd class="text-white font-bold">Free</dd></div>
         </dl>
 
@@ -54,11 +54,11 @@ const successText = scheduled
             class="w-full border border-current/20 bg-white px-5 py-4 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none placeholder:text-[#0A0A0A]/35" />
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <button type="submit" class="tr-btn tr-btn--lg w-full justify-center">Save my free seat</button>
-          <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Try again or email rainers@theerainers.com</p>
+          <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Please try again or write to me at rainers@theerainers.com.</p>
         </form>
         <p data-register-success class="hidden text-white text-base font-bold leading-relaxed">{successText}</p>
         </div>
-        <a href="/workshop-replay" id="workshop-hero-replay" class="hidden tr-btn tr-btn--lg w-full justify-center">Watch the Replay</a>
+        <a href="/workshop-replay" id="workshop-hero-replay" class="hidden tr-btn tr-btn--lg w-full justify-center">See the replay</a>
       </div>
     </div>
   </section>
@@ -66,22 +66,21 @@ const successText = scheduled
   <!-- WHAT YOU'LL WORK ON -->
   <section class="bg-[var(--warm)] px-6 md:px-16 lg:px-24 py-16 md:py-24 border-b border-[#0A0A0A]/8">
     <div class="max-w-[1100px] mx-auto">
-      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-3">What You'll Work On</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-12">
-        Box one full round loose.
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.92] mb-12 text-balance">
+        What we work on
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="border-t-2 border-[var(--terra)] pt-5">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Footwork.</p>
-          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">Move with intention instead of planting your feet and swinging.</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Footwork</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">You learn to keep moving instead of planting your feet and swinging.</p>
         </div>
         <div class="border-t-2 border-[var(--terra)] pt-5">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Defense.</p>
-          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">The structure that keeps you from getting hit, built in order.</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Defense</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">You learn step by step how to keep yourself from getting hit.</p>
         </div>
         <div class="border-t-2 border-[var(--terra)] pt-5">
-          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Composure.</p>
-          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">Stay loose under pressure instead of locking up.</p>
+          <p class="font-black text-[#0A0A0A] uppercase tracking-tight text-lg md:text-xl mb-3">Staying loose</p>
+          <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed">You learn to box a full round without locking up when someone puts pressure on you.</p>
         </div>
       </div>
     </div>
@@ -90,15 +89,12 @@ const successText = scheduled
   <!-- TICKETS (shown before the workshop ends) -->
   <section id="tickets" class="bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 scroll-mt-20">
     <div class="max-w-[1100px] mx-auto">
-      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-4">
-        Live Workshop
-      </p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-4">
-        Save your free seat.
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.92] mb-4 text-balance">
+        Save your free seat
       </h2>
       <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-10">{scheduled
-        ? `${LIVE_WORKSHOP_DATE_LABEL}. ${LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Free. The join link goes to your inbox the moment you register.`
-        : `${LIVE_WORKSHOP_DURATION_MINUTES} minutes, live on Google Meet. Free. The next date is being set. Leave your email and you get the date and your join link before anyone else.`}</p>
+        ? `${LIVE_WORKSHOP_DATE_LABEL}. The workshop takes ${LIVE_WORKSHOP_DURATION_MINUTES} minutes on Google Meet and you get the link by email as soon as you save your seat.`
+        : `The workshop takes ${LIVE_WORKSHOP_DURATION_MINUTES} minutes on Google Meet. As soon as the next date is set, you get it by email together with the link.`}</p>
 
       <div class="max-w-[520px]">
         <form id="register-tickets" data-register-form data-source={formSource} class="flex flex-col gap-3">
@@ -107,13 +103,13 @@ const successText = scheduled
             class="w-full border border-current/20 bg-white px-5 py-4 text-[#0A0A0A] text-base focus:border-[var(--terra)] focus:outline-none placeholder:text-[#0A0A0A]/35" />
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <button type="submit" class="tr-btn tr-btn--lg w-full justify-center">Save my free seat</button>
-          <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Try again or email rainers@theerainers.com</p>
+          <p data-register-error class="hidden text-[var(--red)] text-sm">Something went wrong. Please try again or write to me at rainers@theerainers.com.</p>
         </form>
         <p data-register-success class="hidden text-[#0A0A0A] text-base font-bold leading-relaxed">{successText}</p>
       </div>
 
       <p class="text-[#0A0A0A]/60 text-sm mt-8">
-        Can't make it live? <a href="/workshop-replay" class="underline hover:text-[#0A0A0A]/60">The previous workshop is available as a replay →</a>
+        If you can't make it live, you can get <a href="/workshop-replay" class="underline hover:text-[#0A0A0A]">the replay of the last workshop</a>.
       </p>
     </div>
   </section>
@@ -123,50 +119,48 @@ const successText = scheduled
        before the event too, and that wording makes leads leave. */}
   <section id="workshop-replay-fallback" class="hidden bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 scroll-mt-20">
     <div class="max-w-[640px] mx-auto text-center">
-      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-4">Workshop Replay</p>
       <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-[0.9] mb-6">
-        Watch the full workshop.
+        Watch the full workshop
       </h2>
       <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-8">
-        All {LIVE_WORKSHOP_DURATION_MINUTES} minutes, recorded. Same framework, on your own time.
+        You can watch the recording whenever you want and as often as you want.
       </p>
-      <a href="/workshop-replay" class="tr-btn">Watch the Workshop Replay</a>
+      <a href="/workshop-replay" class="tr-btn">See the workshop replay</a>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="bg-white px-6 md:px-16 lg:px-24 py-16 md:py-24 border-b border-[#0A0A0A]/8">
     <div class="max-w-[1100px] mx-auto">
-      <p class="text-[var(--terra)] text-xs md:text-sm tracking-widest uppercase font-bold mb-6">Questions</p>
-      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-tight mb-10">Common Questions</h2>
+      <h2 class="font-black text-[#0A0A0A] uppercase tracking-tighter text-4xl md:text-5xl leading-tight mb-10">Common questions</h2>
       <div class="max-w-[800px] flex flex-col divide-y divide-[#0A0A0A]/10 border-t border-b border-[#0A0A0A]/10">
         <details class="group py-6">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             What if I can't make the live date?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Come live if you can, that's where the Q&amp;A happens. The previous workshop is available on demand as the <a href="/workshop-replay" class="underline">Workshop Replay</a>.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Come live if you can, because that's when you can ask questions. If you can't, you can get <a href="/workshop-replay" class="underline">the replay of the last workshop</a>.</p>
         </details>
         <details class="group py-6">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             Do I need a camera?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">A camera is welcome for the Q&amp;A, not required. You can just watch and listen.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">No. You can turn it on if you want to ask something, or you can just watch and listen.</p>
         </details>
         <details class="group py-6">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             Is it really free?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Yes. No card, no catch. At the end I'll mention where to go next if you want more structure, that's it.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Yes, and you don't need a card. At the end I'll tell you how you can keep training with me if you want to.</p>
         </details>
         <details class="group py-6">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0A0A0A] text-base md:text-lg">
             What platform is this on?
             <span class="shrink-0 text-[#0A0A0A]/30 text-lg group-open:rotate-45 transition-transform duration-200">+</span>
           </summary>
-          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">Google Meet. The join link comes by email: straight away once a date is set, or the moment the next date is announced if you saved your seat before that.</p>
+          <p class="text-[#0A0A0A]/70 text-base leading-relaxed mt-3">It's on Google Meet. You get the link by email as soon as there is a date.</p>
         </details>
       </div>
     </div>
@@ -174,8 +168,8 @@ const successText = scheduled
 
   <!-- ALREADY MISSED IT -->
   <section class="bg-[var(--warm)] px-6 md:px-16 lg:px-24 py-14 md:py-20 text-center">
-    <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-6">Missed a live session, or want to start with the recording?</p>
-    <a href="/workshop-replay" class="tr-btn tr-btn--lg tr-btn--secondary">Watch the Workshop Replay</a>
+    <p class="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed mb-6">If you missed a live session or want to start with a recording, you can get the replay.</p>
+    <a href="/workshop-replay" class="tr-btn tr-btn--lg tr-btn--secondary">See the workshop replay</a>
   </section>
 
 </Layout>

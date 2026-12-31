@@ -1,159 +1,102 @@
 ---
-// OfferStack — three photo cards with overlay titles, Myron card rhythm, TRB terracotta.
-// Defense Workshop is live Nov 29, 2026 -- the strip below renders both a
-// "before" and "after" version server-side, and a client script (same
-// src/data/defense-workshop.ts end-time check as defense-workshop.astro)
-// shows the right one and hides the other. Done client-side so this never
-// goes stale between deploys.
-import { WORKSHOP_DATE_LABEL } from '../../data/defense-workshop.ts';
+// "Choose where to start" on the homepage: what you can do on your own, then
+// 1-1 coaching. Prices come from products.ts, promos.ts and coaching.ts.
+//
+// The homepage is built once per deploy, so the page ships with the regular
+// Masterclass price. The script below swaps in the promo price only while a
+// promo is running, and it goes back by itself when the promo ends.
+import { PRODUCTS } from '../../data/products';
+import { COACHING, usd } from '../../data/coaching';
 
-// Task 8.4: the ladder, cheapest first. Free guide, then $30 bundle, then
-// the Defense Workshop strip (rendered between the two card rows below --
-// its own before/after toggle is unchanged from task 1/2), then the $57
-// Masterclass. Grades ($347/$997/$12,000) render separately in
-// GradePricing.astro, directly below this section on the homepage.
-const cards = [
+const price = (key: string) => usd(PRODUCTS[key].priceCents / 100);
+
+const onYourOwn = [
   {
-    image: '/images/rainers-coaching-opt.jpg',
-    imageWebp: '/images/rainers-coaching-opt.webp',
-    imageAlt: 'Padwork training',
-    kicker: 'Free',
-    title: 'Start free.',
+    image: '/images/first-training-cover.png',
+    webp: null,
+    position: '50% 50%',
+    price: 'Free',
+    title: 'First session plan',
+    text: 'You get one full boxing session from warm-up to cooldown. It takes about 30 minutes and you can do it at home.',
     href: '/first-training',
-    cta: 'Get the Free Guide',
+    link: 'Get the free plan',
   },
   {
     image: '/images/footwork-cover-opt.jpg',
-    imageWebp: '/images/footwork-cover-opt.webp',
-    imageAlt: 'The Footwork Blueprint',
-    kicker: '$30 · Bundle',
-    title: 'The Blueprints.',
+    webp: '/images/footwork-cover-opt.webp',
+    position: '50% 50%',
+    price: `${price('footwork')} each or ${price('bundle')} for both`,
+    title: 'The Blueprints',
+    text: 'Two training plans, one for footwork and one for shadowboxing. You get the drills, videos that show you how to do them and a 30-day structure to follow.',
     href: '/shop',
-    cta: 'Get the Blueprints',
+    link: 'See the Blueprints',
+  },
+  {
+    image: '/images/rainers-training-opt.jpg',
+    webp: '/images/rainers-training-opt.webp',
+    position: '78% 40%',
+    price: price('masterclass'),
+    promoKey: 'masterclass',
+    title: 'The Masterclass',
+    text: 'Ten video lessons that take you through stance, defense, punches, the heavy bag and footwork in order. The Footwork Blueprint comes with it.',
+    href: '/masterclass',
+    link: 'See the lessons',
   },
 ];
-
-const masterclassCard = {
-  image: '/images/course-vsl-thumb.jpg',
-  imageAlt: 'The Masterclass',
-  kicker: '$57 · Masterclass',
-  title: 'The Masterclass.',
-  href: '/masterclass',
-  cta: 'Get the Masterclass',
-};
 ---
 
-<section class="bg-[var(--warm)] py-20 md:py-28" id="programs">
-  <div class="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
+<section class="bg-white text-[#0B0B0C] px-6 md:px-12 lg:px-20 py-16 md:py-24 scroll-mt-20" id="programs">
+  <div class="max-w-[1100px] mx-auto">
+    <h2 class="font-black uppercase tracking-tighter mb-8 md:mb-12" style="font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 0.95;">
+      Choose where to start
+    </h2>
 
-    <div class="tr-section-head mb-16">
-      <span class="kicker">The Ladder</span>
-      <h2 style="font-size: clamp(2.4rem, 6vw, 6rem);">
-        <!-- DRAFT: voice pass Rainers -->
-        Choose where to start.
-      </h2>
-      <span class="divider"></span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {cards.map(card => (
-        <div class="flex flex-col">
-          <!-- Image with overlay -->
-          <div class="relative overflow-hidden group" style="aspect-ratio: 3/4;">
-            <picture>
-              {card.imageWebp && <source srcset={card.imageWebp} type="image/webp" />}
-              <img
-                src={card.image}
-                alt={card.imageAlt}
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 w-full h-full object-cover object-center grayscale transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-            </picture>
-            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(11,11,12,0.85) 0%, rgba(11,11,12,0.25) 55%, transparent 100%);"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-              <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold mb-2">{card.kicker}</p>
-              <h3 class="font-black text-white uppercase tracking-tighter leading-tight mb-3" style="font-size: clamp(1.8rem, 3vw, 2.4rem);">
-                <!-- DRAFT: voice pass Rainers -->
-                {card.title}
-              </h3>
-              <div class="h-px w-10 bg-[var(--terra)]"></div>
-            </div>
+    <h3 class="font-extrabold text-lg md:text-xl mb-3 md:mb-6">Train on your own</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-3 border-t border-[#0B0B0C]/15 lg:gap-8 lg:pt-8">
+      {onYourOwn.map((item) => (
+        <article class="flex gap-4 md:gap-5 py-5 lg:py-0 border-b lg:border-b-0 border-[#0B0B0C]/15">
+          <picture class="shrink-0">
+            {item.webp && <source srcset={item.webp} type="image/webp" />}
+            <img src={item.image} alt="" loading="lazy" decoding="async" width="96" height="136"
+              class="w-24 h-34 object-cover border border-[#0B0B0C]/10" style={`object-position: ${item.position};`} />
+          </picture>
+          <div class="flex flex-col min-w-0">
+            <p class="text-[var(--blue)] text-sm font-bold mb-1" data-promo-price={item.promoKey}>{item.price}</p>
+            <h4 class="font-extrabold text-xl leading-tight tracking-tight mb-1.5">{item.title}</h4>
+            <p class="text-sm leading-normal text-[#0B0B0C]/75">{item.text}</p>
+            <a href={item.href} class="mt-auto inline-flex items-center min-h-11 text-[var(--blue)] text-sm font-bold underline underline-offset-4 hover:opacity-75 transition-opacity">{item.link}</a>
           </div>
-          <!-- Button below card -->
-          <div class="bg-[var(--warm)] border border-[#0B0B0C]/8 px-8 py-6">
-            <a href={card.href} class="tr-btn" style="width:100%;justify-content:center;">
-              <!-- DRAFT: voice pass Rainers -->
-              {card.cta}
-            </a>
-          </div>
-        </div>
+        </article>
       ))}
     </div>
 
-    <!-- Event strip — Defense Workshop, before the event: ticket purchase -->
-    <div id="workshop-strip-before" class="mt-6 bg-[var(--warm)] border border-[#0B0B0C]/8 px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="inline-block w-2 h-2 rounded-full bg-[var(--terra)] shrink-0 animate-pulse" aria-hidden="true"></span>
-        <p class="text-[#0B0B0C]/60 text-[11px] font-bold tracking-widest uppercase">Defense Workshop &middot; {WORKSHOP_DATE_LABEL}</p>
-      </div>
-      <a href="/defense-workshop#tickets"
-        class="text-[var(--terra)] text-[11px] font-bold tracking-widest uppercase hover:opacity-70 transition-opacity shrink-0">
-        Get Your Seat →
-      </a>
-    </div>
-
-    <!-- Event strip — Defense Workshop, after the event: replay fallback -->
-    <div id="workshop-strip-after" class="hidden mt-6 bg-[var(--warm)] border border-[#0B0B0C]/8 px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="inline-block w-2 h-2 rounded-full bg-[var(--terra)] shrink-0" aria-hidden="true"></span>
-        <p class="text-[#0B0B0C]/60 text-[11px] font-bold tracking-widest uppercase">Defense Workshop &middot; Replay available</p>
-      </div>
-      <a href="/workshop-replay"
-        class="text-[var(--terra)] text-[11px] font-bold tracking-widest uppercase hover:opacity-70 transition-opacity shrink-0">
-        Watch the Replay →
-      </a>
-    </div>
-
-    <!-- Masterclass, $57 -- last rung before Grades (GradePricing, next section) -->
-    <div class="mt-6 max-w-[520px] mx-auto md:mx-0">
-      <div class="flex flex-col sm:flex-row">
-        <div class="relative overflow-hidden group shrink-0" style="width: 160px; aspect-ratio: 3/4;">
-          <img
-            src={masterclassCard.image}
-            alt={masterclassCard.imageAlt}
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 w-full h-full object-cover object-center grayscale transition-transform duration-700 group-hover:scale-[1.04]"
-          />
-        </div>
-        <div class="bg-[var(--warm)] border border-[#0B0B0C]/8 sm:border-l-0 px-6 py-6 flex-1 flex flex-col justify-center">
-          <p class="text-[var(--terra)] text-[10px] tracking-widest uppercase font-bold mb-2">{masterclassCard.kicker}</p>
-          <h3 class="font-black text-[#0B0B0C] uppercase tracking-tighter leading-tight mb-4" style="font-size: clamp(1.25rem, 2vw, 1.5rem);">
-            {masterclassCard.title}
-          </h3>
-          <a href={masterclassCard.href} class="tr-btn" style="width:100%;justify-content:center;">
-            {masterclassCard.cta}
-          </a>
-        </div>
+    <h3 class="font-extrabold text-lg md:text-xl mt-10 md:mt-14 mb-3 md:mb-6">Train with me</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-2 bg-[#0A0A0A] text-white">
+      <picture>
+        <source srcset="/images/rainers-coaching-opt.webp" type="image/webp" />
+        <img src="/images/rainers-coaching-opt.jpg" alt="Rainers holding pads for a client in the ring" loading="lazy" decoding="async"
+          class="w-full h-72 lg:h-full object-cover" style="object-position: 50% 30%;" />
+      </picture>
+      <div class="px-5 py-7 md:p-10 lg:py-14 flex flex-col justify-center">
+        <p class="text-[var(--blue-on-dark)] text-sm font-bold mb-1">From {usd(COACHING.twelveWeeks.price)} for 12 weeks</p>
+        <h4 class="font-black text-3xl md:text-4xl leading-none tracking-tighter mb-4">1-1 coaching</h4>
+        <p class="leading-normal text-white/90 mb-3">
+          I write your training plan, watch your videos and talk with you every week, so you know what to work on and improve faster than you would on your own.
+        </p>
+        <p class="leading-normal text-white/90 mb-6">
+          The 12-Week Program gets you sparring ready, and you decide if you want to spar.
+        </p>
+        <a href="/coaching" class="tr-btn tr-btn--ghost w-full md:w-auto md:self-start">See 1-1 coaching</a>
       </div>
     </div>
-
   </div>
 </section>
 
 <script>
-  import { WORKSHOP_END_MS } from '../../data/defense-workshop.ts';
+  import { activePromo } from '../../data/promos';
 
-  function toggleWorkshopStrip(): void {
-    const before = document.getElementById('workshop-strip-before');
-    const after = document.getElementById('workshop-strip-after');
-    if (!before || !after) return;
-    if (Date.now() > WORKSHOP_END_MS) {
-      before.classList.add('hidden');
-      after.classList.remove('hidden');
-    }
-  }
-
-  toggleWorkshopStrip();
+  document.querySelectorAll<HTMLElement>('[data-promo-price]').forEach((el) => {
+    const promo = activePromo(el.dataset.promoPrice ?? '');
+    if (promo) el.textContent = `$${promo.promoPrice} until ${promo.endsLabel}, then $${promo.regularPrice}`;
+  });
 </script>

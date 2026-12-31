@@ -15,7 +15,6 @@ These apply to every .astro, .md, .mdx, and content file. Visible copy only. Do 
 - No exclamation marks anywhere in visible copy.
 
 ## Banned words and constructions
-- masterclass
 - calibration
 - "real X" constructions (e.g. "real results", "real coaching")
 - Rhetorical questions as section headers
@@ -39,7 +38,7 @@ Rainers explicitly overrode these two — he likes the original headers, keep th
 - Foot Space Work
 
 ## Count and social proof rules
-- Never state numeric buyer counts ("114 fighters bought this", "120+ fighters"). Small numbers anti-sell.
+- Never state numeric buyer counts ("114 fighters bought this", "120+ fighters"). Small numbers anti-sell. Two exceptions from Rainers: the "120+ sales" badge on /foundation, and "100+ people have bought my training plans" on /masterclass.
 - Replace counts with proof density: "FIGHTERS AND COACHES IN MULTIPLE COUNTRIES TRAIN THIS SYSTEM" or remove entirely.
 - Hero proof line: "WATCH FIGHTERS RUN THE SYSTEM ↓" — only if testimonial videos exist.
 
@@ -48,5 +47,12 @@ Rainers explicitly overrode these two — he likes the original headers, keep th
 - Promises that cannot be delivered automatically at the moment of purchase
 - Template placeholder strings visible in production
 
-## Tone
-Direct, structured, no filler. The voice earns attention before asking for anything. Diagnose and invite — never teach the full curriculum before the sale.
+## Tone (Rainers, 2026-12-31)
+- Write full, natural sentences that you could say to someone in the gym. Use a short sentence where it helps, not everywhere.
+- Say what the reader gets out of it and make sure it makes total sense.
+- No slogan or statement added after a sentence because it sounds good.
+- Do not label the reader ("for beginners", "for fighters", "for parents").
+- Headings have no period.
+- Do not take wording from his videos. A lot of it was written by AI.
+- Reference for the voice: `src/pages/index.astro` and `src/pages/coaching.astro`.
+- Do not teach the full curriculum before the sale.

@@ -12,7 +12,9 @@ Owner-grade. Calm. Slightly colder than how I talk in a DM, because the reader i
 
 ## Rules of construction
 
-- Short, declarative, period-ended sentences. Most under twelve words.
+- Write full, natural sentences that you could say to someone in the gym. Use a short sentence where it helps, not everywhere.
+- Say what the reader gets out of it. No slogan or statement added after a sentence because it sounds good.
+- Do not label the reader ("for beginners", "for fighters", "for parents").
 - Lead the paragraph with the cleanest, strongest sentence. Earn attention before asking for anything.
 - Physical language. "Your stance breaks." Not "your foundation is suboptimal."
 - Diagnose the trap better than the reader can name it. If the reader thinks *yes that is me*, the rest of the page does its job.
@@ -21,8 +23,8 @@ Owner-grade. Calm. Slightly colder than how I talk in a DM, because the reader i
 
 ## Headlines
 
-- Two words to seven, max. "Engineered for the ring." "Live with me. Every week."
-- Period at the end. Never an exclamation mark.
+- Two to eight words that say something. "Choose where to start", "What you get when we work together".
+- No period at the end. Never an exclamation mark.
 - Never a rhetorical question as a section header.
 - The hero headline is the one promise the page makes. Everything below it earns the promise.
 
@@ -56,7 +58,7 @@ Owner-grade. Calm. Slightly colder than how I talk in a DM, because the reader i
 
 - Do not start a section with a rhetorical question.
 - Do not state numeric buyer counts ("114 fighters bought this"). Small numbers anti-sell, big numbers feel inflated. Use proof density instead: "Fighters and coaches across the world train this system."
-- Do not say "masterclass," "calibration," or any "real X" construction.
+- Do not say "calibration" or any "real X" construction. The Masterclass is a product name and is fine.
 - Do not stack three CTAs at equal visual weight on a thank-you page. Pick the one that matches what they just did.
 - Do not put a fifth optional offer next to a paid moment. Calm secondary, never competing primary.
 
@@ -64,9 +66,9 @@ Owner-grade. Calm. Slightly colder than how I talk in a DM, because the reader i
 
 **Hero promise (Workshop):** "Camera on. Real-time correction on your defensive structure, movement patterns, and mechanical foundation. You leave with a framework you run again and again."
 
-**Headline shape:** "Engineered for the ring." "Live with me. Every week." "Wrong corner."
+**Headline shape:** "Your own boxing coach, wherever you train". "Choose where to start".
 
-**Subhead shape:** "The foundation most gyms skip. Step by step."
+**Sentence shape:** "I teach boxing step by step, so you always know what to train next and you learn without taking punches you don't need."
 
 **Quiet next-step (post-purchase):** "Know which lever is holding your system back. The 7-lever audit takes 3 minutes."
 

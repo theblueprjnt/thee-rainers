@@ -1,61 +1,79 @@
 ---
-// The two coaching programs (replaced Grade 1/2/3 on 2026-12-27). Shared by
-// the homepage and /coaching so the copy lives in one place. No buy buttons:
-// coaching is sold on a call. Every CTA goes to the application form on
-// /coaching (#apply). Payment happens on /coaching/enroll after the call.
-import PricingCard from '../primitives/PricingCard.astro';
+// The two coaching programs on /coaching. No buy buttons: coaching is sold on a
+// call, so every button goes to the application form. Payment happens on
+// /coaching/enroll after the call.
+import { COACHING, usd, planLine } from '../../data/coaching';
 
 interface Props {
-  /** Where the Apply buttons point. Homepage: /coaching#apply. /coaching: #apply. */
   applyHref?: string;
-  heading?: string;
 }
-const { applyHref = '/coaching#apply', heading = 'Two programs. One system.' } = Astro.props;
+const { applyHref = '/coaching#apply' } = Astro.props;
+
+const programs = [
+  {
+    name: '12-Week Program',
+    title: 'Sparring ready',
+    text: "We work on your footwork, your punches and your defense until you're ready to spar, and you decide if you want to.",
+    price: usd(COACHING.twelveWeeks.price),
+    plan: planLine(COACHING.twelveWeeks),
+    items: [
+      'A training plan I write for you',
+      'A 45-minute call with me every week',
+      'Unlimited videos, with an answer within 48 hours',
+      'Footwork, the 8 punches and defense, step by step',
+      'Work on fear, nerves and staying calm',
+    ],
+    button: 'Apply for 12 weeks',
+    note: "If you've never sparred, start with this one.",
+    dark: true,
+  },
+  {
+    name: '12-Month Program',
+    title: 'Fight ready',
+    text: 'We work together for a full year. Your plan changes as you get better, and if you want to fight, we prepare you for it.',
+    price: usd(COACHING.twelveMonths.price),
+    plan: planLine(COACHING.twelveMonths),
+    items: [
+      'Everything in the 12-Week Program',
+      'Your call with me every week, all year',
+      'A plan I keep adjusting from your videos and your goals',
+      'More work on pressure and emotions when you spar',
+    ],
+    button: 'Apply for 12 months',
+    note: 'You can also start with 12 weeks and continue from there.',
+    dark: false,
+  },
+];
 ---
 
-<section class="bg-white px-6 md:px-12 lg:px-20 py-16 md:py-24" id="programs">
-  <div class="max-w-[1280px] mx-auto">
-    <div class="text-center mb-12">
-      <span class="block text-[11px] font-bold tracking-widest uppercase text-[#0B0B0C]/60 mb-4">Coaching</span>
-      <h2 class="font-black uppercase tracking-tighter text-[#0B0B0C]" style="font-size: clamp(2.4rem, 6vw, 6rem);">{heading}</h2>
-      <span class="block w-10 h-0.5 bg-[#0B0B0C]/8 mx-auto mt-5"></span>
+<section class="bg-white text-[#0B0B0C] px-6 md:px-12 lg:px-20 py-16 md:py-24 scroll-mt-20" id="programs">
+  <div class="max-w-[1100px] mx-auto">
+    <h2 class="font-black uppercase tracking-tighter mb-4" style="font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 0.95;">
+      Choose 12 weeks or 12 months
+    </h2>
+    <p class="text-lg leading-normal text-[#0B0B0C]/75 mb-8 md:mb-12 max-w-[560px]">
+      You don't have to decide now. We talk first and pick the one that fits you.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+      {programs.map((p) => (
+        <div class={`flex flex-col px-5 py-7 md:p-9 border-2 border-[#0A0A0A] ${p.dark ? 'bg-[#0A0A0A] text-white' : 'bg-white text-[#0B0B0C]'}`}>
+          <p class={`font-bold mb-1 ${p.dark ? 'text-[var(--blue-on-dark)]' : 'text-[var(--blue)]'}`}>{p.name}</p>
+          <h3 class="font-black uppercase tracking-tighter mb-3" style="font-size: clamp(2.2rem, 4vw, 3rem); line-height: 0.95;">{p.title}</h3>
+          <p class={`leading-normal mb-5 ${p.dark ? 'text-white/90' : 'text-[#0B0B0C]/75'}`}>{p.text}</p>
+          <p class="font-black text-3xl md:text-4xl leading-none tracking-tight">{p.price}</p>
+          <p class={`text-sm mt-1.5 mb-5 ${p.dark ? 'text-white/75' : 'text-[#0B0B0C]/70'}`}>{p.plan}</p>
+          <ul class={`flex flex-col gap-2.5 border-t pt-5 mb-7 list-disc pl-5 leading-snug ${p.dark ? 'border-white/25' : 'border-[#0B0B0C]/15'}`}>
+            {p.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <a href={applyHref} class={`mt-auto w-full tr-btn tr-btn--lg ${p.dark ? '' : 'tr-btn--secondary'}`}>{p.button}</a>
+          <p class={`text-sm mt-3 ${p.dark ? 'text-white/75' : 'text-[#0B0B0C]/70'}`}>{p.note}</p>
+        </div>
+      ))}
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[920px] mx-auto">
-      <PricingCard
-        name="12-Week Program"
-        price="$1,997"
-        term="12 weeks"
-        outcome="From your first session to confident sparring in 12 weeks. Footwork, punches and defense that hold up under pressure."
-        featured={true}
-        badge="Start Here"
-        ctaHref={applyHref}
-        ctaLabel="Apply · 12-Week Program"
-        features={[
-          'Weekly 1:1 call with Rainers',
-          'Unlimited video feedback between calls',
-          'Structured curriculum: footwork, 8 punches, basic defense',
-          'Boxing psychology: fear, composure, controlled aggression',
-        ]}
-        planLabel="or 3 payments of $697"
-      />
-      <PricingCard
-        name="12-Month Program"
-        price="$5,997"
-        term="12 months"
-        outcome="Fight ready. A full year of training built around your footage and your week."
-        ctaHref={applyHref}
-        ctaLabel="Apply · 12-Month Program"
-        features={[
-          'Everything in the 12-Week Program',
-          'Weekly 1:1 call with Rainers, all year',
-          'Programming adjusted from your footage and goals',
-          'Deeper psychology: pressure and emotional control in rounds',
-        ]}
-        planLabel="or 12 payments of $597"
-      />
-    </div>
-
-    <p class="text-center text-[#0B0B0C]/50 text-xs mt-8 max-w-[520px] mx-auto">Apply, book a call, and we decide together which program fits.</p>
+    <p class="mt-8 leading-normal text-[#0B0B0C]/75 max-w-[640px]">
+      If coaching isn't producing clear progress, we keep working at no charge until it does. It isn't refundable once your first session starts. <a href="/legal/refund-policy" class="text-[var(--blue)] underline underline-offset-4 hover:opacity-75">Refund policy</a>
+    </p>
   </div>
 </section>
